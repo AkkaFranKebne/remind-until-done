@@ -1,6 +1,7 @@
 # Deploys the API (Cloud Run) and the web app (Firebase Hosting) (design doc 6.4).
 # - Merge to main -> dev, automatically (not when the merge only changes docs).
 # - Manual run ("Run workflow" in the Actions tab, on main, type "prod") -> prod.
+#   Anything else in the box, or another branch, fails the run at once (job "confirm").
 #
 # Security: only the "deploy" job logs in to Google Cloud. All building (npm, Vite,
 # Docker) happens in the "build" job, which has no cloud access, so a hacked npm
@@ -32,13 +33,39 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # The prod gate: a manual run that isn't on main or doesn't say exactly "prod" fails here,
+  # with the reason, and build waits for it. Before, build only skipped itself: a green run
+  # that deployed nothing (2026-11-27). The check is in shell, not an `if:`, because
+  # GitHub's `==` ignores case ("Prod" would pass there).
+  confirm:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions: {} # only runs a shell check
+    steps:
+      - name: Check the run is meant for prod
+        env:
+          CONFIRM: ${{ inputs.confirm }}
+          REF: ${{ github.ref }}
+        run: |
+          if [ "$REF" != "refs/heads/main" ]; then
+            echo "::error::Prod deploys run on main only. Nothing was deployed."
+            exit 1
+          fi
+          if [ "$CONFIRM" != "prod" ]; then
+            echo "::error::The box must say exactly prod: lowercase, no spaces. Nothing was deployed."
+            exit 1
+          fi
+
   ci:
     uses: ./.github/workflows/ci.yml
 
   build:
-    needs: ci
+    needs: [ci, confirm]
     # Deploys only ever come from main. Google refuses logins from other branches too (infra/wif.tf).
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.confirm == 'prod')
+    # A merge (push) skips confirm, so the checks are spelled out: the default would skip build too.
+    if: >-
+      ${{ !cancelled() && needs.ci.result == 'success' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || needs.confirm.result == 'success') }}
     runs-on: ubuntu-latest
     env:
       HUSKY: 0
@@ -72,6 +99,8 @@ jobs:
 
   deploy:
     needs: build
+    # Spelled out for the same reason: confirm, skipped on a merge, is an earlier job here too.
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     environment: ${{ github.event_name == 'workflow_dispatch' && 'prod' || 'dev' }}
     permissions:

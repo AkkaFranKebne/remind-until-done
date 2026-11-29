@@ -34,6 +34,29 @@ test('a push with a done token gets the two buttons, and keeps the token for Don
   expect(options.data).toEqual({ url: '/r/abc', doneToken: 'tok' })
 })
 
+test('the last push gets Done only: no nag comes after it, so Remind later would promise nothing', () => {
+  // The API sends 12 pushes (reminders.MaxPushes).
+  const push = (attempt: string) =>
+    toNotification({ data: { reminderId: 'abc', doneToken: 'tok', attempt, maxAttempts: '12' } })
+
+  expect(push('12').options.actions).toEqual([{ action: 'done', title: 'Done' }])
+  expect(push('12').options.data).toEqual({ url: '/r/abc', doneToken: 'tok' })
+  expect(push('13').options.actions).toEqual([{ action: 'done', title: 'Done' }])
+  expect(push('11').options.actions).toHaveLength(2)
+})
+
+test.each([
+  ['no numbers', {}],
+  ['only attempt', { attempt: '12' }],
+  ['not whole numbers', { attempt: '12.0', maxAttempts: '12' }],
+  ['negative', { attempt: '-1', maxAttempts: '-1' }],
+  ['a zero maximum', { attempt: '0', maxAttempts: '0' }],
+  ['numbers instead of text', { attempt: 12, maxAttempts: 12 }],
+])('odd attempt numbers (%s) keep both buttons', (_name, extra) => {
+  const { options } = toNotification({ data: { reminderId: 'abc', doneToken: 'tok', ...extra } })
+  expect(options.actions).toHaveLength(2)
+})
+
 test('a push without a token has no buttons: Done could not work', () => {
   const { options } = toNotification({ data: { reminderId: 'abc' } })
 

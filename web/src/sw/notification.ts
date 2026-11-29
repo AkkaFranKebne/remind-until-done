@@ -3,7 +3,8 @@
  * so Jest can test them without a service worker.
  *
  * FCM delivers through the browser's standard Push API (decision 41). The payload is FCM's JSON:
- * - our own pushes (M4) are data-only: `data` holds title, body, reminderId, url, sentAt and doneToken
+ * - our own pushes (M4) are data-only: `data` holds title, body, reminderId, url, sentAt, doneToken,
+ *   attempt and maxAttempts
  *   (design doc 5.8: always data-only, and we always show a notification, because iOS requires
  *   one per push);
  * - a test message from the Firebase console has a `notification` with title and body instead.
@@ -48,10 +49,10 @@ const text = (value: unknown): string | undefined =>
   typeof value === 'string' && value !== '' ? value : undefined
 
 /** The notification's buttons. sw/click.ts handles them; UX Copy is in the Inventory. */
-const BUTTONS = [
-  { action: 'done', title: 'Done' },
-  { action: 'remind-later', title: 'Remind later' },
-]
+const DONE = { action: 'done', title: 'Done' }
+const BUTTONS = [DONE, { action: 'remind-later', title: 'Remind later' }]
+/** The last push: no later nag will come, so Remind later would promise nothing. */
+const LAST_BUTTONS = [DONE]
 
 /** Tapping Done failed, and the phone has already closed the notification (decision 72). */
 export function doneFailed(url: string, tag: string): ShownNotification {
@@ -75,6 +76,7 @@ export function toNotification(payload: unknown): ShownNotification {
   const fromConsole = asRecord(message.notification)
   const reminderId = text(data.reminderId)
   const doneToken = text(data.doneToken)
+  const buttons = isLastPush(data) ? LAST_BUTTONS : BUTTONS
 
   return {
     title: text(data.title) ?? text(fromConsole.title) ?? 'rud.',
@@ -89,7 +91,8 @@ export function toNotification(payload: unknown): ShownNotification {
       // When it was sent, not when it arrived: a nag delivered after the phone was off says so.
       ...timestampOf(data.sentAt),
       // Buttons need the token. Browsers without buttons, like iPhone's, ignore them (decision 72).
-      ...(doneToken ? { actions: BUTTONS } : {}),
+      // The last push gets Done only (isLastPush).
+      ...(doneToken ? { actions: buttons } : {}),
       data: {
         url: safeAppPath(data.url ?? (reminderId ? `/r/${reminderId}` : '/')),
         ...(doneToken ? { doneToken } : {}),
@@ -97,6 +100,22 @@ export function toNotification(payload: unknown): ShownNotification {
     },
     ...(reminderId ? { reminderId } : {}),
   }
+}
+
+/**
+ * Push attempt of maxAttempts (the API's numbers, as text) is the last one: after it the reminder
+ * is Overdue and nothing more is booked. Anything missing or odd counts as not the last, so
+ * Remind later stays: hiding it wrongly would be worse than showing it once too often.
+ */
+function isLastPush(data: Record<string, unknown>): boolean {
+  const attempt = wholeNumber(data.attempt)
+  const max = wholeNumber(data.maxAttempts)
+  return attempt !== undefined && max !== undefined && max > 0 && attempt >= max
+}
+
+const wholeNumber = (value: unknown): number | undefined => {
+  const n = typeof value === 'string' && /^\d+$/.test(value) ? Number(value) : Number.NaN
+  return Number.isSafeInteger(n) ? n : undefined
 }
 
 /** sentAt (an ISO time from the API) → the notification's timestamp; nothing if it's not a time. */

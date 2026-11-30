@@ -32,6 +32,7 @@ import type {
   ReminderList,
   TooManyRequestsResponse,
   UnauthorizedResponse,
+  UnavailableResponse,
   UpdateReminder,
 } from '../model'
 
@@ -90,7 +91,9 @@ export const getListRemindersQueryKey = (params?: ListRemindersParams) => {
 
 export const getListRemindersQueryOptions = <
   TData = Awaited<ReturnType<typeof listReminders>>,
-  TError = ErrorType<BadRequestResponse | UnauthorizedResponse | TooManyRequestsResponse>,
+  TError = ErrorType<
+    BadRequestResponse | UnauthorizedResponse | TooManyRequestsResponse | UnavailableResponse
+  >,
 >(
   params?: ListRemindersParams,
   options?: {
@@ -114,12 +117,14 @@ export const getListRemindersQueryOptions = <
 
 export type ListRemindersQueryResult = NonNullable<Awaited<ReturnType<typeof listReminders>>>
 export type ListRemindersQueryError = ErrorType<
-  BadRequestResponse | UnauthorizedResponse | TooManyRequestsResponse
+  BadRequestResponse | UnauthorizedResponse | TooManyRequestsResponse | UnavailableResponse
 >
 
 export function useListReminders<
   TData = Awaited<ReturnType<typeof listReminders>>,
-  TError = ErrorType<BadRequestResponse | UnauthorizedResponse | TooManyRequestsResponse>,
+  TError = ErrorType<
+    BadRequestResponse | UnauthorizedResponse | TooManyRequestsResponse | UnavailableResponse
+  >,
 >(
   params: undefined | ListRemindersParams,
   options: {
@@ -138,7 +143,9 @@ export function useListReminders<
 ): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useListReminders<
   TData = Awaited<ReturnType<typeof listReminders>>,
-  TError = ErrorType<BadRequestResponse | UnauthorizedResponse | TooManyRequestsResponse>,
+  TError = ErrorType<
+    BadRequestResponse | UnauthorizedResponse | TooManyRequestsResponse | UnavailableResponse
+  >,
 >(
   params?: ListRemindersParams,
   options?: {
@@ -157,7 +164,9 @@ export function useListReminders<
 ): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useListReminders<
   TData = Awaited<ReturnType<typeof listReminders>>,
-  TError = ErrorType<BadRequestResponse | UnauthorizedResponse | TooManyRequestsResponse>,
+  TError = ErrorType<
+    BadRequestResponse | UnauthorizedResponse | TooManyRequestsResponse | UnavailableResponse
+  >,
 >(
   params?: ListRemindersParams,
   options?: {
@@ -172,7 +181,9 @@ export function useListReminders<
 
 export function useListReminders<
   TData = Awaited<ReturnType<typeof listReminders>>,
-  TError = ErrorType<BadRequestResponse | UnauthorizedResponse | TooManyRequestsResponse>,
+  TError = ErrorType<
+    BadRequestResponse | UnauthorizedResponse | TooManyRequestsResponse | UnavailableResponse
+  >,
 >(
   params?: ListRemindersParams,
   options?: {
@@ -333,7 +344,9 @@ export const getGetReminderQueryKey = (id: string) => {
 
 export const getGetReminderQueryOptions = <
   TData = Awaited<ReturnType<typeof getReminder>>,
-  TError = ErrorType<UnauthorizedResponse | NotFoundResponse | TooManyRequestsResponse>,
+  TError = ErrorType<
+    UnauthorizedResponse | NotFoundResponse | TooManyRequestsResponse | UnavailableResponse
+  >,
 >(
   id: string,
   options?: {
@@ -360,12 +373,14 @@ export const getGetReminderQueryOptions = <
 
 export type GetReminderQueryResult = NonNullable<Awaited<ReturnType<typeof getReminder>>>
 export type GetReminderQueryError = ErrorType<
-  UnauthorizedResponse | NotFoundResponse | TooManyRequestsResponse
+  UnauthorizedResponse | NotFoundResponse | TooManyRequestsResponse | UnavailableResponse
 >
 
 export function useGetReminder<
   TData = Awaited<ReturnType<typeof getReminder>>,
-  TError = ErrorType<UnauthorizedResponse | NotFoundResponse | TooManyRequestsResponse>,
+  TError = ErrorType<
+    UnauthorizedResponse | NotFoundResponse | TooManyRequestsResponse | UnavailableResponse
+  >,
 >(
   id: string,
   options: {
@@ -384,7 +399,9 @@ export function useGetReminder<
 ): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useGetReminder<
   TData = Awaited<ReturnType<typeof getReminder>>,
-  TError = ErrorType<UnauthorizedResponse | NotFoundResponse | TooManyRequestsResponse>,
+  TError = ErrorType<
+    UnauthorizedResponse | NotFoundResponse | TooManyRequestsResponse | UnavailableResponse
+  >,
 >(
   id: string,
   options?: {
@@ -403,7 +420,9 @@ export function useGetReminder<
 ): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useGetReminder<
   TData = Awaited<ReturnType<typeof getReminder>>,
-  TError = ErrorType<UnauthorizedResponse | NotFoundResponse | TooManyRequestsResponse>,
+  TError = ErrorType<
+    UnauthorizedResponse | NotFoundResponse | TooManyRequestsResponse | UnavailableResponse
+  >,
 >(
   id: string,
   options?: {
@@ -418,7 +437,9 @@ export function useGetReminder<
 
 export function useGetReminder<
   TData = Awaited<ReturnType<typeof getReminder>>,
-  TError = ErrorType<UnauthorizedResponse | NotFoundResponse | TooManyRequestsResponse>,
+  TError = ErrorType<
+    UnauthorizedResponse | NotFoundResponse | TooManyRequestsResponse | UnavailableResponse
+  >,
 >(
   id: string,
   options?: {
@@ -584,7 +605,9 @@ export const deleteReminder = async (
 export const getDeleteReminderMutationKey = () => ['deleteReminder'] as const
 
 export const getDeleteReminderMutationOptions = <
-  TError = ErrorType<UnauthorizedResponse | NotFoundResponse | TooManyRequestsResponse>,
+  TError = ErrorType<
+    UnauthorizedResponse | NotFoundResponse | TooManyRequestsResponse | UnavailableResponse
+  >,
   TContext = unknown,
 >(options?: {
   mutation?: UseMutationOptions<
@@ -622,7 +645,7 @@ export const getDeleteReminderMutationOptions = <
 export type DeleteReminderMutationResult = NonNullable<Awaited<ReturnType<typeof deleteReminder>>>
 
 export type DeleteReminderMutationError = ErrorType<
-  UnauthorizedResponse | NotFoundResponse | TooManyRequestsResponse
+  UnauthorizedResponse | NotFoundResponse | TooManyRequestsResponse | UnavailableResponse
 >
 export type DeleteReminderMutationVariables = { id: string }
 
@@ -630,7 +653,9 @@ export type DeleteReminderMutationVariables = { id: string }
  * @summary Delete a reminder
  */
 export const useDeleteReminder = <
-  TError = ErrorType<UnauthorizedResponse | NotFoundResponse | TooManyRequestsResponse>,
+  TError = ErrorType<
+    UnauthorizedResponse | NotFoundResponse | TooManyRequestsResponse | UnavailableResponse
+  >,
   TContext = unknown,
 >(
   options?: {
@@ -671,7 +696,9 @@ export const markReminderDone = async (
 export const getMarkReminderDoneMutationKey = () => ['markReminderDone'] as const
 
 export const getMarkReminderDoneMutationOptions = <
-  TError = ErrorType<UnauthorizedResponse | NotFoundResponse | TooManyRequestsResponse>,
+  TError = ErrorType<
+    UnauthorizedResponse | NotFoundResponse | TooManyRequestsResponse | UnavailableResponse
+  >,
   TContext = unknown,
 >(options?: {
   mutation?: UseMutationOptions<
@@ -711,7 +738,7 @@ export type MarkReminderDoneMutationResult = NonNullable<
 >
 
 export type MarkReminderDoneMutationError = ErrorType<
-  UnauthorizedResponse | NotFoundResponse | TooManyRequestsResponse
+  UnauthorizedResponse | NotFoundResponse | TooManyRequestsResponse | UnavailableResponse
 >
 export type MarkReminderDoneMutationVariables = { id: string }
 
@@ -719,7 +746,9 @@ export type MarkReminderDoneMutationVariables = { id: string }
  * @summary Mark done (idempotent)
  */
 export const useMarkReminderDone = <
-  TError = ErrorType<UnauthorizedResponse | NotFoundResponse | TooManyRequestsResponse>,
+  TError = ErrorType<
+    UnauthorizedResponse | NotFoundResponse | TooManyRequestsResponse | UnavailableResponse
+  >,
   TContext = unknown,
 >(
   options?: {

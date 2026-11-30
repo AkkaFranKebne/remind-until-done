@@ -29,6 +29,7 @@ import type {
   RegisterDevice,
   TooManyRequestsResponse,
   UnauthorizedResponse,
+  UnavailableResponse,
 } from '../model'
 
 import { apiFetch } from '../../mutator'
@@ -73,7 +74,7 @@ export const getListDevicesQueryKey = () => {
 
 export const getListDevicesQueryOptions = <
   TData = Awaited<ReturnType<typeof listDevices>>,
-  TError = ErrorType<UnauthorizedResponse | TooManyRequestsResponse>,
+  TError = ErrorType<UnauthorizedResponse | TooManyRequestsResponse | UnavailableResponse>,
 >(options?: {
   query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof listDevices>>, TError, TData>>
   request?: SecondParameter<typeof apiFetch>
@@ -93,11 +94,13 @@ export const getListDevicesQueryOptions = <
 }
 
 export type ListDevicesQueryResult = NonNullable<Awaited<ReturnType<typeof listDevices>>>
-export type ListDevicesQueryError = ErrorType<UnauthorizedResponse | TooManyRequestsResponse>
+export type ListDevicesQueryError = ErrorType<
+  UnauthorizedResponse | TooManyRequestsResponse | UnavailableResponse
+>
 
 export function useListDevices<
   TData = Awaited<ReturnType<typeof listDevices>>,
-  TError = ErrorType<UnauthorizedResponse | TooManyRequestsResponse>,
+  TError = ErrorType<UnauthorizedResponse | TooManyRequestsResponse | UnavailableResponse>,
 >(
   options: {
     query: Partial<UseQueryOptions<Awaited<ReturnType<typeof listDevices>>, TError, TData>> &
@@ -115,7 +118,7 @@ export function useListDevices<
 ): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useListDevices<
   TData = Awaited<ReturnType<typeof listDevices>>,
-  TError = ErrorType<UnauthorizedResponse | TooManyRequestsResponse>,
+  TError = ErrorType<UnauthorizedResponse | TooManyRequestsResponse | UnavailableResponse>,
 >(
   options?: {
     query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof listDevices>>, TError, TData>> &
@@ -133,7 +136,7 @@ export function useListDevices<
 ): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useListDevices<
   TData = Awaited<ReturnType<typeof listDevices>>,
-  TError = ErrorType<UnauthorizedResponse | TooManyRequestsResponse>,
+  TError = ErrorType<UnauthorizedResponse | TooManyRequestsResponse | UnavailableResponse>,
 >(
   options?: {
     query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof listDevices>>, TError, TData>>
@@ -147,7 +150,7 @@ export function useListDevices<
 
 export function useListDevices<
   TData = Awaited<ReturnType<typeof listDevices>>,
-  TError = ErrorType<UnauthorizedResponse | TooManyRequestsResponse>,
+  TError = ErrorType<UnauthorizedResponse | TooManyRequestsResponse | UnavailableResponse>,
 >(
   options?: {
     query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof listDevices>>, TError, TData>>
@@ -205,7 +208,9 @@ export const registerDevice = async (
 export const getRegisterDeviceMutationKey = () => ['registerDevice'] as const
 
 export const getRegisterDeviceMutationOptions = <
-  TError = ErrorType<BadRequestResponse | UnauthorizedResponse | TooManyRequestsResponse>,
+  TError = ErrorType<
+    BadRequestResponse | UnauthorizedResponse | TooManyRequestsResponse | UnavailableResponse
+  >,
   TContext = unknown,
 >(options?: {
   mutation?: UseMutationOptions<
@@ -243,7 +248,7 @@ export const getRegisterDeviceMutationOptions = <
 export type RegisterDeviceMutationResult = NonNullable<Awaited<ReturnType<typeof registerDevice>>>
 export type RegisterDeviceMutationBody = RegisterDevice
 export type RegisterDeviceMutationError = ErrorType<
-  BadRequestResponse | UnauthorizedResponse | TooManyRequestsResponse
+  BadRequestResponse | UnauthorizedResponse | TooManyRequestsResponse | UnavailableResponse
 >
 export type RegisterDeviceMutationVariables = { data: RegisterDevice }
 
@@ -251,7 +256,9 @@ export type RegisterDeviceMutationVariables = { data: RegisterDevice }
  * @summary Register this device. Replaces any previously registered device of the user (one device per user)
  */
 export const useRegisterDevice = <
-  TError = ErrorType<BadRequestResponse | UnauthorizedResponse | TooManyRequestsResponse>,
+  TError = ErrorType<
+    BadRequestResponse | UnauthorizedResponse | TooManyRequestsResponse | UnavailableResponse
+  >,
   TContext = unknown,
 >(
   options?: {
@@ -292,7 +299,9 @@ export const deleteDevice = async (
 export const getDeleteDeviceMutationKey = () => ['deleteDevice'] as const
 
 export const getDeleteDeviceMutationOptions = <
-  TError = ErrorType<UnauthorizedResponse | NotFoundResponse | TooManyRequestsResponse>,
+  TError = ErrorType<
+    UnauthorizedResponse | NotFoundResponse | TooManyRequestsResponse | UnavailableResponse
+  >,
   TContext = unknown,
 >(options?: {
   mutation?: UseMutationOptions<
@@ -330,7 +339,7 @@ export const getDeleteDeviceMutationOptions = <
 export type DeleteDeviceMutationResult = NonNullable<Awaited<ReturnType<typeof deleteDevice>>>
 
 export type DeleteDeviceMutationError = ErrorType<
-  UnauthorizedResponse | NotFoundResponse | TooManyRequestsResponse
+  UnauthorizedResponse | NotFoundResponse | TooManyRequestsResponse | UnavailableResponse
 >
 export type DeleteDeviceMutationVariables = { id: string }
 
@@ -338,7 +347,9 @@ export type DeleteDeviceMutationVariables = { id: string }
  * @summary Unregister a device
  */
 export const useDeleteDevice = <
-  TError = ErrorType<UnauthorizedResponse | NotFoundResponse | TooManyRequestsResponse>,
+  TError = ErrorType<
+    UnauthorizedResponse | NotFoundResponse | TooManyRequestsResponse | UnavailableResponse
+  >,
   TContext = unknown,
 >(
   options?: {

@@ -99,6 +99,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TooManyRequests"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
           }
         }
       },
@@ -140,6 +143,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TooManyRequests"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
           }
         }
       },
@@ -231,6 +237,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TooManyRequests"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
           }
         }
       },
@@ -274,7 +283,7 @@
             "$ref": "#/components/responses/TooManyRequests"
           },
           "503": {
-            "description": "Could not schedule the reminder task; nothing was saved or retry is safe",
+            "description": "Could not schedule the reminder task; nothing was saved or retry is safe; or the database can't be reached (code down, see Unavailable)",
             "content": {
               "application/json": {
                 "schema": {
@@ -323,6 +332,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TooManyRequests"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
           }
         }
       },
@@ -369,7 +381,7 @@
             "$ref": "#/components/responses/TooManyRequests"
           },
           "503": {
-            "description": "Could not reschedule the reminder task",
+            "description": "Could not reschedule the reminder task; or the database can't be reached (code down, see Unavailable)",
             "content": {
               "application/json": {
                 "schema": {
@@ -398,6 +410,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TooManyRequests"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
           }
         }
       }
@@ -439,6 +454,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TooManyRequests"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
           }
         }
       }
@@ -477,6 +495,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TooManyRequests"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
           }
         }
       },
@@ -515,6 +536,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TooManyRequests"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
           }
         }
       }
@@ -549,6 +573,9 @@
           },
           "429": {
             "$ref": "#/components/responses/TooManyRequests"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
           }
         }
       }
@@ -1007,6 +1034,16 @@
             }
           }
         },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Unavailable": {
+        "description": "The database can't be reached (code down): rud. is down for a while, for example Neon's free plan suspended at its monthly limit. The sign-in is fine, so keep it and try again later",
         "content": {
           "application/json": {
             "schema": {

@@ -16,6 +16,8 @@ export type AuthState =
   | { status: 'signedOut'; error?: string; byUser?: boolean; accountDeleted?: boolean }
   | { status: 'notInvited'; email: string | null }
   | { status: 'offline' }
+  /** The API can't reach its database (503 down, decision 94): the session stays. */
+  | { status: 'down' }
   | { status: 'signedIn'; user: AuthUser }
 
 export type AuthContextValue = {
@@ -25,7 +27,8 @@ export type AuthContextValue = {
   signIn: () => Promise<void>
   signOut: () => Promise<void>
   /** The connection is back: ask the API again who this is. */
-  retrySignIn: () => void
+  /** Asks GET /me again for the current session; resolves when the answer is in. */
+  retrySignIn: () => Promise<void>
   /** The API has deleted the account: end the session, and the login page says so once. */
   accountDeleted: () => Promise<void>
 }

@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/AkkaFranKebne/remind-until-done/api/internal/auth"
+	"github.com/AkkaFranKebne/remind-until-done/api/internal/db"
 	"github.com/AkkaFranKebne/remind-until-done/api/internal/users"
 )
 
@@ -84,6 +85,19 @@ func (a *API) requireUser(next http.HandlerFunc) http.HandlerFunc {
 				return
 			}
 			u, err = a.users.FindOrCreate(ctx, id.UID, id.Email)
+		}
+		if err != nil && ctx.Err() != nil {
+			// The caller hung up (a closed tab): nobody gets an answer, and it says nothing about
+			// the database, which Unreachable would otherwise count as a timeout.
+			a.log.InfoContext(ctx, "client gone during user lookup", "uid", id.UID)
+			return
+		}
+		if err != nil && db.Unreachable(err) {
+			// Every signed-in request starts here, so this one check covers them all: the app
+			// shows "rud. is down for a bit" and keeps the user signed in (decision 94).
+			a.log.ErrorContext(ctx, "database unreachable", "uid", id.UID, "err", err)
+			writeError(w, http.StatusServiceUnavailable, "down", "rud. is down for a bit, try again later")
+			return
 		}
 		if err != nil {
 			a.log.ErrorContext(ctx, "user lookup failed", "uid", id.UID, "err", err)

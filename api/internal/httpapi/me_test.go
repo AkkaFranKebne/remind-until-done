@@ -5,13 +5,17 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
+	"net"
 	"net/http"
 	"net/http/httptest"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/AkkaFranKebne/remind-until-done/api/internal/auth"
+	"github.com/AkkaFranKebne/remind-until-done/api/internal/db"
 	"github.com/AkkaFranKebne/remind-until-done/api/internal/logging"
 	"github.com/AkkaFranKebne/remind-until-done/api/internal/users"
 )
@@ -257,6 +261,44 @@ func TestDatabaseErrorIsA500WithoutDetails(t *testing.T) {
 		t.Fatalf("got %d %q, want 500 internal", status, errorCode(body))
 	}
 	if msg := body["error"].(map[string]any)["message"]; strings.Contains(msg.(string), "db.internal") {
+		t.Errorf("error message %q leaks internal details", msg)
+	}
+}
+
+// unreachableErr is what pgx returns when nothing answers: here a local port nobody listens on.
+func unreachableErr(t *testing.T) error {
+	t.Helper()
+	l, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	addr := l.Addr().String()
+	_ = l.Close()
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	pool, err := db.Open(ctx, "postgres://rud:x@"+addr+"/rud?sslmode=disable", false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer pool.Close()
+	_, err = pool.Exec(ctx, `SELECT 1`)
+	if err == nil {
+		t.Fatal("a closed port answered")
+	}
+	return fmt.Errorf("find user: %w", err)
+}
+
+func TestDatabaseUnreachableIsA503(t *testing.T) {
+	// Neon suspended at its monthly limit, or an outage: 503 "down", the app keeps the user signed in and
+	// says rud. is down (decision 94). Any other database error stays a 500 (the test above).
+	api := newMeAPI()
+	api.users.err = unreachableErr(t)
+
+	status, body := api.call(t, "GET", "/api/v1/me", "Bearer "+invitedToken, "")
+	if status != 503 || errorCode(body) != "down" {
+		t.Fatalf("got %d %q, want 503 down", status, errorCode(body))
+	}
+	if msg := body["error"].(map[string]any)["message"].(string); strings.Contains(msg, "127.0.0.1") {
 		t.Errorf("error message %q leaks internal details", msg)
 	}
 }

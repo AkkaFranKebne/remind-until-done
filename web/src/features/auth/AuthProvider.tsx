@@ -5,7 +5,7 @@ import type { AuthClient, AuthUser } from '../../lib/authClient'
 import { AuthContext, type AuthContextValue, type AuthState } from './useAuth'
 import { meQueryOptions } from './useMe'
 
-const noRetry = () => {}
+const noRetry = () => Promise.resolve()
 
 const SIGN_IN_FAILED = 'Sign-in failed. Check your connection and try again.'
 
@@ -53,23 +53,22 @@ export function AuthProvider({ client, children }: { client: AuthClient; childre
         )
         return
       }
-      const load = () => {
-        void loadMe(queryClient, user).then(({ next, signOut, again }) => {
+      const load = () =>
+        loadMe(queryClient, user).then(({ next, signOut, again }) => {
           if (run !== current) return
           if (again) {
             // The splash while it waits, also after Try again on the offline screen: the
             // connection is fine, so "offline" would be wrong.
             setState(next)
-            later = window.setTimeout(load, RATE_LIMITED_RETRY_MS)
+            later = window.setTimeout(() => void load(), RATE_LIMITED_RETRY_MS)
             return
           }
           setState(next) // first show the result ...
           // ... then sign out (that event keeps this state). A failed sign-out changes nothing.
           if (signOut) client.signOut().catch(() => {})
         })
-      }
       retry.current = load
-      load()
+      void load()
     })
     return () => {
       current = -1
@@ -133,6 +132,10 @@ async function loadMe(
     // connection is back. Any other failure ends it.
     if (e instanceof ApiError && e.status === 0)
       return { next: { status: 'offline' }, signOut: false }
+    // rud. is down (its database can't be reached, decision 94): the session is fine, so keep
+    // it. DownScreen asks again.
+    if (e instanceof ApiError && e.status === 503 && e.code === 'down')
+      return { next: { status: 'down' }, signOut: false }
     // Over the rate limit: nothing is wrong with the session, so keep it and ask again soon.
     if (e instanceof ApiError && e.status === 429)
       return { next: { status: 'checking' }, signOut: false, again: true }

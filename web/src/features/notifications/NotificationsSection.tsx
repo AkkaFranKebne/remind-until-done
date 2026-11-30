@@ -4,9 +4,9 @@ import type { ReactNode } from 'react'
 import { Button } from '../../components/ui/Button'
 import { StepsCard } from '../../components/ui/StepsCard'
 import { useToast } from '../../components/ui/useToast'
-import { readIos, type Ios } from '../pwa/platform'
+import { type Ios, isAndroid, readIos } from '../pwa/platform'
 import { TabInstallHint } from '../pwa/TabInstallHint'
-import { FindRud, MacMutedTip, PreviewsTip } from './DeviceTips'
+import { BatteryTip, DoNotDisturbTip, FindRud, MacMutedTip, PreviewsTip } from './DeviceTips'
 import { MOVED_HERE_TOAST, useNotifications, type NotificationState } from './useNotifications'
 import { ERROR, errorText } from '../../lib/api/errorText'
 
@@ -52,7 +52,7 @@ type Platform = 'iPhone' | 'iPad' | 'Android' | 'desktop'
 function platformNow(): Platform {
   const ios = readIos(navigator.userAgent, navigator.maxTouchPoints)
   if (ios) return ios.device
-  return /Android/i.test(navigator.userAgent) ? 'Android' : 'desktop'
+  return isAndroid(navigator.userAgent) ? 'Android' : 'desktop'
 }
 
 const blockedBy: Record<Platform, string> = {
@@ -170,6 +170,8 @@ export function NotificationsSection() {
         {state === 'on' ? (
           <>
             <PreviewsTip />
+            <DoNotDisturbTip />
+            <BatteryTip />
             <MacMutedTip />
           </>
         ) : null}

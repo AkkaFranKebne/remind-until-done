@@ -1,5 +1,5 @@
 import { IPHONE_15_7, IPHONE_17 } from '../../test-utils/device'
-import { focusesAfterSlideIn, isTooOld, macBrowser, readIos } from './platform'
+import { focusesAfterSlideIn, isAndroid, isTooOld, macBrowser, readIos } from './platform'
 
 const IPAD =
   'Mozilla/5.0 (iPad; CPU OS 16_3_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.3 Mobile/15E148 Safari/604.1'
@@ -74,4 +74,18 @@ describe('focusesAfterSlideIn (a form sheet focuses its field once it is in plac
   it('not with a mouse: no on-screen keyboard', () => {
     expect(focusesAfterSlideIn(null, false)).toBe(false)
   })
+})
+
+test('isAndroid: Android phones, even with the version Chrome hides; not iPhone or a Mac', () => {
+  expect(
+    isAndroid(
+      'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 Chrome/145.0.0.0 Mobile Safari/537.36',
+    ),
+  ).toBe(true)
+  expect(isAndroid(IPHONE_17)).toBe(false)
+  expect(
+    isAndroid(
+      'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/141.0.0.0 Safari/537.36',
+    ),
+  ).toBe(false)
 })

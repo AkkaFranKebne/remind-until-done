@@ -80,11 +80,11 @@ func TestUpdate(t *testing.T) {
 		t.Errorf("after setting only the timezone = %+v, want the other settings unchanged", got)
 	}
 
-	got, err = repo.Update(ctx, u.ID, users.Settings{DefaultTimeOfDay: ptr("07:30"), DefaultNagIntervalMin: ptr(15)})
+	got, err = repo.Update(ctx, u.ID, users.Settings{DefaultTimeOfDay: ptr("07:30"), DefaultNagIntervalMin: ptr(5)})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got.Timezone != "Europe/Stockholm" || got.DefaultTimeOfDay != "07:30" || got.DefaultNagIntervalMin != 15 {
+	if got.Timezone != "Europe/Stockholm" || got.DefaultTimeOfDay != "07:30" || got.DefaultNagIntervalMin != 5 {
 		t.Errorf("after the second update = %+v", got)
 	}
 }
@@ -103,7 +103,7 @@ func TestUpdateRefusesBadValues(t *testing.T) {
 		"server's local zone": {Timezone: ptr("Local")},
 		"time without colon":  {DefaultTimeOfDay: ptr("0900")},
 		"hour 24":             {DefaultTimeOfDay: ptr("24:00")},
-		"5-minute interval":   {DefaultNagIntervalMin: ptr(5)},
+		"4-minute interval":   {DefaultNagIntervalMin: ptr(4)},
 		"interval over a day": {DefaultNagIntervalMin: ptr(1441)},
 	} {
 		t.Run(name, func(t *testing.T) {

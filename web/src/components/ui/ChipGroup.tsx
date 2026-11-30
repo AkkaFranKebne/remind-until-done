@@ -25,7 +25,7 @@ const legendVariants = cva('text-sm', {
 /**
  * Pick exactly one of a few options, shown as pills: the nag interval ("Then nag me every")
  * and the due-time quick picks ("When should we start?"). Built on Base UI's Radio Group, so
- * it's a radio group to screen readers ("1 h, radio, 3 of 7") and arrow keys move between
+ * it's a radio group to screen readers ("1 h, radio, 3 of 8") and arrow keys move between
  * options; it only looks like chips. 44px tall, so every pill is an easy tap.
  * Design Inventory → Components → "IntervalChips · TimeChips".
  */

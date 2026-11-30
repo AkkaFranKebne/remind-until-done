@@ -121,10 +121,15 @@ func TestUserDefaultsAndChecks(t *testing.T) {
 		t.Errorf("defaults = %d min, %q; want 60 min, UTC (design doc 0, default configuration)", interval, tz)
 	}
 
-	// The database itself refuses values outside the allowed range (15 min to 24 h).
+	// The database itself refuses values outside the allowed range (5 min to 24 h, V5).
 	_, err = pool.Exec(ctx,
-		`INSERT INTO users (firebase_uid, email, default_nag_interval_min) VALUES ('uid-2', 'b@example.com', 5)`)
+		`INSERT INTO users (firebase_uid, email, default_nag_interval_min) VALUES ('uid-2', 'b@example.com', 4)`)
 	if err == nil {
-		t.Error("a 5-minute nag interval was accepted, want the CHECK constraint to refuse it")
+		t.Error("a 4-minute nag interval was accepted, want the CHECK constraint to refuse it")
+	}
+	_, err = pool.Exec(ctx,
+		`INSERT INTO users (firebase_uid, email, default_nag_interval_min) VALUES ('uid-3', 'c@example.com', 5)`)
+	if err != nil {
+		t.Errorf("a 5-minute nag interval was refused, want the CHECK constraint to allow it: %v", err)
 	}
 }

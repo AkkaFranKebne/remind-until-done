@@ -38,7 +38,7 @@ export const listRemindersResponseItemsItemTitleMax = 200
 
 export const listRemindersResponseItemsItemNoteMax = 200
 
-export const listRemindersResponseItemsItemNagIntervalMinMin = 15
+export const listRemindersResponseItemsItemNagIntervalMinMin = 5
 export const listRemindersResponseItemsItemNagIntervalMinMax = 1440
 
 export const listRemindersResponseItemsItemLineMax = 140
@@ -109,7 +109,7 @@ export const createReminderBodyTitleMax = 200
 
 export const createReminderBodyNoteMax = 200
 
-export const createReminderBodyNagIntervalMinMin = 15
+export const createReminderBodyNagIntervalMinMin = 5
 export const createReminderBodyNagIntervalMinMax = 1440
 
 export const CreateReminderBody = /*#__PURE__*/ zod.object({
@@ -144,7 +144,7 @@ export const createReminderResponseTitleMax = 200
 
 export const createReminderResponseNoteMax = 200
 
-export const createReminderResponseNagIntervalMinMin = 15
+export const createReminderResponseNagIntervalMinMin = 5
 export const createReminderResponseNagIntervalMinMax = 1440
 
 export const createReminderResponseLineMax = 140
@@ -210,7 +210,7 @@ export const getReminderResponseTitleMax = 200
 
 export const getReminderResponseNoteMax = 200
 
-export const getReminderResponseNagIntervalMinMin = 15
+export const getReminderResponseNagIntervalMinMin = 5
 export const getReminderResponseNagIntervalMinMax = 1440
 
 export const getReminderResponseLineMax = 140
@@ -276,7 +276,7 @@ export const updateReminderBodyTitleMax = 200
 
 export const updateReminderBodyNoteMax = 200
 
-export const updateReminderBodyNagIntervalMinMin = 15
+export const updateReminderBodyNagIntervalMinMin = 5
 export const updateReminderBodyNagIntervalMinMax = 1440
 
 export const UpdateReminderBody = /*#__PURE__*/ zod.object({
@@ -314,7 +314,7 @@ export const updateReminderResponseTitleMax = 200
 
 export const updateReminderResponseNoteMax = 200
 
-export const updateReminderResponseNagIntervalMinMin = 15
+export const updateReminderResponseNagIntervalMinMin = 5
 export const updateReminderResponseNagIntervalMinMax = 1440
 
 export const updateReminderResponseLineMax = 140
@@ -389,7 +389,7 @@ export const markReminderDoneResponseTitleMax = 200
 
 export const markReminderDoneResponseNoteMax = 200
 
-export const markReminderDoneResponseNagIntervalMinMin = 15
+export const markReminderDoneResponseNagIntervalMinMin = 5
 export const markReminderDoneResponseNagIntervalMinMax = 1440
 
 export const markReminderDoneResponseLineMax = 140

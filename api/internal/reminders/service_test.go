@@ -94,9 +94,10 @@ func TestCreate(t *testing.T) {
 		t.Errorf("%d 'created' events, want 1", events)
 	}
 
-	own, err := s.Create(ctx, user, reminders.CreateInput{Title: "Call mum", DueAt: in(3), NagIntervalMin: ptr(15)})
-	if err != nil || own.NagIntervalMin != 15 {
-		t.Errorf("own nag interval: %v %d, want 15", err, own.NagIntervalMin)
+	// 5 minutes, the shortest: the database's check allows it too (V5).
+	own, err := s.Create(ctx, user, reminders.CreateInput{Title: "Call mum", DueAt: in(3), NagIntervalMin: ptr(5)})
+	if err != nil || own.NagIntervalMin != 5 {
+		t.Errorf("own nag interval: %v %d, want 5", err, own.NagIntervalMin)
 	}
 }
 
@@ -107,7 +108,7 @@ func TestCreateRefusesBadValues(t *testing.T) {
 		"title too long":    {Title: strings.Repeat("ä", 201), DueAt: in(1)},
 		"due in the past":   {Title: "x", DueAt: in(-1)},
 		"due over a year":   {Title: "x", DueAt: time.Now().AddDate(1, 0, 1)},
-		"nag interval low":  {Title: "x", DueAt: in(1), NagIntervalMin: ptr(14)},
+		"nag interval low":  {Title: "x", DueAt: in(1), NagIntervalMin: ptr(4)},
 		"nag interval high": {Title: "x", DueAt: in(1), NagIntervalMin: ptr(1441)},
 		"NUL in title":      {Title: "a\x00b", DueAt: in(1)},
 		"NUL in note":       {Title: "x", Note: ptr("a\x00b"), DueAt: in(1)},

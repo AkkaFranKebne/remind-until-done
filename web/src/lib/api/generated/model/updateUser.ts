@@ -11,7 +11,7 @@ export interface UpdateUser {
   /** @pattern ^([01]\d|2[0-3]):[0-5]\d$ */
   defaultTimeOfDay?: string
   /**
-   * @minimum 15
+   * @minimum 5
    * @maximum 1440
    */
   defaultNagIntervalMin?: number

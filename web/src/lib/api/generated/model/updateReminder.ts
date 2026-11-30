@@ -22,7 +22,7 @@ export interface UpdateReminder {
   dueAt?: string
   /**
    * A new interval on a nagging reminder moves its next nag: last push plus the new interval, or, if that has passed, the new interval from now. The count goes on
-   * @minimum 15
+   * @minimum 5
    * @maximum 1440
    */
   nagIntervalMin?: number

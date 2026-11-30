@@ -227,7 +227,7 @@ func TestPatchMe(t *testing.T) {
 
 	for name, bad := range map[string]string{
 		"bad timezone":     `{"timezone":"Mars/Olympus"}`,
-		"5-minute default": `{"defaultNagIntervalMin":5}`,
+		"4-minute default": `{"defaultNagIntervalMin":4}`,
 		"unknown field":    `{"email":"other@example.com"}`,
 		"not JSON":         `timezone=Europe/Stockholm`,
 		"too big":          `{"timezone":"` + strings.Repeat("x", 5000) + `"}`,

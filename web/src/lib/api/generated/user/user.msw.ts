@@ -19,7 +19,7 @@ export const getGetMeResponseMock = (
   email: faker.internet.email(),
   timezone: faker.string.alpha({ length: { min: 10, max: 20 } }),
   defaultTimeOfDay: faker.helpers.fromRegExp('^([01]\\d|2[0-3]):[0-5]\\d$'),
-  defaultNagIntervalMin: faker.number.int({ min: 15, max: 1440 }),
+  defaultNagIntervalMin: faker.number.int({ min: 5, max: 1440 }),
   ...overrideResponse,
 })
 
@@ -30,7 +30,7 @@ export const getUpdateMeResponseMock = (
   email: faker.internet.email(),
   timezone: faker.string.alpha({ length: { min: 10, max: 20 } }),
   defaultTimeOfDay: faker.helpers.fromRegExp('^([01]\\d|2[0-3]):[0-5]\\d$'),
-  defaultNagIntervalMin: faker.number.int({ min: 15, max: 1440 }),
+  defaultNagIntervalMin: faker.number.int({ min: 5, max: 1440 }),
   ...overrideResponse,
 })
 

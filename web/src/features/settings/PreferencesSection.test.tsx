@@ -84,6 +84,16 @@ describe('Settings → Preferences', () => {
     expect(patches).toEqual([{ defaultNagIntervalMin: 240 }])
   })
 
+  it('5 min, the shortest, can be the default too', async () => {
+    const patches = recordPatches()
+    const section = await openPreferences()
+
+    fireEvent.click(within(section).getByRole('radio', { name: '5 min' }))
+
+    await waitFor(() => expect(within(section).getByRole('radio', { name: '5 min' })).toBeChecked())
+    expect(patches).toEqual([{ defaultNagIntervalMin: 5 }])
+  })
+
   it('the API refuses: the old interval comes back, with a toast', async () => {
     recordPatches('refuse')
     const section = await openPreferences()

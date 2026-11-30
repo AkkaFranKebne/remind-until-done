@@ -35,7 +35,7 @@ export interface Reminder {
   updatedAt: string
   /**
    * Minutes between repeated pushes until done
-   * @minimum 15
+   * @minimum 5
    * @maximum 1440
    */
   nagIntervalMin: number

@@ -11,7 +11,7 @@ import * as zod from 'zod/mini'
  * @summary Current user and settings
  */
 export const getMeResponseDefaultTimeOfDayRegExp = new RegExp('^([01]\\d|2[0-3]):[0-5]\\d$')
-export const getMeResponseDefaultNagIntervalMinMin = 15
+export const getMeResponseDefaultNagIntervalMinMin = 5
 export const getMeResponseDefaultNagIntervalMinMax = 1440
 
 export const GetMeResponse = /*#__PURE__*/ zod.object({
@@ -34,7 +34,7 @@ export const GetMeResponse = /*#__PURE__*/ zod.object({
  * @summary Update timezone and defaults
  */
 export const updateMeBodyDefaultTimeOfDayRegExp = new RegExp('^([01]\\d|2[0-3]):[0-5]\\d$')
-export const updateMeBodyDefaultNagIntervalMinMin = 15
+export const updateMeBodyDefaultNagIntervalMinMin = 5
 export const updateMeBodyDefaultNagIntervalMinMax = 1440
 
 export const UpdateMeBody = /*#__PURE__*/ zod.object({
@@ -51,7 +51,7 @@ export const UpdateMeBody = /*#__PURE__*/ zod.object({
 })
 
 export const updateMeResponseDefaultTimeOfDayRegExp = new RegExp('^([01]\\d|2[0-3]):[0-5]\\d$')
-export const updateMeResponseDefaultNagIntervalMinMin = 15
+export const updateMeResponseDefaultNagIntervalMinMin = 5
 export const updateMeResponseDefaultNagIntervalMinMax = 1440
 
 export const UpdateMeResponse = /*#__PURE__*/ zod.object({

@@ -690,7 +690,7 @@
           },
           "defaultNagIntervalMin": {
             "type": "integer",
-            "minimum": 15,
+            "minimum": 5,
             "maximum": 1440,
             "example": 60,
             "description": "Minutes between repeated pushes until the reminder is done"
@@ -709,7 +709,7 @@
           },
           "defaultNagIntervalMin": {
             "type": "integer",
-            "minimum": 15,
+            "minimum": 5,
             "maximum": 1440
           }
         }
@@ -776,7 +776,7 @@
           },
           "nagIntervalMin": {
             "type": "integer",
-            "minimum": 15,
+            "minimum": 5,
             "maximum": 1440,
             "description": "Minutes between repeated pushes until done"
           },
@@ -835,7 +835,7 @@
           },
           "nagIntervalMin": {
             "type": "integer",
-            "minimum": 15,
+            "minimum": 5,
             "maximum": 1440,
             "description": "Defaults to the user's defaultNagIntervalMin"
           }
@@ -862,7 +862,7 @@
           },
           "nagIntervalMin": {
             "type": "integer",
-            "minimum": 15,
+            "minimum": 5,
             "maximum": 1440,
             "description": "A new interval on a nagging reminder moves its next nag: last push plus the new interval, or, if that has passed, the new interval from now. The count goes on"
           }

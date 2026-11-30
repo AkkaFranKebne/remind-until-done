@@ -72,7 +72,7 @@ test('Done without a token: says it failed, without calling the API', async () =
   expect(w.show).toHaveBeenCalledTimes(1)
 })
 
-test('Remind later: no API call and nothing opens', async () => {
+test('Remind later on a notification from before decision 98: no API call and nothing opens', async () => {
   const w = worker(answers(200))
 
   await handleClick({ action: 'remind-later', data, tag: 'abc' }, w)

@@ -57,7 +57,7 @@ test('waiting: the countdown to the first push, the interval and 0 / 12, and Don
   expect(screen.getByText('Nagging every').nextElementSibling).toHaveTextContent('1 h')
   expect(screen.getByText('Times bothered').nextElementSibling).toHaveTextContent('0 / 12')
   expect(screen.getByRole('button', { name: 'Done' })).toBeInTheDocument()
-  // Remind later lives only on the Android notification (decided 2026-10-15).
+  // No Remind later anywhere: not on the page, and not on the notification since decision 98.
   expect(screen.queryByRole('button', { name: /Remind later/ })).not.toBeInTheDocument()
   // Opened directly (a notification, a typed address): no tile to return to, so all reminders.
   expect(screen.getByRole('link', { name: 'Back' })).toHaveAttribute('href', '/')

@@ -20,7 +20,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Primary: Story = {}
-export const Ghost: Story = { args: { variant: 'ghost', children: 'Remind later' } }
+export const Ghost: Story = { args: { variant: 'ghost', children: 'Cancel' } }
 /** White with a border: Continue with Google (Login). */
 export const Surface: Story = {
   args: { variant: 'surface', size: 'lg', icon: GoogleIcon, children: 'Continue with Google' },
@@ -37,7 +37,7 @@ export const Loading: Story = { args: { loading: true, children: 'Signing in' } 
 export const Disabled: Story = { args: { disabled: true } }
 export const GhostLoading: Story = { args: { variant: 'ghost', loading: true, children: 'Saving' } }
 export const GhostDisabled: Story = {
-  args: { variant: 'ghost', disabled: true, children: 'Remind later' },
+  args: { variant: 'ghost', disabled: true, children: 'Cancel' },
 }
 
 /** Icon before the text (any Lucide icon). */

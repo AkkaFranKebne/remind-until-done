@@ -196,6 +196,10 @@ describe('Settings → Notifications', () => {
     expect(tip).toHaveTextContent(
       "Your nags will be readable on the lock screen, and maybe you'll become more productive.",
     )
+    // And the Do Not Disturb card next to it (decision 96).
+    expect(
+      within(section).getByRole('heading', { name: 'Nags silenced by Do Not Disturb?' }),
+    ).toBeInTheDocument()
   })
 
   it('On, on an iPad that says "Mac" and no version: iPad wording, under Apps', async () => {

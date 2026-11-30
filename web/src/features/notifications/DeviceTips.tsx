@@ -1,5 +1,5 @@
 import { StepsCard } from '../../components/ui/StepsCard'
-import { macBrowser, readIos, type Ios } from '../pwa/platform'
+import { isAndroid, macBrowser, readIos, type Ios } from '../pwa/platform'
 
 /** iOS 18 put every app under Settings → Apps; before that, apps were further down the list. */
 export function FindRud({ ios }: { ios: Ios }) {
@@ -72,6 +72,97 @@ export function MacMutedTip() {
         </>,
       ]}
       footer={`macOS can mute ${browser} even when rud. says On.`}
+    />
+  )
+}
+
+/**
+ * A web app can't override the mute switch or Do Not Disturb, but people can let rud. through Do
+ * Not Disturb themselves. A grey card with the way, on iPhone, iPad and Android (decision 96). The
+ * menu names come from Apple's and Google's help pages (2026-11-30). Chrome hides the Android
+ * version, so the Android step names the new menu (Modes, Android 15 and later) and the old one.
+ */
+export function DoNotDisturbTip() {
+  const ios = readIos(navigator.userAgent, navigator.maxTouchPoints)
+  if (ios) {
+    return (
+      <StepsCard
+        tone="quiet"
+        title="Nags silenced by Do Not Disturb?"
+        steps={[
+          <>
+            Open {ios.device} <strong>Settings</strong>
+          </>,
+          <>
+            Tap <strong>Focus → Do Not Disturb</strong>
+          </>,
+          <>
+            Tap <strong>Apps</strong> and pick <strong>Allow Notifications From</strong>
+          </>,
+          <>
+            Tap <strong>Add Apps</strong> and pick <strong>rud.</strong>
+          </>,
+        ]}
+        footer={
+          ios.device === 'iPhone'
+            ? 'Do the same for Sleep and any other Focus. Silent mode still mutes the sound. To keep the buzz, turn on Sounds & Haptics → Haptics → Play in Silent Mode.'
+            : "Do the same for Sleep and any other Focus. rud. doesn't believe in rest."
+        }
+      />
+    )
+  }
+  if (!isAndroid(navigator.userAgent)) return null
+  return (
+    <StepsCard
+      tone="quiet"
+      title="Nags silenced by Do Not Disturb?"
+      steps={[
+        <>
+          Open phone <strong>Settings</strong>
+        </>,
+        <>
+          Tap <strong>Modes → Do Not Disturb</strong>. No Modes? Tap{' '}
+          <strong>Notifications → Do Not Disturb</strong>.
+        </>,
+        <>
+          Tap <strong>Apps</strong>
+        </>,
+        <>
+          Add <strong>rud.</strong>
+        </>,
+      ]}
+      footer="Everything else stays quiet. rud. gets through. A phone on silent still wins."
+    />
+  )
+}
+
+/**
+ * Nags that wait until the phone is unlocked: Android's Doze holds back background work while
+ * the screen is off, and on Android rud.'s pushes come in through Chrome. A grey card with the
+ * way to let Chrome run in the background, on Android only (decision 97). The menu names come
+ * from Google's Pixel help (2026-11-30); other makers name them differently.
+ */
+export function BatteryTip() {
+  if (!isAndroid(navigator.userAgent)) return null
+  return (
+    <StepsCard
+      tone="quiet"
+      title="Nags only show up when you unlock?"
+      steps={[
+        <>
+          Open phone <strong>Settings</strong>
+        </>,
+        <>
+          Tap <strong>Apps → See all apps → Chrome</strong>
+        </>,
+        <>
+          Tap <strong>App battery usage → Allow background usage</strong>
+        </>,
+        <>
+          Pick <strong>Unrestricted</strong>
+        </>,
+      ]}
+      footer="rud.'s nags ride in Chrome, so Chrome has to stay awake. If rud. is in the list too, do the same for it."
     />
   )
 }

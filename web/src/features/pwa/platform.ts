@@ -33,6 +33,11 @@ export function readIos(userAgent: string, maxTouchPoints: number): Ios | null {
 }
 
 /** Older than MIN_IOS. An unknown version gets the benefit of the doubt. */
+/** An Android phone or tablet. Chrome hides the version ("Android 10"), but still says Android. */
+export function isAndroid(userAgent: string): boolean {
+  return /Android/i.test(userAgent)
+}
+
 export function isTooOld(ios: Ios): boolean {
   if (!ios.version) return false
   const [major = 0, minor = 0] = ios.version

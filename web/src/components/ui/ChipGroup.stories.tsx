@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { ChipGroup, type ChipOption } from './ChipGroup'
 
 const intervals: ChipOption<string>[] = [
+  { value: '5', label: '5 min' },
   { value: '15', label: '15 min' },
   { value: '30', label: '30 min' },
   { value: '60', label: '1 h' },
@@ -42,7 +43,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/** IntervalChips: 15 min to 24 h, one picked. */
+/** IntervalChips: 5 min to 24 h, one picked. */
 export const Interval: Story = { render: () => <Controlled initial="60" /> }
 
 /** Nothing picked yet (TimeChips before a choice). */

@@ -23,7 +23,7 @@ export interface CreateReminder {
   dueAt: string
   /**
    * Defaults to the user's defaultNagIntervalMin
-   * @minimum 15
+   * @minimum 5
    * @maximum 1440
    */
   nagIntervalMin?: number

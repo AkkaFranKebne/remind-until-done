@@ -15,7 +15,7 @@ export interface User {
   defaultTimeOfDay: string
   /**
    * Minutes between repeated pushes until the reminder is done
-   * @minimum 15
+   * @minimum 5
    * @maximum 1440
    */
   defaultNagIntervalMin: number

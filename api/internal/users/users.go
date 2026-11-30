@@ -37,7 +37,7 @@ type ValidationError struct{ Message string }
 func (e ValidationError) Error() string { return e.Message }
 
 const (
-	MinNagIntervalMin = 15   // same limits as the CHECK in V1__init.sql
+	MinNagIntervalMin = 5    // same limits as the CHECK in V5__nag_interval_5_min.sql
 	MaxNagIntervalMin = 1440 // 24 hours ("Tomorrow")
 )
 

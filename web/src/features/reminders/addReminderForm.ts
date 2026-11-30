@@ -20,8 +20,9 @@ export const MIN_NAG_INTERVAL = createReminderBodyNagIntervalMinMin
 export const MAX_NAG_INTERVAL = createReminderBodyNagIntervalMinMax
 const YEAR_DAYS = 365
 
-/** Inventory → IntervalChips: 15 min to 24 h (values in minutes, as the API wants them). */
+/** Inventory → IntervalChips: 5 min to 24 h (values in minutes, as the API wants them). */
 export const intervalOptions: ChipOption<string>[] = [
+  { value: '5', label: '5 min' },
   { value: '15', label: '15 min' },
   { value: '30', label: '30 min' },
   { value: '60', label: '1 h' },

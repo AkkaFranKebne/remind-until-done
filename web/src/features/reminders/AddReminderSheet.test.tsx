@@ -101,6 +101,7 @@ test('opens with the questions from the Inventory; "Tomorrow <default time>" and
   expect(within(sheet).getByRole('radio', { name: 'Tomorrow 09:00' })).toBeChecked()
   expect(within(sheet).getByRole('radio', { name: '1 h' })).toBeChecked()
   expect(within(sheet).getByRole('radio', { name: 'In 1 h' })).not.toBeChecked()
+  expect(within(sheet).getByRole('radio', { name: '5 min' })).toBeInTheDocument()
   expect(within(sheet).getByRole('radio', { name: '15 min' })).toBeInTheDocument()
 })
 

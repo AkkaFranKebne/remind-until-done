@@ -97,7 +97,7 @@ export function pageCountdown(r: Reminder, now: Date): Countdown | null {
   }
 }
 
-/** "1 h", "15 min": the chip's label, or minutes for a value without a chip. */
+/** "1 h", "5 min": the chip's label, or minutes for a value without a chip. */
 export function intervalLabel(minutes: number): string {
   return intervalOptions.find((o) => o.value === String(minutes))?.label ?? `${minutes} min`
 }

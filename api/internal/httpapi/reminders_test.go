@@ -234,7 +234,7 @@ func TestBadRequestsAre400(t *testing.T) {
 		"dueAt not a time":   {"POST", "/api/v1/reminders", `{"title":"x","dueAt":"tomorrow"}`},
 		"dueAt in the past":  {"POST", "/api/v1/reminders", fmt.Sprintf(`{"title":"x","dueAt":%q}`, dueIn(-1))},
 		"unknown field":      {"POST", "/api/v1/reminders", fmt.Sprintf(`{"title":"x","dueAt":%q,"colour":"red"}`, dueIn(1))},
-		"nag interval low":   {"PATCH", "/api/v1/reminders/" + id, `{"nagIntervalMin":5}`},
+		"nag interval low":   {"PATCH", "/api/v1/reminders/" + id, `{"nagIntervalMin":4}`},
 		"note not text":      {"PATCH", "/api/v1/reminders/" + id, `{"note":42}`},
 		"bad status filter":  {"GET", "/api/v1/reminders?status=overdue", ""},
 		"limit not a number": {"GET", "/api/v1/reminders?limit=many", ""},

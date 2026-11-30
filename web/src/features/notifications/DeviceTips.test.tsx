@@ -84,8 +84,8 @@ describe('BatteryTip: nags that wait for the unlock (decision 97)', () => {
     ).toEqual([
       '1Open phone Settings',
       '2Tap Apps → See all apps → Chrome',
-      '3Tap App battery usage → Allow background usage',
-      '4Pick Unrestricted',
+      '3Tap App battery usage',
+      "4Pick Unrestricted. Don't see it? Tap Allow background usage first.",
     ])
   })
 

@@ -140,7 +140,9 @@ export function DoNotDisturbTip() {
  * Nags that wait until the phone is unlocked: Android's Doze holds back background work while
  * the screen is off, and on Android rud.'s pushes come in through Chrome. A grey card with the
  * way to let Chrome run in the background, on Android only (decision 97). The menu names come
- * from Google's Pixel help (2026-11-30); other makers name them differently.
+ * from Google's Pixel help (2026-11-30); other makers name them differently. Android 14 lists
+ * Unrestricted right on App battery usage (seen on a Pixel 5, whose last Android is 14); newer
+ * Android puts it under Allow background usage, so the last step covers both.
  */
 export function BatteryTip() {
   if (!isAndroid(navigator.userAgent)) return null
@@ -156,10 +158,11 @@ export function BatteryTip() {
           Tap <strong>Apps → See all apps → Chrome</strong>
         </>,
         <>
-          Tap <strong>App battery usage → Allow background usage</strong>
+          Tap <strong>App battery usage</strong>
         </>,
         <>
-          Pick <strong>Unrestricted</strong>
+          Pick <strong>Unrestricted</strong>. Don&apos;t see it? Tap{' '}
+          <strong>Allow background usage</strong> first.
         </>,
       ]}
       footer="rud.'s nags ride in Chrome, so Chrome has to stay awake. If rud. is in the list too, do the same for it."

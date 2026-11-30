@@ -86,7 +86,7 @@ const countdownValue = cva('text-countdown font-bold tracking-wide tabular-nums'
  * The reminder page (/r/:id) for a loaded reminder: its title and note on the state's gradient,
  * a countdown, how often it nags, the funny line, and the actions: Done (the main one; once done,
  * a Delete button instead), edit ("Adjust the trap"), delete (asks first). No "Remind later"
- * here: that's only on the Android notification.
+ * here, and none on the notification either (decision 98).
  * Design Inventory → Phone Screens → "ReminderPage /r/:id" (mockup approved 2026-10-15).
  */
 export function ReminderDetail({

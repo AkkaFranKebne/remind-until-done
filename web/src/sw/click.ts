@@ -22,12 +22,12 @@ type Click = { action: string; data: unknown; tag: string }
  * A tap on a notification (design doc 3.5, decision 72); the phone closed it already.
  * - Done: tells the API. On success nothing more shows. If it fails, a new notification says so,
  *   and tapping that opens the reminder, which has its own Done button.
- * - Remind later: nothing else. The next nag is booked anyway (the last push has no such button).
+ * - Remind later: nothing else. Only notifications shown before decision 98 still have it.
  * - The body: opens the reminder.
  * The token is never logged.
  */
 export async function handleClick({ action, data, tag }: Click, worker: Worker) {
-  if (action === 'remind-later') return
+  if (action === 'remind-later') return // an older notification's button: it only closes
   if (action !== 'done') {
     await worker.open(urlOf(data))
     return

@@ -27,6 +27,7 @@ import type {
   NotInvitedResponse,
   TooManyRequestsResponse,
   UnauthorizedResponse,
+  UnavailableResponse,
   UpdateUser,
   User,
 } from '../model'
@@ -71,7 +72,9 @@ export const getGetMeQueryKey = () => {
 
 export const getGetMeQueryOptions = <
   TData = Awaited<ReturnType<typeof getMe>>,
-  TError = ErrorType<UnauthorizedResponse | NotInvitedResponse | TooManyRequestsResponse>,
+  TError = ErrorType<
+    UnauthorizedResponse | NotInvitedResponse | TooManyRequestsResponse | UnavailableResponse
+  >,
 >(options?: {
   query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getMe>>, TError, TData>>
   request?: SecondParameter<typeof apiFetch>
@@ -92,12 +95,14 @@ export const getGetMeQueryOptions = <
 
 export type GetMeQueryResult = NonNullable<Awaited<ReturnType<typeof getMe>>>
 export type GetMeQueryError = ErrorType<
-  UnauthorizedResponse | NotInvitedResponse | TooManyRequestsResponse
+  UnauthorizedResponse | NotInvitedResponse | TooManyRequestsResponse | UnavailableResponse
 >
 
 export function useGetMe<
   TData = Awaited<ReturnType<typeof getMe>>,
-  TError = ErrorType<UnauthorizedResponse | NotInvitedResponse | TooManyRequestsResponse>,
+  TError = ErrorType<
+    UnauthorizedResponse | NotInvitedResponse | TooManyRequestsResponse | UnavailableResponse
+  >,
 >(
   options: {
     query: Partial<UseQueryOptions<Awaited<ReturnType<typeof getMe>>, TError, TData>> &
@@ -115,7 +120,9 @@ export function useGetMe<
 ): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useGetMe<
   TData = Awaited<ReturnType<typeof getMe>>,
-  TError = ErrorType<UnauthorizedResponse | NotInvitedResponse | TooManyRequestsResponse>,
+  TError = ErrorType<
+    UnauthorizedResponse | NotInvitedResponse | TooManyRequestsResponse | UnavailableResponse
+  >,
 >(
   options?: {
     query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getMe>>, TError, TData>> &
@@ -133,7 +140,9 @@ export function useGetMe<
 ): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useGetMe<
   TData = Awaited<ReturnType<typeof getMe>>,
-  TError = ErrorType<UnauthorizedResponse | NotInvitedResponse | TooManyRequestsResponse>,
+  TError = ErrorType<
+    UnauthorizedResponse | NotInvitedResponse | TooManyRequestsResponse | UnavailableResponse
+  >,
 >(
   options?: {
     query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getMe>>, TError, TData>>
@@ -147,7 +156,9 @@ export function useGetMe<
 
 export function useGetMe<
   TData = Awaited<ReturnType<typeof getMe>>,
-  TError = ErrorType<UnauthorizedResponse | NotInvitedResponse | TooManyRequestsResponse>,
+  TError = ErrorType<
+    UnauthorizedResponse | NotInvitedResponse | TooManyRequestsResponse | UnavailableResponse
+  >,
 >(
   options?: {
     query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getMe>>, TError, TData>>
@@ -206,7 +217,11 @@ export const getUpdateMeMutationKey = () => ['updateMe'] as const
 
 export const getUpdateMeMutationOptions = <
   TError = ErrorType<
-    BadRequestResponse | UnauthorizedResponse | NotInvitedResponse | TooManyRequestsResponse
+    | BadRequestResponse
+    | UnauthorizedResponse
+    | NotInvitedResponse
+    | TooManyRequestsResponse
+    | UnavailableResponse
   >,
   TContext = unknown,
 >(options?: {
@@ -245,7 +260,11 @@ export const getUpdateMeMutationOptions = <
 export type UpdateMeMutationResult = NonNullable<Awaited<ReturnType<typeof updateMe>>>
 export type UpdateMeMutationBody = UpdateUser
 export type UpdateMeMutationError = ErrorType<
-  BadRequestResponse | UnauthorizedResponse | NotInvitedResponse | TooManyRequestsResponse
+  | BadRequestResponse
+  | UnauthorizedResponse
+  | NotInvitedResponse
+  | TooManyRequestsResponse
+  | UnavailableResponse
 >
 export type UpdateMeMutationVariables = { data: UpdateUser }
 
@@ -254,7 +273,11 @@ export type UpdateMeMutationVariables = { data: UpdateUser }
  */
 export const useUpdateMe = <
   TError = ErrorType<
-    BadRequestResponse | UnauthorizedResponse | NotInvitedResponse | TooManyRequestsResponse
+    | BadRequestResponse
+    | UnauthorizedResponse
+    | NotInvitedResponse
+    | TooManyRequestsResponse
+    | UnavailableResponse
   >,
   TContext = unknown,
 >(

@@ -22,7 +22,7 @@ const auth: AuthContextValue = {
   signIn: () => Promise.resolve(),
   signOut: () => Promise.resolve(),
   accountDeleted: () => Promise.resolve(),
-  retrySignIn: () => {},
+  retrySignIn: () => Promise.resolve(),
 }
 
 const hour = 3_600_000

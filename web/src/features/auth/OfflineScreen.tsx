@@ -11,7 +11,7 @@ export function OfflineScreen() {
   const { retrySignIn } = useAuth()
   return (
     <CenteredScreen header={<TopBar showSettings={false} />}>
-      <OfflineContent onBack={retrySignIn} />
+      <OfflineContent onBack={() => void retrySignIn()} />
     </CenteredScreen>
   )
 }

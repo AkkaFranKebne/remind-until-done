@@ -2,7 +2,7 @@
   "id": "/",
   "name": "rud.",
   "short_name": "rud.",
-  "description": "Remind Until Done: reminders that keep nagging until you tap Done.",
+  "description": "Remind Until Done: reminders that keep nagging until you mark them done.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

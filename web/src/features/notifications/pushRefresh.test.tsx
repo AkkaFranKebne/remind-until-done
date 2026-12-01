@@ -72,14 +72,14 @@ test('the list: any push reloads it (a console test push too); other worker mess
   await waitFor(() => expect(upcomingLoads()).toBe(2))
 })
 
-test('Done closes the reminder’s notification in the tray', async () => {
+test('Mark as done on the page closes the reminder’s notification in the tray', async () => {
   const sw = pretendServiceWorker()
   sw.tray.add(ID)
   sw.tray.add('another-reminder')
   serveReminder(nagging)
   renderApp(`/r/${ID}`, new FakeAuthClient(tester))
 
-  fireEvent.click(await screen.findByRole('button', { name: 'Done' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Mark as done' }))
 
   await waitFor(() => expect(sw.closed).toEqual([ID]))
   expect(sw.tray).toEqual(new Set(['another-reminder']))
@@ -121,6 +121,6 @@ test('a new time closes it: the old nag no longer applies', async () => {
   fireEvent.click(within(sheet).getByRole('radio', { name: 'In 3 h' }))
   fireEvent.click(within(sheet).getByRole('button', { name: 'Save changes' }))
 
-  expect(await screen.findByText('Waiting patiently.')).toBeInTheDocument()
+  expect(await screen.findByText('Waiting patiently to nag you soon.')).toBeInTheDocument()
   await waitFor(() => expect(sw.closed).toEqual([ID]))
 })

@@ -6,7 +6,7 @@ import { Button, ButtonLink } from './Button'
 const meta = {
   title: 'UI/Button',
   component: Button,
-  args: { children: 'Done' },
+  args: { children: 'Mark as done' },
   decorators: [
     (Story) => (
       <div className="flex gap-2.5 p-4">

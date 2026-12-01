@@ -51,12 +51,12 @@ test('waiting: the countdown to the first push, the interval and 0 / 12, and Don
   openPage()
 
   expect(await title()).toBeInTheDocument()
-  expect(screen.getByText('Waiting patiently.')).toBeInTheDocument()
+  expect(screen.getByText('Waiting patiently to nag you soon.')).toBeInTheDocument()
   expect(screen.getByText('Starts in')).toBeInTheDocument()
   expect(screen.getByText('2 d 4 h')).toBeInTheDocument()
   expect(screen.getByText('Nagging every').nextElementSibling).toHaveTextContent('1 h')
   expect(screen.getByText('Times bothered').nextElementSibling).toHaveTextContent('0 / 12')
-  expect(screen.getByRole('button', { name: 'Done' })).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Mark as done' })).toBeInTheDocument()
   // No Remind later anywhere: not on the page, and not on the notification since decision 98.
   expect(screen.queryByRole('button', { name: /Remind later/ })).not.toBeInTheDocument()
   // Opened directly (a notification, a typed address): no tile to return to, so all reminders.
@@ -98,9 +98,9 @@ test('the note shows under the title, line breaks kept; the funny line sits belo
   })
   expect(note).toHaveClass('whitespace-pre-line')
   expect(heading.nextElementSibling).toBe(note)
-  const funny = screen.getByText('Waiting patiently.')
+  const funny = screen.getByText('Waiting patiently to nag you soon.')
   const stats = screen.getByText('Times bothered')
-  // Later in the page than the stats: at the bottom, above Done.
+  // Later in the page than the stats: in the middle, above Mark as done.
   expect(stats.compareDocumentPosition(funny) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
 })
 
@@ -161,14 +161,14 @@ test('Done: the page turns into the done state', async () => {
   const sent = mockReminder({ status: 'sent', nagCount: 2 })
   openPage()
 
-  fireEvent.click(await screen.findByRole('button', { name: 'Done' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Mark as done' }))
 
   expect(await screen.findByText('Done. We knew you had it in you.')).toBeInTheDocument()
   expect(sent).toEqual([{ method: 'done' }])
   expect(screen.getByText('Completed')).toBeInTheDocument()
   expect(screen.getByText('Nagged').nextElementSibling).toHaveTextContent('2 / 12')
   expect(screen.getByText('Took')).toBeInTheDocument()
-  expect(screen.queryByRole('button', { name: 'Done' })).not.toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'Mark as done' })).not.toBeInTheDocument()
 })
 
 test('done: Delete takes the place of Done and asks first, like the trash icon', async () => {
@@ -176,7 +176,7 @@ test('done: Delete takes the place of Done and asks first, like the trash icon',
   openPage()
 
   expect(await title()).toBeInTheDocument()
-  expect(screen.queryByRole('button', { name: 'Done' })).not.toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'Mark as done' })).not.toBeInTheDocument()
   // The trash icon and the big button: the big one has visible text.
   const deleteButton = screen
     .getAllByRole('button', { name: 'Delete' })
@@ -199,7 +199,7 @@ test('a failed Done says so on the page', async () => {
   )
   openPage()
 
-  fireEvent.click(await screen.findByRole('button', { name: 'Done' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Mark as done' }))
 
   expect(await screen.findByRole('alert')).toHaveTextContent(
     'Something went wrong. Try again in a moment.',

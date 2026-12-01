@@ -107,7 +107,7 @@ type Shared = {
   children: ReactNode
 }
 
-/** For actions: Done, Save, Install app. */
+/** For actions: Mark as done, Save, Install app. */
 export function Button({
   variant = 'primary',
   size = 'md',

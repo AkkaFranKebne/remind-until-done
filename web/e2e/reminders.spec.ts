@@ -6,7 +6,7 @@ test('create a reminder, then mark it done', async ({ page }) => {
 
   await row(page, 'Pay the electricity bill').click()
   await expect(page.getByRole('heading', { name: 'Pay the electricity bill' })).toBeVisible()
-  await page.getByRole('button', { name: 'Done', exact: true }).click()
+  await page.getByRole('button', { name: 'Mark as done' }).click()
   await expect(page.getByText('Completed')).toBeVisible()
 
   await page.getByRole('link', { name: 'Back' }).click()

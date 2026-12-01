@@ -72,7 +72,7 @@ test('the list: any push reloads it (a console test push too); other worker mess
   await waitFor(() => expect(upcomingLoads()).toBe(2))
 })
 
-test('Done closes the reminder’s notification in the tray', async () => {
+test('Mark as done on the page closes the reminder’s notification in the tray', async () => {
   const sw = pretendServiceWorker()
   sw.tray.add(ID)
   sw.tray.add('another-reminder')

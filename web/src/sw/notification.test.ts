@@ -29,7 +29,7 @@ test('a push with a done token gets Done only, and keeps the token for it (decis
     data: { reminderId: 'abc', doneToken: 'tok', attempt: '3', maxAttempts: '12' },
   })
 
-  expect(options.actions).toEqual([{ action: 'done', title: 'Mark as done' }])
+  expect(options.actions).toEqual([{ action: 'done', title: 'Done' }])
   expect(options.data).toEqual({ url: '/r/abc', doneToken: 'tok' })
 })
 

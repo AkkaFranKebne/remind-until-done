@@ -49,12 +49,11 @@ const text = (value: unknown): string | undefined =>
   typeof value === 'string' && value !== '' ? value : undefined
 
 /**
- * The notification's one button, worded like the reminder page's (decision 100). sw/click.ts
- * handles it; UX Copy is in the Inventory. No Remind later (decision 98): the next nag comes
- * anyway, so swiping the notification away does the same, and on the lock screen Android asks
- * for the unlock before any button, which a swipe doesn't.
+ * The notification's one button. sw/click.ts handles it; UX Copy is in the Inventory. No Remind
+ * later (decision 98): the next nag comes anyway, so swiping the notification away does the same,
+ * and on the lock screen Android asks for the unlock before any button, which a swipe doesn't.
  */
-const BUTTONS = [{ action: 'done', title: 'Mark as done' }]
+const BUTTONS = [{ action: 'done', title: 'Done' }]
 
 /** Tapping Done failed, and the phone has already closed the notification (decision 72). */
 export function doneFailed(url: string, tag: string): ShownNotification {

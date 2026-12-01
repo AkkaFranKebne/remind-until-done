@@ -79,7 +79,7 @@ test('Done closes the reminder’s notification in the tray', async () => {
   serveReminder(nagging)
   renderApp(`/r/${ID}`, new FakeAuthClient(tester))
 
-  fireEvent.click(await screen.findByRole('button', { name: 'Done' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Mark as done' }))
 
   await waitFor(() => expect(sw.closed).toEqual([ID]))
   expect(sw.tray).toEqual(new Set(['another-reminder']))

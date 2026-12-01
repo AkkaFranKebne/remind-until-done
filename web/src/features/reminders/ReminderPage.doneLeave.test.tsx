@@ -41,7 +41,7 @@ test('Done: after a moment the page leaves for the Done list', async () => {
   })
   const router = openPage()
 
-  fireEvent.click(await screen.findByRole('button', { name: 'Done' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Mark as done' }))
 
   // The done state shows first...
   expect(await screen.findByText('Completed')).toBeInTheDocument()
@@ -57,7 +57,7 @@ test('Done: a sheet opened in that moment holds the page', async () => {
   mockReminder({ status: 'sent', nagCount: 2 })
   const router = openPage()
 
-  fireEvent.click(await screen.findByRole('button', { name: 'Done' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Mark as done' }))
   await screen.findByText('Completed')
   fireEvent.click(screen.getByRole('button', { name: 'Edit' }))
 
@@ -70,7 +70,7 @@ test('Done: the delete sheet holds the page too, and Keep it lets it leave', asy
   mockReminders({ done: [aReminder({ id: ID, title: 'Call the bank', status: 'done' })] })
   const router = openPage()
 
-  fireEvent.click(await screen.findByRole('button', { name: 'Done' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Mark as done' }))
   await screen.findByText('Completed')
   const [trash] = screen.getAllByRole('button', { name: 'Delete' })
   if (!trash) throw new Error('no Delete button')

@@ -270,7 +270,7 @@ export function ReminderDetail({
                 markDone.mutate({ id: reminder.id })
               }}
             >
-              Done
+              Mark as done
             </Button>
           )}
         </div>

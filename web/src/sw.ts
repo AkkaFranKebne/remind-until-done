@@ -19,8 +19,8 @@ import { NavigationRoute, registerRoute } from 'workbox-routing'
 import { handleClick } from './sw/click'
 import { pushArrived } from './sw/messages'
 import { offlinePage } from './sw/offline'
-import { toNotification } from './sw/notification'
-import { closeAllOf, showOnlyNewest } from './sw/show'
+import { toNotification, type ShownNotification } from './sw/notification'
+import { closeAllOf, oneAtATime, showOnlyNewest } from './sw/show'
 import { isInstalledApp, pickWindow } from './sw/windows'
 
 declare const self: ServiceWorkerGlobalScope
@@ -70,6 +70,10 @@ registerRoute(
   },
 )
 
+// Notifications are shown one at a time, so a nag always finds the one before it (src/sw/show.ts).
+const inTurn = oneAtATime()
+const show = (shown: ShownNotification) => inTurn(() => showOnlyNewest(self.registration, shown))
+
 // Push listeners must be registered when the script first runs, or browsers may drop pushes.
 self.addEventListener('push', (event) => {
   let payload: unknown
@@ -79,9 +83,7 @@ self.addEventListener('push', (event) => {
     payload = undefined // not JSON: still show something (iOS requires a notification)
   }
   const shown = toNotification(payload)
-  event.waitUntil(
-    Promise.all([showOnlyNewest(self.registration, shown), tellPages(shown.reminderId)]),
-  )
+  event.waitUntil(Promise.all([show(shown), tellPages(shown.reminderId)]))
 })
 
 /**
@@ -106,8 +108,9 @@ self.addEventListener('notificationclick', (event) => {
       { action: event.action, data, tag },
       {
         open: openOrFocus,
-        show: (shown) => showOnlyNewest(self.registration, shown),
-        closeAll: (doneTag) => closeAllOf(self.registration, doneTag),
+        show,
+        // Queued too: a nag being shown right now is closed after it appears, not before.
+        closeAll: (doneTag) => inTurn(() => closeAllOf(self.registration, doneTag)),
         tellPages,
         post: (url, init) => fetch(url, init),
       },

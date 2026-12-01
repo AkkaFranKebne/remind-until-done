@@ -52,25 +52,22 @@ const DONE_PAUSE_MS = 2000
 const label = 'text-xs font-semibold tracking-wider text-on-grad-fg2 uppercase'
 
 /**
- * The funny line at the bottom, above the button: big, and it comes in when the page opens. From
+ * The funny line in the middle, between the stats and the button: big, and it comes in when the page opens. From
  * push 4 (and overdue) it also wiggles a few times, to draw the eye (Inventory → Motion "Funny
  * line"). Reduced motion: it just shows.
  */
-const funnyLine = cva(
-  'mb-2 text-center text-xl font-bold text-balance motion-reduce:animate-none',
-  {
-    variants: {
-      level: {
-        waiting: 'animate-line-in',
-        'nag-low': 'animate-line-in',
-        'nag-mid': 'animate-line-in-nudge',
-        'nag-high': 'animate-line-in-nudge',
-        overdue: 'animate-line-in-nudge',
-        done: 'animate-line-in',
-      } satisfies Record<RowLevel, string>,
-    },
+const funnyLine = cva('text-center text-title font-bold text-balance motion-reduce:animate-none', {
+  variants: {
+    level: {
+      waiting: 'animate-line-in',
+      'nag-low': 'animate-line-in',
+      'nag-mid': 'animate-line-in-nudge',
+      'nag-high': 'animate-line-in-nudge',
+      overdue: 'animate-line-in-nudge',
+      done: 'animate-line-in',
+    } satisfies Record<RowLevel, string>,
   },
-)
+})
 
 /**
  * The big countdown. While a push is due ("Starting now", 00:00) it pulses until the push
@@ -207,7 +204,7 @@ export function ReminderDetail({
         </h1>
         {reminder.note ? (
           // The note, as typed (line breaks kept), in the title's colour: the line under the
-          // title used to be the funny line, which now sits at the bottom (2026-10-26).
+          // title used to be the funny line, which now sits in the middle (2026-12-01).
           <p className="mt-1.5 text-base break-words whitespace-pre-line">{reminder.note}</p>
         ) : null}
 
@@ -235,19 +232,24 @@ export function ReminderDetail({
           ))}
         </dl>
 
-        <div className="mt-auto flex flex-col gap-2 pt-4">
+        {/* The funny line in the middle of the free space, a size up from the stats (owner,
+            2026-12-01: it was at the bottom, above the button, in text-xl). */}
+        <div className="flex flex-1 items-center justify-center py-6">
           {/* key: a new line (M5: one per push) plays the entrance again. */}
           <p key={line} className={funnyLine({ level })}>
             {done ? (
               <Check
                 aria-hidden="true"
-                size={20}
+                size={24}
                 strokeWidth={2.5}
-                className="mr-1.5 inline align-middle"
+                className="mr-2 inline align-middle"
               />
             ) : null}
             {line}
           </p>
+        </div>
+
+        <div className="flex flex-col gap-2">
           {failed ? (
             <p role="alert" className="text-sm text-error-text">
               {errorText(markDone.error ?? remove.error, ERROR.generic)}

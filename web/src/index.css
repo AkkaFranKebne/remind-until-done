@@ -278,7 +278,7 @@
   --text-lg--line-height: 1.35;
   --text-xl: 1.375rem; /* 22px: logo */
   --text-xl--line-height: 1.25;
-  --text-title: 1.75rem; /* 28px: the reminder's title on its page (owner 2026-10-23) */
+  --text-title: 1.75rem; /* 28px: the reminder's title on its page (owner 2026-10-23), and its funny line (2026-12-01) */
   --text-title--line-height: 1.2;
   --text-countdown: 2.5rem; /* 40px: the countdown on the reminder page */
   --text-countdown--line-height: 1;
@@ -317,7 +317,7 @@
     }
   }
 
-  /* Inventory → Motion "Funny line": the reminder page's line at the bottom comes in (rises and
+  /* Inventory → Motion "Funny line": the reminder page's line in the middle comes in (rises and
      fades in) when the page opens or the line changes. From push 4 it also wiggles a little,
      every 6 s, 3 times, then stays still: it asks for attention, but never forever. One token
      per combination, because a class can set only one animation. Pair with

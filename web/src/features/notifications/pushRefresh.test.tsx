@@ -121,6 +121,6 @@ test('a new time closes it: the old nag no longer applies', async () => {
   fireEvent.click(within(sheet).getByRole('radio', { name: 'In 3 h' }))
   fireEvent.click(within(sheet).getByRole('button', { name: 'Save changes' }))
 
-  expect(await screen.findByText('Waiting patiently.')).toBeInTheDocument()
+  expect(await screen.findByText('Waiting patiently to nag you soon.')).toBeInTheDocument()
   await waitFor(() => expect(sw.closed).toEqual([ID]))
 })

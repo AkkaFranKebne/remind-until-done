@@ -57,7 +57,7 @@ describe('the reminder page', () => {
   })
 
   test('the funny line: fixed text when the API has no line', () => {
-    expect(pageSubLine(reminder())).toBe('Waiting patiently.')
+    expect(pageSubLine(reminder())).toBe('Waiting patiently to nag you soon.')
     expect(pageSubLine(nagging)).toBe('Still here')
     expect(pageSubLine(overdue)).toMatch(/^We gave it everything we had/)
     expect(pageSubLine(reminder({ status: 'done' }))).toBe('Done. We knew you had it in you.')
@@ -67,7 +67,7 @@ describe('the reminder page', () => {
     const line = 'A tiny nudge from your tiny conscience.'
     expect(pageSubLine({ ...nagging, line })).toBe(line)
     expect(pageSubLine(reminder({ status: 'done', line }))).toBe(line)
-    expect(pageSubLine(reminder({ line }))).toBe('Waiting patiently.')
+    expect(pageSubLine(reminder({ line }))).toBe('Waiting patiently to nag you soon.')
     expect(pageSubLine({ ...overdue, line })).toMatch(/^We gave it everything we had/)
   })
 

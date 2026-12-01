@@ -117,7 +117,7 @@ export const Done: Story = {
   },
 }
 
-/** With a note: under the title, line breaks kept. The funny line sits at the bottom. */
+/** With a note: under the title, line breaks kept. The funny line sits in the middle. */
 export const WithNote: Story = {
   args: {
     reminder: reminder({

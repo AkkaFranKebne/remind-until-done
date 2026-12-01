@@ -51,7 +51,7 @@ test('waiting: the countdown to the first push, the interval and 0 / 12, and Don
   openPage()
 
   expect(await title()).toBeInTheDocument()
-  expect(screen.getByText('Waiting patiently.')).toBeInTheDocument()
+  expect(screen.getByText('Waiting patiently to nag you soon.')).toBeInTheDocument()
   expect(screen.getByText('Starts in')).toBeInTheDocument()
   expect(screen.getByText('2 d 4 h')).toBeInTheDocument()
   expect(screen.getByText('Nagging every').nextElementSibling).toHaveTextContent('1 h')
@@ -98,9 +98,9 @@ test('the note shows under the title, line breaks kept; the funny line sits belo
   })
   expect(note).toHaveClass('whitespace-pre-line')
   expect(heading.nextElementSibling).toBe(note)
-  const funny = screen.getByText('Waiting patiently.')
+  const funny = screen.getByText('Waiting patiently to nag you soon.')
   const stats = screen.getByText('Times bothered')
-  // Later in the page than the stats: at the bottom, above Done.
+  // Later in the page than the stats: in the middle, above Mark as done.
   expect(stats.compareDocumentPosition(funny) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
 })
 

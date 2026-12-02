@@ -1,19 +1,84 @@
-# Keeps the GitHub Actions in .github/workflows up to date. They are pinned to commit SHAs
-# (a tag can be moved to other code; a SHA can't), so they no longer update by themselves.
-# Once a week Dependabot opens one PR that bumps them; review and merge it like any PR.
-# Only GitHub Actions: npm and Go updates stay manual for now.
+# Dependabot opens PRs that update our dependencies. Review and merge them like any PR; every one
+# that touches dependencies gets the security-reviewer agent (AGENTS.md).
+#
+# Same rules for every ecosystem:
+# - cooldown: wait 14 days after a release before proposing it. A bad or hacked release is usually
+#   caught and pulled by then.
+# - groups: all minor and patch updates of one ecosystem come as one PR. Major versions come one PR
+#   each: they can break things, so read their release notes first.
+# Security problems don't wait for these schedules: Dependabot alerts (a repo setting) flag a
+# vulnerable package at once.
 version: 2
 updates:
+  # The GitHub Actions in .github/workflows. They are pinned to commit SHAs (a tag can be moved to
+  # other code; a SHA can't), so they don't update by themselves. Weekly: they run with the deploy
+  # login, so we stay close to their fixes.
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
-    # Wait 14 days after a release before proposing it: a bad or hacked release is usually
-    # caught and pulled by then.
     cooldown:
       default-days: 14
     groups:
       actions:
         patterns: ['*']
+    commit-message:
+      prefix: chore
+
+  # The web app's npm packages (web/package.json). Monthly.
+  - package-ecosystem: npm
+    directory: /web
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 14
+    groups:
+      web-minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # MSW 3 waits for the Jest → Vitest decision (AGENTS.md, deferred work).
+      - dependency-name: msw
+        update-types: ['version-update:semver-major']
+    commit-message:
+      prefix: chore
+
+  # The API's Go modules (api/go.mod). Monthly. govulncheck in CI still fails a PR or a deploy as
+  # soon as a module we call has a known vulnerability.
+  - package-ecosystem: gomod
+    directory: /api
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 14
+    groups:
+      api-minor-and-patch:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: chore
+
+  # The API's container base images (api/Dockerfile). Monthly. A new Go version for golang:
+  # also bump the go line in api/go.mod and the CI's Go version in the same PR.
+  - package-ecosystem: docker
+    directory: /api
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 14
+    commit-message:
+      prefix: chore
+
+  # The local Postgres and Flyway images (docker-compose.yml), pinned by digest. Monthly.
+  # A Postgres update must also change postgresImage in api/internal/dbtest/dbtest.go, so the
+  # tests run the same database; do it in the Dependabot PR before merging. No major Postgres
+  # versions: those follow what Neon runs, by hand.
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 14
+    ignore:
+      - dependency-name: postgres
+        update-types: ['version-update:semver-major']
     commit-message:
       prefix: chore

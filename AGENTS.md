@@ -81,7 +81,7 @@ Region and other settings: `infra/envs/*.tfvars` and the GitHub environment vari
 - Any time: a lint rule so app code can't import test-only code (`msw`, `@faker-js/faker`, `*.msw.ts`). The built bundle is already checked (`npm run check:bundle` in CI); a lint rule would catch it earlier, in the editor.
 - Any time: MSW 3 (ES modules only). Under Jest it needs an experimental Node flag plus patches; MSW's docs suggest Vitest. Upgrade together with a Jest → Vitest decision (ask the owner).
 - Any time: remove Editor from the default compute service account.
-- Any time: Dependabot for the container images too (`docker` ecosystem, same cooldown): the semgrep and Flyway images are pinned by digest, and `api/Dockerfile`'s base images use tags only.
+- Any time: pin `api/Dockerfile`'s base images by digest (`golang:1.27@sha256:...`, `distroless/static-debian12:nonroot@sha256:...`). They use tags only, so a changed image under the same tag reaches the next deploy without a PR; `:nonroot` has no version, so Dependabot never proposes an update for it. Once pinned, Dependabot keeps the digests current.
 - Any time: semgrep's rules download from semgrep.dev on every CI run. If that ever blocks CI (or deploys, which run `ci.yml`), keep a pinned copy of the rule files in the repo.
 
 ## Agent tools (MCP) and library docs
@@ -108,6 +108,7 @@ Keep a skill true: a PR that changes how one of these is done updates the skill 
 
 ## Dependencies and scanners
 - GitHub Actions are pinned to commit SHAs (a tag can be moved; a SHA can't), with the version in a comment. Dependabot (`.github/dependabot.yml`) opens a weekly PR to bump them, after a cooldown so brand-new releases wait. Review it like any PR; read the release notes of `google-github-actions/*` first, because they run with the deploy login.
+- Dependabot also updates `web/`'s npm packages, `api/`'s Go modules, `api/Dockerfile`'s base images and `docker-compose.yml`'s images, **monthly**, with the same 14-day cooldown: one PR per ecosystem for minor and patch updates, one PR per major version. Each gets the `security-reviewer`. Read a major's release notes first. A Postgres image update must also change `postgresImage` in `api/internal/dbtest/dbtest.go`, in the same PR. Not covered: the semgrep image in `ci.yml` (a workflow `container:`), by hand. Dependabot alerts (repo setting, on since 2026-12-01) flag a vulnerable package at once, whatever the schedule.
 - Semgrep (CI job `semgrep`) scans Go, TypeScript/React, Dockerfiles and workflows for security mistakes. A finding is fixed, or, if checked and safe, marked on that line with `# nosemgrep: <rule>` plus the reason. Never turn a rule off for the whole repo without asking the owner.
 
 ## Design agent

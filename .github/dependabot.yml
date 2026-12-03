@@ -39,6 +39,13 @@ updates:
       # MSW 3 waits for the Jest → Vitest decision (AGENTS.md, deferred work).
       - dependency-name: msw
         update-types: ['version-update:semver-major']
+      # Node's types follow the Node we run (.nvmrc), not the newest Node: bump them with it.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+      # TypeScript 7 (the new compiler) waits until our tools accept it: ts-jest refused it on
+      # 2026-12-02. Its own PR, by hand.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
     commit-message:
       prefix: chore
 

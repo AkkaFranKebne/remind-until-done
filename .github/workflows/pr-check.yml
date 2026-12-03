@@ -11,6 +11,10 @@ permissions:
 
 jobs:
   description:
+    # Dependabot writes its own PR text (versions, release notes, changelog), not our study-notes
+    # sections, so its PRs skip this check. The login (the PR author) can't be faked: "[bot]" names are
+    # GitHub's. Commits someone else pushes onto a Dependabot PR skip it too.
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

@@ -8,13 +8,9 @@
 import type { ListRemindersStatus } from './listRemindersStatus'
 
 export type ListRemindersParams = {
-  /**
-   * upcoming = not done (waiting, nagging or overdue), soonest dueAt first; done = most recently done first
-   */
+  /** upcoming = not done (waiting, nagging or overdue), soonest dueAt first; done = most recently done first */
   status?: ListRemindersStatus
-  /**
-   * Opaque cursor from the previous page
-   */
+  /** Opaque cursor from the previous page */
   cursor?: string
   /**
    * @minimum 1

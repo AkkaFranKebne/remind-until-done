@@ -41,6 +41,35 @@ import type { ErrorType } from '../../mutator'
 
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1]
 
+const getHeaders = (
+  ...sources: (RequestInit['headers'] | Record<string, string | undefined>)[]
+) => {
+  const seen = new Set<string>()
+  const layers: [string, string | readonly string[]][][] = []
+  for (const source of sources.reverse()) {
+    if (!source) continue
+    const entries =
+      source instanceof Headers
+        ? source.entries()
+        : Symbol.iterator in source
+          ? Array.from(
+              source as Iterable<Iterable<string>>,
+              (entry) => Array.from(entry) as [string, string],
+            )
+          : Object.entries<string | readonly string[] | undefined>(source)
+    const layer: [string, string | readonly string[]][] = []
+    for (const [name, value] of entries) {
+      if (value !== undefined && !seen.has(name.toLowerCase())) layer.push([name, value])
+    }
+    for (const [name] of layer) seen.add(name.toLowerCase())
+    layers.push(layer)
+  }
+  return Object.fromEntries(layers.reverse().flat()) as Extract<
+    RequestInit['headers'],
+    Record<string, unknown>
+  >
+}
+
 const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKey: K } => {
   const result = { queryKey } as T & { queryKey: K }
   for (const key of Object.keys(query)) {
@@ -120,6 +149,7 @@ export type ListRemindersQueryError = ErrorType<
   BadRequestResponse | UnauthorizedResponse | TooManyRequestsResponse | UnavailableResponse
 >
 
+/** @summary List reminders (paginated) */
 export function useListReminders<
   TData = Awaited<ReturnType<typeof listReminders>>,
   TError = ErrorType<
@@ -141,6 +171,7 @@ export function useListReminders<
   },
   queryClient?: QueryClient,
 ): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List reminders (paginated) */
 export function useListReminders<
   TData = Awaited<ReturnType<typeof listReminders>>,
   TError = ErrorType<
@@ -162,6 +193,7 @@ export function useListReminders<
   },
   queryClient?: QueryClient,
 ): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List reminders (paginated) */
 export function useListReminders<
   TData = Awaited<ReturnType<typeof listReminders>>,
   TError = ErrorType<
@@ -175,10 +207,7 @@ export function useListReminders<
   },
   queryClient?: QueryClient,
 ): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary List reminders (paginated)
- */
-
+/** @summary List reminders (paginated) */
 export function useListReminders<
   TData = Awaited<ReturnType<typeof listReminders>>,
   TError = ErrorType<
@@ -212,29 +241,10 @@ export const createReminder = async (
   createReminderBody: CreateReminder,
   options?: Parameters<typeof apiFetch>[1],
 ): Promise<Reminder> => {
-  const getHeaders = (
-    h?: NonNullable<RequestInit['headers']>,
-  ): Record<string, string | readonly string[]> => {
-    if (!h) return {}
-    if (h instanceof Headers) return Object.fromEntries(h.entries())
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(
-          h as Iterable<Iterable<string>>,
-          (entry) => Array.from(entry) as [string, string],
-        ),
-      )
-    }
-    const headers: Record<string, string | readonly string[]> = {}
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value
-    }
-    return headers
-  }
   return apiFetch<Reminder>(getCreateReminderUrl(), {
     ...options,
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(createReminderBody),
   })
 }
@@ -290,9 +300,7 @@ export type CreateReminderMutationError = ErrorType<
 >
 export type CreateReminderMutationVariables = { data: CreateReminder }
 
-/**
- * @summary Create a reminder and schedule its task
- */
+/** @summary Create a reminder and schedule its task */
 export const useCreateReminder = <
   TError = ErrorType<
     | BadRequestResponse
@@ -376,6 +384,7 @@ export type GetReminderQueryError = ErrorType<
   UnauthorizedResponse | NotFoundResponse | TooManyRequestsResponse | UnavailableResponse
 >
 
+/** @summary Fetch one reminder */
 export function useGetReminder<
   TData = Awaited<ReturnType<typeof getReminder>>,
   TError = ErrorType<
@@ -397,6 +406,7 @@ export function useGetReminder<
   },
   queryClient?: QueryClient,
 ): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Fetch one reminder */
 export function useGetReminder<
   TData = Awaited<ReturnType<typeof getReminder>>,
   TError = ErrorType<
@@ -418,6 +428,7 @@ export function useGetReminder<
   },
   queryClient?: QueryClient,
 ): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Fetch one reminder */
 export function useGetReminder<
   TData = Awaited<ReturnType<typeof getReminder>>,
   TError = ErrorType<
@@ -431,10 +442,7 @@ export function useGetReminder<
   },
   queryClient?: QueryClient,
 ): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Fetch one reminder
- */
-
+/** @summary Fetch one reminder */
 export function useGetReminder<
   TData = Awaited<ReturnType<typeof getReminder>>,
   TError = ErrorType<
@@ -469,29 +477,10 @@ export const updateReminder = async (
   updateReminderBody: UpdateReminder,
   options?: Parameters<typeof apiFetch>[1],
 ): Promise<Reminder> => {
-  const getHeaders = (
-    h?: NonNullable<RequestInit['headers']>,
-  ): Record<string, string | readonly string[]> => {
-    if (!h) return {}
-    if (h instanceof Headers) return Object.fromEntries(h.entries())
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(
-          h as Iterable<Iterable<string>>,
-          (entry) => Array.from(entry) as [string, string],
-        ),
-      )
-    }
-    const headers: Record<string, string | readonly string[]> = {}
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value
-    }
-    return headers
-  }
   return apiFetch<Reminder>(getUpdateReminderUrl(id), {
     ...options,
     method: 'PATCH',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(updateReminderBody),
   })
 }
@@ -553,9 +542,7 @@ export type UpdateReminderMutationError = ErrorType<
 >
 export type UpdateReminderMutationVariables = { id: string; data: UpdateReminder }
 
-/**
- * @summary Edit a reminder (moving dueAt restarts the cycle and reschedules; rescheduling a done reminder counts as active again)
- */
+/** @summary Edit a reminder (moving dueAt restarts the cycle and reschedules; rescheduling a done reminder counts as active again) */
 export const useUpdateReminder = <
   TError = ErrorType<
     | BadRequestResponse
@@ -649,9 +636,7 @@ export type DeleteReminderMutationError = ErrorType<
 >
 export type DeleteReminderMutationVariables = { id: string }
 
-/**
- * @summary Delete a reminder
- */
+/** @summary Delete a reminder */
 export const useDeleteReminder = <
   TError = ErrorType<
     UnauthorizedResponse | NotFoundResponse | TooManyRequestsResponse | UnavailableResponse
@@ -742,9 +727,7 @@ export type MarkReminderDoneMutationError = ErrorType<
 >
 export type MarkReminderDoneMutationVariables = { id: string }
 
-/**
- * @summary Mark done (idempotent)
- */
+/** @summary Mark done (idempotent) */
 export const useMarkReminderDone = <
   TError = ErrorType<
     UnauthorizedResponse | NotFoundResponse | TooManyRequestsResponse | UnavailableResponse

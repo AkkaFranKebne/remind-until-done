@@ -55,6 +55,7 @@
     "@types/react-dom": "^19.2.7",
     "@vitejs/plugin-basic-ssl": "^2.3.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "fast-check": "4.10.3",
     "firebase-tools": "^15.37.0",
     "husky": "^9.1.7",
     "jest": "^30.5.2",

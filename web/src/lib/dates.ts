@@ -105,11 +105,14 @@ export function fromLocalInputValue(value: string): Date | null {
   return Number.isNaN(d.getTime()) ? null : d
 }
 
-/** Same moment with seconds and milliseconds cut off: times are picked to the minute. */
+/**
+ * Same moment with seconds and milliseconds cut off: times are picked to the minute. Done on the
+ * timestamp, not with setSeconds: that works in local time, and in the hour that happens twice
+ * when clocks go back it picked the first one, so "In 1 h" could save "now" (decision 103). Every
+ * zone in use shifts by whole minutes, so this is right everywhere.
+ */
 export function toMinute(d: Date): Date {
-  const m = new Date(d)
-  m.setSeconds(0, 0)
-  return m
+  return new Date(Math.floor(d.getTime() / MINUTE) * MINUTE)
 }
 
 /**

@@ -1,6 +1,7 @@
 // Same time zone on every machine (CI runs in UTC): a test must not pass on one laptop
-// and fail on another. Tests that need another zone mock it.
-process.env.TZ = 'UTC'
+// and fail on another. Tests that need another zone mock it. TEST_TZ runs the tests in another
+// zone: CI runs the date tests again in Europe/Stockholm, where clocks change (decision 103).
+process.env.TZ = process.env.TEST_TZ ?? 'UTC'
 
 /** @type {import('jest').Config} */
 export default {

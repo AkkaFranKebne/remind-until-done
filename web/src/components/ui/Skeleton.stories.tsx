@@ -14,7 +14,7 @@ export const Shapes: Story = {
   render: () => (
     <div className="flex max-w-sm flex-col gap-3">
       <Skeleton className="h-22.5 w-1/2" />
-      <Skeleton className="h-3 w-32 rounded-sm" />
+      <Skeleton className="h-3 w-32 rounded-full" />
       <Skeleton />
     </div>
   ),

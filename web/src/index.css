@@ -358,6 +358,23 @@
   }
 }
 
+/* Inventory → Tokens → Radius: corners are squircles, the smooth iOS-style curve (owner,
+   2026-12-03, decision 102). Same sizes as --radius-*; the curve bends later, so a corner reads a
+   little tighter. Circles and pills (rounded-full) stay round: a squircle would square them off.
+   Browsers without corner-shape (Safari, Firefox in 2026-12) keep normal round corners. */
+@layer base {
+  *,
+  ::before,
+  ::after {
+    corner-shape: squircle;
+  }
+}
+@layer utilities {
+  .rounded-full {
+    corner-shape: round;
+  }
+}
+
 /* Inventory → Tokens → Border: border-strong, 1.5px for ghost buttons, inputs, selector chips
    (Tailwind has only 1px and 2px). */
 @utility border-strong {

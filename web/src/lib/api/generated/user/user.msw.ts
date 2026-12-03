@@ -8,9 +8,9 @@
 import { faker } from '@faker-js/faker'
 
 import { HttpResponse, http } from 'msw'
-import type { RequestHandlerOptions } from 'msw'
+import type { HttpResponseResolver, PathParams, RequestHandlerOptions } from 'msw'
 
-import type { User } from '../model'
+import type { UpdateUser, User } from '../model'
 
 export const getGetMeResponseMock = (
   overrideResponse: Partial<Extract<User, object>> = {},
@@ -35,13 +35,12 @@ export const getUpdateMeResponseMock = (
 })
 
 export const getGetMeMockHandler = (
-  overrideResponse?:
-    User | ((info: Parameters<Parameters<typeof http.get>[1]>[0]) => Promise<User> | User),
+  overrideResponse?: User | ((info: Parameters<HttpResponseResolver>[0]) => Promise<User> | User),
   options?: RequestHandlerOptions,
 ) => {
   return http.get(
     '*/me',
-    async (info: Parameters<Parameters<typeof http.get>[1]>[0]) => {
+    async (info: Parameters<HttpResponseResolver>[0]) => {
       return HttpResponse.json(
         overrideResponse !== undefined
           ? typeof overrideResponse === 'function'
@@ -57,12 +56,13 @@ export const getGetMeMockHandler = (
 
 export const getUpdateMeMockHandler = (
   overrideResponse?:
-    User | ((info: Parameters<Parameters<typeof http.patch>[1]>[0]) => Promise<User> | User),
+    | User
+    | ((info: Parameters<HttpResponseResolver<PathParams, UpdateUser>>[0]) => Promise<User> | User),
   options?: RequestHandlerOptions,
 ) => {
-  return http.patch(
+  return http.patch<PathParams, UpdateUser>(
     '*/me',
-    async (info: Parameters<Parameters<typeof http.patch>[1]>[0]) => {
+    async (info: Parameters<HttpResponseResolver<PathParams, UpdateUser>>[0]) => {
       return HttpResponse.json(
         overrideResponse !== undefined
           ? typeof overrideResponse === 'function'
@@ -77,13 +77,12 @@ export const getUpdateMeMockHandler = (
 }
 
 export const getDeleteMeMockHandler = (
-  overrideResponse?:
-    void | ((info: Parameters<Parameters<typeof http.delete>[1]>[0]) => Promise<void> | void),
+  overrideResponse?: void | ((info: Parameters<HttpResponseResolver>[0]) => Promise<void> | void),
   options?: RequestHandlerOptions,
 ) => {
   return http.delete(
     '*/me',
-    async (info: Parameters<Parameters<typeof http.delete>[1]>[0]) => {
+    async (info: Parameters<HttpResponseResolver>[0]) => {
       if (typeof overrideResponse === 'function') {
         await overrideResponse(info)
       }

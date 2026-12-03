@@ -8,10 +8,10 @@
 import { faker } from '@faker-js/faker'
 
 import { HttpResponse, http } from 'msw'
-import type { RequestHandlerOptions } from 'msw'
+import type { HttpResponseResolver, PathParams, RequestHandlerOptions } from 'msw'
 
 import { ReminderStatus } from '../model'
-import type { Reminder, ReminderList } from '../model'
+import type { CreateReminder, Reminder, ReminderList, UpdateReminder } from '../model'
 
 export const getListRemindersResponseMock = (
   overrideResponse: Partial<Extract<ReminderList, object>> = {},
@@ -125,14 +125,12 @@ export const getMarkReminderDoneResponseMock = (
 export const getListRemindersMockHandler = (
   overrideResponse?:
     | ReminderList
-    | ((
-        info: Parameters<Parameters<typeof http.get>[1]>[0],
-      ) => Promise<ReminderList> | ReminderList),
+    | ((info: Parameters<HttpResponseResolver>[0]) => Promise<ReminderList> | ReminderList),
   options?: RequestHandlerOptions,
 ) => {
   return http.get(
     '*/reminders',
-    async (info: Parameters<Parameters<typeof http.get>[1]>[0]) => {
+    async (info: Parameters<HttpResponseResolver>[0]) => {
       return HttpResponse.json(
         overrideResponse !== undefined
           ? typeof overrideResponse === 'function'
@@ -149,12 +147,14 @@ export const getListRemindersMockHandler = (
 export const getCreateReminderMockHandler = (
   overrideResponse?:
     | Reminder
-    | ((info: Parameters<Parameters<typeof http.post>[1]>[0]) => Promise<Reminder> | Reminder),
+    | ((
+        info: Parameters<HttpResponseResolver<PathParams, CreateReminder>>[0],
+      ) => Promise<Reminder> | Reminder),
   options?: RequestHandlerOptions,
 ) => {
-  return http.post(
+  return http.post<PathParams, CreateReminder>(
     '*/reminders',
-    async (info: Parameters<Parameters<typeof http.post>[1]>[0]) => {
+    async (info: Parameters<HttpResponseResolver<PathParams, CreateReminder>>[0]) => {
       return HttpResponse.json(
         overrideResponse !== undefined
           ? typeof overrideResponse === 'function'
@@ -171,12 +171,12 @@ export const getCreateReminderMockHandler = (
 export const getGetReminderMockHandler = (
   overrideResponse?:
     | Reminder
-    | ((info: Parameters<Parameters<typeof http.get>[1]>[0]) => Promise<Reminder> | Reminder),
+    | ((info: Parameters<HttpResponseResolver<{ id: string }>>[0]) => Promise<Reminder> | Reminder),
   options?: RequestHandlerOptions,
 ) => {
-  return http.get(
+  return http.get<{ id: string }>(
     '*/reminders/:id',
-    async (info: Parameters<Parameters<typeof http.get>[1]>[0]) => {
+    async (info: Parameters<HttpResponseResolver<{ id: string }>>[0]) => {
       return HttpResponse.json(
         overrideResponse !== undefined
           ? typeof overrideResponse === 'function'
@@ -193,12 +193,14 @@ export const getGetReminderMockHandler = (
 export const getUpdateReminderMockHandler = (
   overrideResponse?:
     | Reminder
-    | ((info: Parameters<Parameters<typeof http.patch>[1]>[0]) => Promise<Reminder> | Reminder),
+    | ((
+        info: Parameters<HttpResponseResolver<{ id: string }, UpdateReminder>>[0],
+      ) => Promise<Reminder> | Reminder),
   options?: RequestHandlerOptions,
 ) => {
-  return http.patch(
+  return http.patch<{ id: string }, UpdateReminder>(
     '*/reminders/:id',
-    async (info: Parameters<Parameters<typeof http.patch>[1]>[0]) => {
+    async (info: Parameters<HttpResponseResolver<{ id: string }, UpdateReminder>>[0]) => {
       return HttpResponse.json(
         overrideResponse !== undefined
           ? typeof overrideResponse === 'function'
@@ -214,12 +216,12 @@ export const getUpdateReminderMockHandler = (
 
 export const getDeleteReminderMockHandler = (
   overrideResponse?:
-    void | ((info: Parameters<Parameters<typeof http.delete>[1]>[0]) => Promise<void> | void),
+    void | ((info: Parameters<HttpResponseResolver<{ id: string }>>[0]) => Promise<void> | void),
   options?: RequestHandlerOptions,
 ) => {
-  return http.delete(
+  return http.delete<{ id: string }>(
     '*/reminders/:id',
-    async (info: Parameters<Parameters<typeof http.delete>[1]>[0]) => {
+    async (info: Parameters<HttpResponseResolver<{ id: string }>>[0]) => {
       if (typeof overrideResponse === 'function') {
         await overrideResponse(info)
       }
@@ -233,12 +235,12 @@ export const getDeleteReminderMockHandler = (
 export const getMarkReminderDoneMockHandler = (
   overrideResponse?:
     | Reminder
-    | ((info: Parameters<Parameters<typeof http.post>[1]>[0]) => Promise<Reminder> | Reminder),
+    | ((info: Parameters<HttpResponseResolver<{ id: string }>>[0]) => Promise<Reminder> | Reminder),
   options?: RequestHandlerOptions,
 ) => {
-  return http.post(
+  return http.post<{ id: string }>(
     '*/reminders/:id/done',
-    async (info: Parameters<Parameters<typeof http.post>[1]>[0]) => {
+    async (info: Parameters<HttpResponseResolver<{ id: string }>>[0]) => {
       return HttpResponse.json(
         overrideResponse !== undefined
           ? typeof overrideResponse === 'function'

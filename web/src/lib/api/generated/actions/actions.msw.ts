@@ -8,10 +8,10 @@
 import { faker } from '@faker-js/faker'
 
 import { HttpResponse, http } from 'msw'
-import type { RequestHandlerOptions } from 'msw'
+import type { HttpResponseResolver, PathParams, RequestHandlerOptions } from 'msw'
 
 import { ReminderStatus } from '../model'
-import type { ApplyAction200 } from '../model'
+import type { ActionRequest, ApplyAction200 } from '../model'
 
 export const getApplyActionResponseMock = (
   overrideResponse: Partial<Extract<ApplyAction200, object>> = {},
@@ -25,13 +25,13 @@ export const getApplyActionMockHandler = (
   overrideResponse?:
     | ApplyAction200
     | ((
-        info: Parameters<Parameters<typeof http.post>[1]>[0],
+        info: Parameters<HttpResponseResolver<PathParams, ActionRequest>>[0],
       ) => Promise<ApplyAction200> | ApplyAction200),
   options?: RequestHandlerOptions,
 ) => {
-  return http.post(
+  return http.post<PathParams, ActionRequest>(
     '*/actions',
-    async (info: Parameters<Parameters<typeof http.post>[1]>[0]) => {
+    async (info: Parameters<HttpResponseResolver<PathParams, ActionRequest>>[0]) => {
       return HttpResponse.json(
         overrideResponse !== undefined
           ? typeof overrideResponse === 'function'

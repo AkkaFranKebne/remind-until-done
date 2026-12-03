@@ -29,7 +29,7 @@ services:
       retries: 15
 
   flyway:
-    image: flyway/flyway:13.10.0@sha256:f5dab54b2b51e5aa131ebc2be36fd8a7c18006541db06638469ec26b6ad2bfe2
+    image: flyway/flyway:13.13.0@sha256:53b3979ee3928ffab3019aadac89704dc939d54489e02dc3a600d86a4afb110c
     # No online "newer version?" check: in deploy this container holds the database password.
     entrypoint: [flyway, -skipCheckForUpdate]
     profiles: [tools] # not started by "docker compose up"; run with "docker compose run"

@@ -19,7 +19,7 @@ import (
 )
 
 // Same image (and digest) as docker-compose.yml.
-const postgresImage = "postgres:18.6-alpine@sha256:77f585114c32fbca283dc835b0596f4e52b51b4c6662d7810b2f4084f60a1873"
+const postgresImage = "postgres:18.6-alpine@sha256:9ba53c7d41ea093baf5c1ba635ba5434c4f979880527d49bb7d9237d3193085b"
 
 // AppRole is the role the API logs in as in dev and prod (V4__app_role.sql): rows only.
 const AppRole = "rud_app"

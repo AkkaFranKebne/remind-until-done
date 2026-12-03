@@ -176,7 +176,7 @@ export function RemindersPage() {
               <Skeleton className="h-22.5" />
               <Skeleton className="h-22.5" />
             </span>
-            <Skeleton className="h-3 w-32 rounded-sm" />
+            <Skeleton className="h-3 w-32 rounded-full" />
             <span className="flex flex-col">
               <Skeleton />
               <Skeleton className="-mt-2" />

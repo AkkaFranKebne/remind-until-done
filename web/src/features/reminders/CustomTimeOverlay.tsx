@@ -68,6 +68,8 @@ export function CustomTimeOverlay({
   function startTime(date: string) {
     const time = value.slice(11, 16) || fallbackTime
     if (date !== today || time > nowValue.slice(11, 16)) return time
+    // After 23:00 there is no next full hour today: 23:00 has passed, but the clock opens on it to
+    // fix, and if it can't open, the form's "already passed" check catches it on save.
     const nextHour = Math.min(now.getHours() + 1, 23)
     return `${String(nextHour).padStart(2, '0')}:00`
   }
@@ -105,6 +107,8 @@ export function CustomTimeOverlay({
         type="time"
         aria-label="Custom time"
         tabIndex={-1}
+        // Shows the current pick's time when a screen reader user opens it directly.
+        value={value.slice(11, 16)}
         onChange={(e) => {
           const time = e.currentTarget.value
           if (time !== '' && day !== '') onPick(`${day}T${time}`)

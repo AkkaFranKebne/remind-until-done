@@ -1,4 +1,5 @@
 import { Button as BaseButton } from '@base-ui/react/button'
+import { Input } from '@base-ui/react/input'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Plus, Trash2 } from 'lucide-react'
 import { useMemo, useRef, useState } from 'react'
@@ -8,11 +9,17 @@ import { ChipGroup, type ChipOption } from '../../components/ui/ChipGroup'
 import { ConfirmSheet } from '../../components/ui/ConfirmSheet'
 import { Sheet, SheetContent, SheetTitle } from '../../components/ui/Sheet'
 import { TextField } from '../../components/ui/TextField'
-import { farFutureHint, formatDue, fromLocalInputValue, isSameDay, nextAt } from '../../lib/dates'
+import {
+  farFutureHint,
+  formatDue,
+  fromLocalInputValue,
+  isSameDay,
+  nextAt,
+  toLocalInputValue,
+} from '../../lib/dates'
 import { showPickerOf } from '../../lib/showPicker'
 import { useNow } from '../../lib/useNow'
 import { waitsForSlideIn } from '../pwa/platform'
-import { CustomTimeOverlay } from './CustomTimeOverlay'
 import {
   addReminderSchema,
   intervalOptions,
@@ -177,6 +184,7 @@ export function ReminderFormSheet({
 
   /** A picked date selects "Custom…". Cancel or the picker's Reset (empty) keeps the previous pick. */
   function pickCustom(value: string) {
+    if (value === '') return
     setValue('customAt', value, { shouldDirty: true, shouldValidate: isSubmitted })
     setValue('when', 'custom', { shouldDirty: true, shouldValidate: isSubmitted })
   }
@@ -199,13 +207,20 @@ export function ReminderFormSheet({
       // A tap focuses the input, so it has a name instead of aria-hidden: a focused element must
       // not be hidden from screen readers (Chrome blocks it and warns). Out of the Tab order.
       overlay: (
-        <CustomTimeOverlay
-          inputRef={pickerRef}
+        <Input
+          ref={pickerRef}
+          type="datetime-local"
+          aria-label="Custom date and time"
+          tabIndex={-1}
+          min={toLocalInputValue(now)}
           value={customAt}
-          now={now}
-          fallbackTime={defaultTimeOfDay}
-          onPick={pickCustom}
-          onLeave={() => setFocus('when')}
+          onChange={(e) => pickCustom(e.currentTarget.value)}
+          onClick={(e) => showPickerOf(e.currentTarget)}
+          onBlur={(e) => {
+            // Only when focus goes nowhere: a tap on another field keeps it there.
+            if (!e.relatedTarget) setFocus('when')
+          }}
+          className="absolute inset-0 size-full cursor-pointer opacity-0 text-input"
         />
       ),
     },

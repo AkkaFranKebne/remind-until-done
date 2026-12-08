@@ -17,6 +17,43 @@ test('create a reminder, then mark it done', async ({ page }) => {
   await expect(row(page, 'Pay the electricity bill')).toBeVisible()
 })
 
+test('after Done on its page, the Done list says hello: rows hop one after another', async ({
+  page,
+}) => {
+  await openList(page)
+  // One done already (via Back, which says no hello), so the list has at least two rows.
+  await addReminder(page, 'Water the plant')
+  await row(page, 'Water the plant').click()
+  await page.getByRole('button', { name: 'Mark as done' }).click()
+  await expect(page.getByText('Completed')).toBeVisible()
+  await page.getByRole('link', { name: 'Back' }).click()
+
+  await addReminder(page, 'Call the bank')
+  await row(page, 'Call the bank').click()
+  await page.getByRole('button', { name: 'Mark as done' }).click()
+
+  // After the done pause the page leaves for the Done list by itself.
+  const list = page.getByRole('list', { name: 'done reminders' })
+  await expect(list).toBeVisible({ timeout: 5000 })
+  // A real browser works out each row's own delay from its --i: the stagger (Inventory → Motion 3e "Done list hello").
+  // jsdom can't: it doesn't compute animations, hence this check here.
+  const delays = await list
+    .getByRole('link')
+    .evaluateAll((links) => links.map((l) => getComputedStyle(l).animationDelay))
+  // The seed may hold other done ones too: rows 1-6 start 60ms apart from 220ms, the rest are still.
+  expect(delays.length).toBeGreaterThanOrEqual(2)
+  expect(delays).toEqual(
+    delays.map((_, i) => (i < 6 ? `${Math.round(220 + i * 60) / 1000}s` : '0s')),
+  )
+  // The newest, the one just done, sparkles; three, all with their own delay.
+  // By class, against the e2e rule, on purpose: the sparkles are aria-hidden decoration, so no
+  // role or label can find them. Don't copy this for anything a user can see or use.
+  const sparkles = await row(page, 'Call the bank')
+    .locator('svg.animate-sparkle')
+    .evaluateAll((icons) => icons.map((i) => getComputedStyle(i).animationDelay))
+  expect(sparkles).toEqual(['0.32s', '0.42s', '0.52s'])
+})
+
 test('at 5 active reminders the + button gives way to a note', async ({ page }) => {
   await openList(page) // the mock starts with 4 active
   await addReminder(page, 'Return the library books')

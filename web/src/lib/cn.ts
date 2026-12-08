@@ -13,7 +13,16 @@ const twMerge = extendTailwindMerge({
       'border-w': [{ border: ['strong'] }],
       animate: [
         {
-          animate: ['spin-fast', 'shimmer', 'nag-pulse', 'count-pulse', 'line-in', 'line-in-nudge'],
+          animate: [
+            'spin-fast',
+            'shimmer',
+            'nag-pulse',
+            'count-pulse',
+            'line-in',
+            'line-in-nudge',
+            'done-hop',
+            'sparkle',
+          ],
         },
       ],
       'bg-image': ['bg-shimmer'],

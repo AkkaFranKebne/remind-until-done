@@ -1,6 +1,6 @@
 import { Link, useSearch } from '@tanstack/react-router'
 import { cva } from 'class-variance-authority'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, Sparkle } from 'lucide-react'
 import { StatusChip } from '../../components/ui/StatusChip'
 import type { Reminder } from '../../lib/api/generated/model'
 import { cn } from '../../lib/cn'
@@ -27,6 +27,8 @@ const row = cva(
         overdue: 'bg-tag-overdue text-tag-overdue-fg inset-ring inset-ring-row-overdue-ring',
         done: 'bg-tag-done text-tag-done-fg',
       } satisfies Record<RowLevel, string>,
+      // Inventory → Motion 3e "Done list hello": the row hops once, at its place in the stagger (`stagger`).
+      hello: { true: 'animate-done-hop motion-reduce:animate-none', false: '' },
     },
   },
 )
@@ -36,16 +38,22 @@ const row = cva(
  * carry the urgency (waiting mauve → gold → amber → orange → overdue ember; done green),
  * a status chip on every row, from the 4th push a pulsing dot. The whole row is a link to /r/:id.
  * Design Inventory → Phone Screens → "/ — Reminders list", Components → "ReminderRow",
- * Motion 3 "Nag pulse dot".
+ * Motion 3 "Nag pulse dot", Motion 3e "Done list hello".
  */
 export function ReminderRow({
   reminder,
   now,
   className,
+  hop,
+  sparkle = false,
 }: {
   reminder: Reminder
   now?: Date
   className?: string
+  /** Done list hello: this row hops, as row number `hop` (0 = first) of the stagger. */
+  hop?: number
+  /** Done list hello: sparkles pop on this row, the reminder just done. */
+  sparkle?: boolean
 }) {
   const level = rowLevel(reminder)
   const kind = statusKind(reminder)
@@ -58,8 +66,10 @@ export function ReminderRow({
       to="/r/$id"
       params={{ id: reminder.id }}
       state={fromList(show)}
-      className={cn(row({ level }), className)}
+      className={cn(row({ level, hello: hop !== undefined }), className)}
+      style={hop !== undefined ? stagger(hop) : undefined}
     >
+      {sparkle ? <Sparkles /> : null}
       <span className="min-w-0 flex-1 py-3">
         <span
           className={cn(
@@ -87,4 +97,39 @@ export function ReminderRow({
       </span>
     </Link>
   )
+}
+
+/** The place in a stagger, read by the animate-done-hop and animate-sparkle delays (index.css). */
+const stagger = (i: number) => ({ '--i': i })
+
+declare module 'react' {
+  interface CSSProperties {
+    /** A place in a stagger (Inventory → Motion 3e "Done list hello"): see `stagger`. */
+    '--i'?: number
+  }
+}
+
+/** Where the three sparkles sit on the row, and their sizes (Inventory → Motion 3e "Done list hello"), in the order they pop. */
+const SPARKLES = [
+  { at: 'left-2 top-1', size: 14 },
+  { at: 'left-1/2 top-2', size: 10 },
+  { at: 'right-16 bottom-2', size: 12 },
+]
+
+/**
+ * Three small sparkles in the row's own text colour, popping one after another, then gone. Only
+ * decoration: hidden from screen readers and from taps. Reduced motion: not drawn.
+ */
+function Sparkles() {
+  return SPARKLES.map(({ at, size }, i) => (
+    <Sparkle
+      key={at}
+      aria-hidden="true"
+      size={size}
+      strokeWidth={1.5}
+      fill="currentColor"
+      style={stagger(i)}
+      className={cn('pointer-events-none absolute animate-sparkle motion-reduce:hidden', at)}
+    />
+  ))
 }

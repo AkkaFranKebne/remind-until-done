@@ -35,7 +35,7 @@ test('after Done on its page, the Done list says hello: rows hop one after anoth
   // After the done pause the page leaves for the Done list by itself.
   const list = page.getByRole('list', { name: 'done reminders' })
   await expect(list).toBeVisible({ timeout: 5000 })
-  // A real browser works out each row's own delay from its --i: the stagger (Motion 3e).
+  // A real browser works out each row's own delay from its --i: the stagger (Inventory → Motion 3e "Done list hello").
   // jsdom can't: it doesn't compute animations, hence this check here.
   const delays = await list
     .getByRole('link')

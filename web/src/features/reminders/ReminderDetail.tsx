@@ -125,7 +125,7 @@ export function ReminderDetail({
   useEffect(() => {
     if (!leaveSoon) return
     const timer = window.setTimeout(() => {
-      // The list says hello once it's there: rows hop, this one sparkles (Motion 3e).
+      // The list says hello once it's there: rows hop, this one sparkles (Inventory → Motion 3e "Done list hello").
       sayDoneHello(reminder.id)
       void navigate({ to: '/', search: { show: 'done' }, viewTransition: true })
     }, DONE_PAUSE_MS)

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
 /**
- * Done list hello (Inventory → Motion 3e): after Done on the reminder page, the Done list's rows
+ * Inventory → Motion 3e "Done list hello": after Done on the reminder page, the Done list's rows
  * hop and the reminder just done sparkles, once.
  *
  * "Once" is a flag in memory, not in the address or the history: Back to the list, a reload or

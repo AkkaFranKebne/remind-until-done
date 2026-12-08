@@ -27,7 +27,7 @@ const row = cva(
         overdue: 'bg-tag-overdue text-tag-overdue-fg inset-ring inset-ring-row-overdue-ring',
         done: 'bg-tag-done text-tag-done-fg',
       } satisfies Record<RowLevel, string>,
-      // Done list hello (Motion 3e): the row hops once, at its place in the stagger (`stagger`).
+      // Inventory → Motion 3e "Done list hello": the row hops once, at its place in the stagger (`stagger`).
       hello: { true: 'animate-done-hop motion-reduce:animate-none', false: '' },
     },
   },
@@ -104,12 +104,12 @@ const stagger = (i: number) => ({ '--i': i })
 
 declare module 'react' {
   interface CSSProperties {
-    /** A place in a stagger (Motion 3e): see `stagger`. */
+    /** A place in a stagger (Inventory → Motion 3e "Done list hello"): see `stagger`. */
     '--i'?: number
   }
 }
 
-/** Where the three sparkles sit on the row, and their sizes (Motion 3e), in the order they pop. */
+/** Where the three sparkles sit on the row, and their sizes (Inventory → Motion 3e "Done list hello"), in the order they pop. */
 const SPARKLES = [
   { at: 'left-2 top-1', size: 14 },
   { at: 'left-1/2 top-2', size: 10 },

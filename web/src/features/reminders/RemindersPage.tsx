@@ -43,7 +43,7 @@ function usePendingIds(mutationKey: readonly unknown[]): string[] {
   })
 }
 
-/** How many rows hop in the Done list hello (Motion 3e). */
+/** How many rows hop in the Done list hello (Inventory → Motion 3e "Done list hello"). */
 const HELLO_ROWS = 6
 
 /** The API allows 5 active (not done) reminders; at 5 the add button hides. */
@@ -142,7 +142,7 @@ export function RemindersPage() {
   const loading = upcoming.isPending || (active.length === 0 && anyDone.isPending)
   // Only after a successful load: a failed one is not "no reminders".
   const nothingAtAll = !loading && upcoming.isSuccess && active.length === 0 && !hasDone
-  // Just back from Done on the reminder page: the Done list says hello (Motion 3e). Active by the
+  // Just back from Done on the reminder page: the Done list says hello (Inventory → Motion 3e "Done list hello"). Active by the
   // address, not `filter`: that one is null until the list knows there are done reminders.
   const helloId = useDoneHello({
     active: picked === 'done',

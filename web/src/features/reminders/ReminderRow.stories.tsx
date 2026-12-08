@@ -68,7 +68,7 @@ const doneRows = [6, 5, 4, 3, 2, 1, 0].map((n) =>
 )
 
 /**
- * Motion 3e "Done list hello", as the list plays it after Done on the reminder page: the first 6
+ * Inventory → Motion 3e "Done list hello", as the list plays it after Done on the reminder page: the first 6
  * rows hop, the top one sparkles. It plays once: use Storybook's Remount (or reload) to see it
  * again. Reduced motion: still.
  */

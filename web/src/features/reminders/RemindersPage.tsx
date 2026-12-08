@@ -24,6 +24,7 @@ import { useMe } from '../auth/useMe'
 import { NotifBanner } from '../notifications/NotifBanner'
 import { InstallBanner } from '../pwa/InstallBanner'
 import { AddReminderSheet } from './AddReminderSheet'
+import { useDoneHello } from './doneHello'
 import { ReminderRow } from './ReminderRow'
 import { SwipeableRow } from './SwipeableRow'
 import { toastText } from './toastText'
@@ -41,6 +42,9 @@ function usePendingIds(mutationKey: readonly unknown[]): string[] {
     },
   })
 }
+
+/** How many rows hop in the Done list hello (Motion 3e). */
+const HELLO_ROWS = 6
 
 /** The API allows 5 active (not done) reminders; at 5 the add button hides. */
 export const MAX_ACTIVE = 5
@@ -138,6 +142,12 @@ export function RemindersPage() {
   const loading = upcoming.isPending || (active.length === 0 && anyDone.isPending)
   // Only after a successful load: a failed one is not "no reminders".
   const nothingAtAll = !loading && upcoming.isSuccess && active.length === 0 && !hasDone
+  // Just back from Done on the reminder page: the Done list says hello (Motion 3e). Active by the
+  // address, not `filter`: that one is null until the list knows there are done reminders.
+  const helloId = useDoneHello({
+    active: picked === 'done',
+    ready: filter === 'done' && shown.length > 0,
+  })
   const atLimit = active.length >= MAX_ACTIVE
 
   return (
@@ -224,7 +234,13 @@ export function RemindersPage() {
                       onDone={filter === 'done' ? undefined : () => markDone.mutate({ id: r.id })}
                       onDelete={() => remove.mutate({ id: r.id })}
                     >
-                      <ReminderRow reminder={r} now={now} />
+                      <ReminderRow
+                        reminder={r}
+                        now={now}
+                        // The first 6 rows hop: enough to feel it, short enough to end soon.
+                        hop={helloId !== null && i < HELLO_ROWS ? i : undefined}
+                        sparkle={r.id === helloId}
+                      />
                     </SwipeableRow>
                   </li>
                 ))}

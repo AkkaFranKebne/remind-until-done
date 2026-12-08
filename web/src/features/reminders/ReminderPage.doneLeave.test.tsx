@@ -92,3 +92,53 @@ test('a done reminder opened later stays open', async () => {
   await pastThePause()
   expect(router.state.location.pathname).toBe(`/r/${ID}`)
 })
+
+/** The Done list's row links, top to bottom. */
+const doneRows = async () => {
+  const list = await screen.findByRole('list', { name: 'done reminders' })
+  return within(list).getAllByRole('link')
+}
+
+test('Done: the Done list says hello once, then is still', async () => {
+  mockReminder({ status: 'sent', nagCount: 2 })
+  const older = Array.from({ length: 7 }, (_, i) =>
+    aReminder({
+      id: `00000000-0000-4000-8000-00000000000${i}`,
+      title: `Older ${i}`,
+      status: 'done',
+    }),
+  )
+  mockReminders({
+    done: [aReminder({ id: ID, title: 'Call the bank', status: 'done' }), ...older],
+  })
+  const router = openPage()
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Mark as done' }))
+  await waitFor(() => expect(router.state.location.pathname).toBe('/'), { timeout: 4000 })
+
+  // The first 6 rows hop, each with its place in the stagger; the 7th and 8th stay still.
+  const rows = await doneRows()
+  expect(rows).toHaveLength(8)
+  rows.forEach((row, i) => {
+    expect(row.classList.contains('animate-done-hop')).toBe(i < 6)
+  })
+  expect(rows[2]).toHaveStyle({ '--i': '2' })
+  // Three sparkles on the reminder just done (the newest, so the first row), none elsewhere.
+  expect(rows[0]?.querySelectorAll('.animate-sparkle')).toHaveLength(3)
+  expect(document.querySelectorAll('.animate-sparkle')).toHaveLength(3)
+  // Decoration only: the row's name is still just its text.
+  expect(rows[0]).toHaveAccessibleName(expect.stringContaining('Call the bank'))
+
+  // Then it ends: no class left that a later render could replay.
+  await act(() => new Promise<void>((resolve) => setTimeout(resolve, 1600)))
+  expect(document.querySelectorAll('.animate-done-hop, .animate-sparkle')).toHaveLength(0)
+}, 10_000)
+
+test('the Done list opened another way says no hello', async () => {
+  mockReminders({ done: [aReminder({ id: ID, title: 'Call the bank', status: 'done' })] })
+  renderApp('/?show=done', new FakeAuthClient(tester))
+
+  const [row] = await doneRows()
+  expect(row).not.toHaveClass('animate-done-hop')
+  expect(document.querySelectorAll('.animate-sparkle')).toHaveLength(0)
+})

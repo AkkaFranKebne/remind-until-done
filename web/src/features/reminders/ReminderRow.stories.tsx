@@ -62,3 +62,24 @@ export const LongTitle: Story = {
     ),
   },
 }
+
+const doneRows = [6, 5, 4, 3, 2, 1, 0].map((n) =>
+  reminder(`d${n}`, `Done thing ${n + 1}`, { status: 'done', doneAt: '2026-10-09T10:00:00Z' }),
+)
+
+/**
+ * Motion 3e "Done list hello", as the list plays it after Done on the reminder page: the first 6
+ * rows hop, the top one sparkles. It plays once: use Storybook's Remount (or reload) to see it
+ * again. Reduced motion: still.
+ */
+export const DoneListHello: Story = {
+  render: () => (
+    <ul className="flex max-w-sm flex-col">
+      {doneRows.map((r, i) => (
+        <li key={r.id} className={i > 0 ? '-mt-2' : undefined}>
+          <ReminderRow reminder={r} now={now} hop={i < 6 ? i : undefined} sparkle={i === 0} />
+        </li>
+      ))}
+    </ul>
+  ),
+}

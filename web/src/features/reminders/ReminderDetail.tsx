@@ -1,7 +1,7 @@
 import { useNavigate } from '@tanstack/react-router'
 import { cva } from 'class-variance-authority'
 import { Check, ChevronLeft, Pencil, Trash2 } from 'lucide-react'
-import { useEffect, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { AppScreen } from '../../app/AppScreen'
 import { Button } from '../../components/ui/Button'
 import { ConfirmSheet } from '../../components/ui/ConfirmSheet'
@@ -107,6 +107,9 @@ export function ReminderDetail({
   const [askDelete, setAskDelete] = useState(false)
   // When the Done tapped here happened: it can't go stale, since a later Done has its own time.
   const [tappedDoneAt, setTappedDoneAt] = useState<string | null>(null)
+  // The state the page had when Done was tapped: its gradient stays under the done wash while
+  // the wash grows, even once the server has said done (Inventory → Motion 3f).
+  const [washFrom, setWashFrom] = useState<RowLevel | null>(null)
 
   const markDone = useMarkReminderDone({
     mutation: {
@@ -117,20 +120,33 @@ export function ReminderDetail({
     },
   })
 
-  // Done tapped here: a moment on the done state, then the page slides off to the right, showing
-  // the Done list under it (decision 73; the slide is in index.css). Only after a tap: a done
+  // Done tapped here and the server said yes (and nothing changed it since, like an edit).
+  const justDone = tappedDoneAt !== null && reminder.doneAt === tappedDoneAt
+  // The page looks done from the tap on, before the server says so: the done gradient grows
+  // from the button, the colours fade, the button turns into "Done" (Inventory → Motion 3f "Done
+  // turns the page green"). If the server says no, it all goes back.
+  const washOn = markDone.isPending || justDone
+  const look: RowLevel = washOn ? 'done' : level
+
+  // To the Done list, sliding off to the right over it (decision 73; the slide is in index.css).
+  // Once: the timer and a tap on "Done" can't both send the page.
+  const left = useRef(false)
+  const leave = useCallback(() => {
+    if (left.current) return
+    left.current = true
+    // The list says hello once it's there: rows hop, this one sparkles (Inventory → Motion 3e "Done list hello").
+    sayDoneHello(reminder.id)
+    void navigate({ to: '/', search: { show: 'done' }, viewTransition: true })
+  }, [navigate, reminder.id])
+
+  // After Done here: a moment on the done state, then the page leaves. Only after a tap: a done
   // reminder opened later stays open. An open sheet holds the page: the user is doing something.
-  const leaveSoon =
-    tappedDoneAt !== null && reminder.doneAt === tappedDoneAt && !editing && !askDelete
+  const leaveSoon = justDone && !editing && !askDelete
   useEffect(() => {
     if (!leaveSoon) return
-    const timer = window.setTimeout(() => {
-      // The list says hello once it's there: rows hop, this one sparkles (Inventory → Motion 3e "Done list hello").
-      sayDoneHello(reminder.id)
-      void navigate({ to: '/', search: { show: 'done' }, viewTransition: true })
-    }, DONE_PAUSE_MS)
+    const timer = window.setTimeout(leave, DONE_PAUSE_MS)
     return () => window.clearTimeout(timer)
-  }, [leaveSoon, navigate, reminder.id])
+  }, [leaveSoon, leave])
 
   const remove = useDeleteReminder({
     mutation: {
@@ -169,8 +185,24 @@ export function ReminderDetail({
       ]
 
   return (
-    <AppScreen tone={level} background={background[level]} tight>
-      <div className={cn('flex flex-1 flex-col', stateText[level])}>
+    <AppScreen
+      tone={look}
+      // Under the wash, the gradient the page had at the tap (see washFrom).
+      background={background[washOn && washFrom ? washFrom : level]}
+      under={
+        washFrom ? (
+          <div
+            aria-hidden="true"
+            data-testid="done-wash"
+            data-on={washOn || undefined}
+            className="done-wash pointer-events-none absolute inset-0 -z-10 bg-(image:--grad-detail-done)"
+          />
+        ) : null
+      }
+      tight
+    >
+      {/* state-fade: the text colour (and what takes it, icons and lines) fades with the wash. */}
+      <div className={cn('state-fade flex flex-1 flex-col', stateText[look])}>
         {/* Back lines up with the title; Edit and Delete end where the TopBar's Settings
             icon ends, so the right-hand icons sit in one column. */}
         <div className="-mr-1.5 -ml-3.5 flex items-center">
@@ -258,20 +290,37 @@ export function ReminderDetail({
               {errorText(markDone.error ?? remove.error, ERROR.generic)}
             </p>
           ) : null}
-          {done ? (
+          {done && !washOn ? (
             // A done reminder stays done (editing its time makes it active again), so its one
             // action is Delete: the same confirm sheet as the trash icon. A calm card-coloured
             // button, not red: red is for the final "Delete" in the sheet (2026-10-26).
             <Button size="lg" variant="surface" icon={Trash2} onClick={() => setAskDelete(true)}>
               Delete
             </Button>
+          ) : washOn ? (
+            // Right after the tap, until the page leaves: a green "Done" (Inventory → Motion 3f),
+            // not Delete. Once the server said yes, a tap goes to the Done list at once, the same
+            // way as after the pause; before that it waits for the server.
+            <Button
+              size="lg"
+              variant="done"
+              colourFade
+              icon={Check}
+              aria-label={justDone ? 'Done, open the Done list' : undefined}
+              onClick={() => {
+                if (justDone) leave()
+              }}
+            >
+              Done
+            </Button>
           ) : (
             <Button
               size="lg"
+              colourFade
               icon={Check}
-              loading={markDone.isPending}
               onClick={() => {
                 remove.reset() // the message below is about the newest try
+                setWashFrom(level)
                 markDone.mutate({ id: reminder.id })
               }}
             >

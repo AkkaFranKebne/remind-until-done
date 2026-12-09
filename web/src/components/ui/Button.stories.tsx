@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Download, House } from 'lucide-react'
+import { Check, Download, House } from 'lucide-react'
 import { GoogleIcon } from '../../features/auth/GoogleIcon'
 import { Button, ButtonLink } from './Button'
 
@@ -33,6 +33,10 @@ export const Neutral: Story = { args: { variant: 'neutral', size: 'lg', children
 
 /** Hard-to-undo action in a confirm sheet (Delete, Discard). */
 export const Danger: Story = { args: { variant: 'danger', size: 'lg', children: 'Discard' } }
+/** The reminder page's button right after Done, until the page leaves (Inventory → Motion 3f). */
+export const Done: Story = {
+  args: { variant: 'done', size: 'lg', icon: Check, colourFade: true, children: 'Done' },
+}
 export const Loading: Story = { args: { loading: true, children: 'Signing in' } }
 export const Disabled: Story = { args: { disabled: true } }
 export const GhostLoading: Story = { args: { variant: 'ghost', loading: true, children: 'Saving' } }

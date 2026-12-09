@@ -83,7 +83,8 @@ Each rule has an `id`. `enforced` rules fail `npm run lint` (`scripts/check-ui-r
     animate-count-pulse (the reminder page's countdown while a push is due), animate-line-in and
     animate-line-in-nudge (the reminder page's funny line), animate-done-hop and animate-sparkle
     (the Done list hello after Done on the reminder page; they read --i from style, and
-    --stagger-step),
+    --stagger-step), done-wash and state-fade (the reminder page turning green after Done: the
+    wash layer's growing circle, and the text and button colour fades; --duration-wash),
     tile-ring-picked (the picked Waiting, Nagging and Done tile: the rows' --row-frame; the picked
     Overdue tile uses the ember inset-ring, like its row), shadow-fab (the + button's glow),
     shadow-row (reminder rows: their flat 1px frame, --row-frame). Spacing uses

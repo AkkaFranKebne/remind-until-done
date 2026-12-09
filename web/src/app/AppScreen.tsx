@@ -19,6 +19,7 @@ export function AppScreen({
   contextLine,
   tight = false,
   showSettings = true,
+  under,
   children,
 }: {
   /** The TopBar icon colour that fits the background. */
@@ -31,11 +32,23 @@ export function AppScreen({
   tight?: boolean
   /** The TopBar's Settings icon; off on Settings itself (Inventory → Phone Screens → Settings). */
   showSettings?: boolean
+  /** A layer over the background and under everything else, e.g. the reminder page's done wash
+   * (Inventory → Motion 3f). Give it absolute inset-0 -z-10. */
+  under?: ReactNode
   children: ReactNode
 }) {
   const online = useOnline()
   return (
-    <div className={cn('flex min-h-dvh flex-col bg-bg', online && background)}>
+    // relative isolate (only with a layer): the layer covers the whole screen, its -z-10 stays
+    // inside this screen, over its background.
+    <div
+      className={cn(
+        'flex min-h-dvh flex-col bg-bg',
+        online && background,
+        under && 'relative isolate',
+      )}
+    >
+      {online ? under : null}
       <TopBar
         tone={online ? tone : 'plain'}
         contextLine={online ? contextLine : undefined}

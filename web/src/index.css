@@ -95,6 +95,7 @@
   --duration-fast: 120ms;
   --duration-base: 220ms;
   --stagger-step: 60ms; /* the wait between one row's start and the next one's (Done list hello) */
+  --duration-wash: 700ms; /* Done turns the page green: the wash and the colour fades */
   --easing-std: cubic-bezier(0.4, 0, 0.2, 1);
 
   color-scheme: light;
@@ -446,6 +447,36 @@
 @utility bg-shimmer {
   background-image: var(--grad-shimmer);
   background-size: 200% 100%;
+}
+
+/* Inventory → Motion 3f "Done turns the page green" (decision 106): on the reminder page, the
+   tap on Done grows the done gradient as a circle from the bottom middle, where the button is, over
+   the state's own gradient. A gradient can't fade into another one, so this layer covers the old one:
+   clip-path cuts it to a circle of size 0, and data-on lets it grow past the screen's corners
+   (150% of the circle's reference size). Off again (the server said no): it shrinks back into the
+   button. Reduced motion: it just shows. */
+@utility done-wash {
+  clip-path: circle(0% at 50% 100%);
+  transition: clip-path var(--duration-wash) var(--easing-std);
+  &[data-on] {
+    clip-path: circle(150% at 50% 100%);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+/* Inventory → Motion 3f: the reminder page's text and its Done button fade to the done colours
+   with the wash. opacity keeps the button's quick press feedback. Reduced motion: no fade. */
+@utility state-fade {
+  transition-property: color, background-color, border-color, text-decoration-color, opacity;
+  transition-duration:
+    var(--duration-wash), var(--duration-wash), var(--duration-wash), var(--duration-wash),
+    var(--duration-fast);
+  transition-timing-function: var(--easing-std);
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 }
 
 @utility backdrop-fade {

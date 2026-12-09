@@ -28,8 +28,7 @@ export type ButtonIcon = ComponentType<{
 const buttonVariants = cva(
   [
     'inline-flex items-center justify-center rounded-md text-base',
-    'cursor-pointer transition-opacity duration-(--duration-fast) active:opacity-80',
-    'motion-reduce:transition-none',
+    'cursor-pointer active:opacity-80 motion-reduce:transition-none',
     // Base UI marks disabled (and loading) buttons with data-disabled.
     'data-disabled:cursor-not-allowed data-disabled:opacity-40 data-disabled:active:opacity-40',
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
@@ -47,6 +46,13 @@ const buttonVariants = cva(
         surface: 'border-strong border-border bg-bg2 text-fg',
         // Hard-to-undo actions in a confirm sheet: Delete, Discard (Inventory → ConfirmSheet "red danger").
         danger: 'bg-error text-on-solid',
+        // The reminder page's button right after Done, until the page leaves (Inventory → Motion 3f).
+        done: 'bg-tile-done text-tag-done-fg',
+      },
+      /** Colours fade slowly when the variant changes (state-fade, Inventory → Motion 3f). */
+      colourFade: {
+        true: 'state-fade',
+        false: 'transition-opacity duration-(--duration-fast)',
       },
       /** md: everyday buttons (48px). lg: the one hero action on a screen (52px, Install app). */
       size: {
@@ -54,11 +60,11 @@ const buttonVariants = cva(
         lg: 'h-13 gap-2 px-6 font-bold',
       },
     },
-    defaultVariants: { variant: 'primary', size: 'md' },
+    defaultVariants: { variant: 'primary', size: 'md', colourFade: false },
   },
 )
 
-type Variants = VariantProps<typeof buttonVariants>
+type Variants = Omit<VariantProps<typeof buttonVariants>, 'colourFade'>
 export type ButtonVariant = NonNullable<Variants['variant']>
 export type ButtonSize = NonNullable<Variants['size']>
 
@@ -114,6 +120,7 @@ export function Button({
   icon,
   loading = false,
   disabled = false,
+  colourFade = false,
   className = '',
   children,
   ...rest
@@ -121,6 +128,8 @@ export function Button({
   Omit<ComponentProps<typeof BaseButton>, 'className' | 'render' | 'children'> & {
     /** Shows a spinner (in the icon's place), ignores clicks, keeps keyboard focus. */
     loading?: boolean
+    /** A variant change fades its colours (the reminder page's Mark as done → Done). */
+    colourFade?: boolean
   }) {
   return (
     <BaseButton
@@ -128,7 +137,7 @@ export function Button({
       disabled={disabled || loading}
       focusableWhenDisabled={loading}
       aria-busy={loading || undefined}
-      className={cn(buttonVariants({ variant, size }), className)}
+      className={cn(buttonVariants({ variant, size, colourFade }), className)}
       {...rest}
     >
       <Content size={size} variant={variant} icon={icon} loading={loading}>

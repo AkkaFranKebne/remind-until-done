@@ -84,11 +84,69 @@ test('Done: the delete sheet holds the page too, and Keep it lets it leave', asy
   await waitFor(() => expect(router.state.location.pathname).toBe('/'), { timeout: 4000 })
 }, 10_000)
 
+test('Done: the page turns green from the tap, before the server answers', async () => {
+  mockReminder({ status: 'sent', nagCount: 2 })
+  // The server holds its answer until the test lets it go.
+  let answer = () => {}
+  const held = new Promise<void>((resolve) => (answer = resolve))
+  server.use(
+    http.post(`*/api/v1/reminders/${ID}/done`, async () => {
+      await held
+      return HttpResponse.json(
+        aReminder({
+          id: ID,
+          title: 'Call the bank',
+          status: 'done',
+          doneAt: new Date().toISOString(),
+        }),
+      )
+    }),
+  )
+  openPage()
+  fireEvent.click(await screen.findByRole('button', { name: 'Mark as done' }))
+
+  // At once: the wash grows (Inventory → Motion 3f), the button says Done, no spinner.
+  const wash = screen.getByTestId('done-wash')
+  await waitFor(() => expect(wash).toHaveAttribute('data-on'))
+  expect(wash).toHaveClass('done-wash', 'bg-(image:--grad-detail-done)')
+  const button = screen.getByRole('button', { name: 'Done' })
+  expect(button).not.toHaveAttribute('aria-busy')
+  // Under the wash, the page keeps the gradient it had: it still grows over it.
+  expect(wash.parentElement).toHaveClass('bg-(image:--grad-detail-nag-low)')
+
+  // Before the server said yes, a tap on Done waits.
+  fireEvent.click(button)
+  expect(screen.queryByText('Completed')).not.toBeInTheDocument()
+
+  act(() => answer())
+  expect(await screen.findByText('Completed')).toBeInTheDocument()
+  expect(wash).toHaveAttribute('data-on')
+  expect(wash.parentElement).toHaveClass('bg-(image:--grad-detail-nag-low)')
+  expect(screen.getByRole('button', { name: 'Done, open the Done list' })).toBeInTheDocument()
+})
+
+test('Done: a tap on "Done" goes to the Done list at once, with the hello', async () => {
+  mockReminder({ status: 'sent', nagCount: 2 })
+  mockReminders({ done: [aReminder({ id: ID, title: 'Call the bank', status: 'done' })] })
+  const router = openPage()
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Mark as done' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Done, open the Done list' }))
+
+  // Well before the 2 s pause.
+  await waitFor(() => expect(router.state.location.pathname).toBe('/'), { timeout: 1000 })
+  expect(router.state.location.search).toEqual({ show: 'done' })
+  const [row] = await doneRows()
+  expect(row).toHaveClass('animate-done-hop')
+})
+
 test('a done reminder opened later stays open', async () => {
   mockReminder({ status: 'done', doneAt: new Date().toISOString() })
   const router = openPage()
 
   await screen.findByText('Completed')
+  // No wash: the page just has the done gradient.
+  expect(screen.queryByTestId('done-wash')).not.toBeInTheDocument()
   await pastThePause()
   expect(router.state.location.pathname).toBe(`/r/${ID}`)
 })

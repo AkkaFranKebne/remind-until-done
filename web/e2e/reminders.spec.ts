@@ -30,7 +30,15 @@ test('after Done on its page, the Done list says hello: rows hop one after anoth
 
   await addReminder(page, 'Call the bank')
   await row(page, 'Call the bank').click()
+  const wash = page.getByTestId('done-wash')
   await page.getByRole('button', { name: 'Mark as done' }).click()
+  // It really grows: a transition runs on it (a layer that appeared already on would just show).
+  expect(await wash.evaluate((el) => el.getAnimations().length)).toBeGreaterThan(0)
+
+  // First the page turns green: the done wash grows as a circle from the button over 0.7 s
+  // (Inventory → Motion 3f), what jsdom can't check. By test id: the layer is aria-hidden decoration.
+  await expect(wash).toHaveCSS('transition-duration', '0.7s')
+  await expect(wash).toHaveCSS('clip-path', 'circle(150% at 50% 100%)')
 
   // After the done pause the page leaves for the Done list by itself.
   const list = page.getByRole('list', { name: 'done reminders' })

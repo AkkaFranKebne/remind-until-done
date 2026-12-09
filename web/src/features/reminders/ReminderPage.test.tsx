@@ -204,6 +204,9 @@ test('a failed Done says so on the page', async () => {
   expect(await screen.findByRole('alert')).toHaveTextContent(
     'Something went wrong. Try again in a moment.',
   )
+  // The done look, shown from the tap, goes back: the wash shrinks, the button is Done again.
+  expect(screen.getByTestId('done-wash')).not.toHaveAttribute('data-on')
+  expect(screen.getByRole('button', { name: 'Mark as done' })).toBeInTheDocument()
 })
 
 test('delete asks first: Keep it stays, Delete removes it and goes back to the list', async () => {

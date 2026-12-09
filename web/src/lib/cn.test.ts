@@ -42,6 +42,8 @@ test('animate-shimmer and animate-nag-pulse are animations', () => {
   expect(cn('animate-line-in', 'animate-line-in-nudge')).toBe('animate-line-in-nudge')
   expect(cn('animate-spin', 'animate-done-hop')).toBe('animate-done-hop')
   expect(cn('animate-spin', 'animate-sparkle')).toBe('animate-sparkle')
+  // state-fade sets its own transition: it replaces a component's transition and duration.
+  expect(cn('transition-colors duration-(--duration-fast)', 'state-fade')).toBe('state-fade')
   expect(cn('animate-nag-pulse', 'motion-reduce:animate-none')).toBe(
     'animate-nag-pulse motion-reduce:animate-none',
   )

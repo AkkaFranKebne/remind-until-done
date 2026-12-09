@@ -12,7 +12,8 @@ import { Spinner } from './Spinner'
  *   long-press / open-in-new-tab work. Never make a navigation a button, or the reverse.
  * Design Inventory → Components → "Done / Remind later — primary pair", "Button — loading",
  * Phone Screens → Login "Install app" (size lg) and "Continue with Google" (surface), and
- * Settings → "Sign-out confirm" (neutral Cancel), ConfirmSheet — delete (danger).
+ * Settings → "Sign-out confirm" (neutral Cancel), ConfirmSheet — delete (danger), and Motion 3f
+ * "Done turns the page green" (done, with colourFade: the reminder page's button after Done).
  */
 
 /**

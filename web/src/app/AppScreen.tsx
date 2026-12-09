@@ -53,6 +53,7 @@ export function AppScreen({
         tone={online ? tone : 'plain'}
         contextLine={online ? contextLine : undefined}
         showSettings={showSettings && online}
+        slowFade={Boolean(under)}
       />
       <main
         className={cn(

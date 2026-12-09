@@ -36,6 +36,8 @@ type TopBarProps = {
   showSettings?: boolean
   /** Optional state-based line under the bar, e.g. "3 things need your attention." */
   contextLine?: string
+  /** A tone change fades slowly, with the page (state-fade: the reminder page's done wash, Inventory → Motion 3f). */
+  slowFade?: boolean
 }
 
 /** The logo and context line: the brand mauve-violet on every gradient (on-grad: a light mauve in
@@ -65,7 +67,12 @@ const brandText = cva('', {
  * (it sits on the screen's background or gradient).
  * Design Inventory → Components → "TopBar + context line" and the Phone Screens.
  */
-export function TopBar({ tone = 'plain', showSettings = true, contextLine }: TopBarProps) {
+export function TopBar({
+  tone = 'plain',
+  showSettings = true,
+  contextLine,
+  slowFade = false,
+}: TopBarProps) {
   return (
     <>
       <header className="pt-[env(safe-area-inset-top)]">
@@ -87,7 +94,7 @@ export function TopBar({ tone = 'plain', showSettings = true, contextLine }: Top
               to="/settings"
               icon={SlidersHorizontal}
               label="Settings"
-              className={iconTone({ tone })}
+              className={cn(iconTone({ tone }), slowFade && 'state-fade')}
             />
           ) : null}
         </div>

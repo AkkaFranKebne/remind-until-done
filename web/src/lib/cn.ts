@@ -6,7 +6,7 @@ import { extendTailwindMerge } from 'tailwind-merge'
  * guess wrong: e.g. it would treat text-display as a colour and drop it next to text-accent.
  * Add every new custom utility or size token here (cn.test.ts checks the tricky ones).
  */
-const twMerge = extendTailwindMerge({
+const twMerge = extendTailwindMerge<'state-fade'>({
   extend: {
     classGroups: {
       'font-size': [{ text: ['display', 'input', 'countdown', 'title'] }],
@@ -27,6 +27,11 @@ const twMerge = extendTailwindMerge({
       ],
       'bg-image': ['bg-shimmer'],
       shadow: [{ shadow: ['fab', 'row'] }],
+      // Sets its own transition properties and durations (index.css), so it replaces those.
+      'state-fade': ['state-fade'],
+    },
+    conflictingClassGroups: {
+      'state-fade': ['transition', 'duration', 'ease'],
     },
   },
 })

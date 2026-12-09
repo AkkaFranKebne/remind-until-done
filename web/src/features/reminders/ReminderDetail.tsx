@@ -189,8 +189,11 @@ export function ReminderDetail({
       tone={look}
       // Under the wash, the gradient the page had at the tap (see washFrom).
       background={background[washOn && washFrom ? washFrom : level]}
+      // On an active reminder the layer is there from the start, off: a transition needs a
+      // before, so a layer added already on would just show, not grow. A done reminder opened
+      // later has none.
       under={
-        washFrom ? (
+        !done || washFrom ? (
           <div
             aria-hidden="true"
             data-testid="done-wash"
@@ -306,6 +309,8 @@ export function ReminderDetail({
               variant="done"
               colourFade
               icon={Check}
+              // Before the server's answer a tap waits: say so to screen readers.
+              aria-busy={markDone.isPending || undefined}
               aria-label={justDone ? 'Done, open the Done list' : undefined}
               onClick={() => {
                 if (justDone) leave()

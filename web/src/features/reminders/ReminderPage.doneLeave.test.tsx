@@ -110,7 +110,9 @@ test('Done: the page turns green from the tap, before the server answers', async
   await waitFor(() => expect(wash).toHaveAttribute('data-on'))
   expect(wash).toHaveClass('done-wash', 'bg-(image:--grad-detail-done)')
   const button = screen.getByRole('button', { name: 'Done' })
-  expect(button).not.toHaveAttribute('aria-busy')
+  // Waiting for the server: busy for screen readers, but no spinner, the wash shows it.
+  expect(button).toHaveAttribute('aria-busy', 'true')
+  expect(button.querySelector('[role="status"], .animate-spin, .animate-spin-fast')).toBeNull()
   // Under the wash, the page keeps the gradient it had: it still grows over it.
   expect(wash.parentElement).toHaveClass('bg-(image:--grad-detail-nag-low)')
 
@@ -122,7 +124,9 @@ test('Done: the page turns green from the tap, before the server answers', async
   expect(await screen.findByText('Completed')).toBeInTheDocument()
   expect(wash).toHaveAttribute('data-on')
   expect(wash.parentElement).toHaveClass('bg-(image:--grad-detail-nag-low)')
-  expect(screen.getByRole('button', { name: 'Done, open the Done list' })).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Done, open the Done list' })).not.toHaveAttribute(
+    'aria-busy',
+  )
 })
 
 test('Done: a tap on "Done" goes to the Done list at once, with the hello', async () => {

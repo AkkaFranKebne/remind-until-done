@@ -35,9 +35,9 @@ test('after Done on its page, the Done list says hello: rows hop one after anoth
   // It really grows: a transition runs on it (a layer that appeared already on would just show).
   expect(await wash.evaluate((el) => el.getAnimations().length)).toBeGreaterThan(0)
 
-  // First the page turns green: the done wash grows as a circle from the button over 0.7 s
+  // First the page turns green: the done wash grows as a circle from the button over 1.5 s
   // (Inventory → Motion 3f), what jsdom can't check. By test id: the layer is aria-hidden decoration.
-  await expect(wash).toHaveCSS('transition-duration', '0.7s')
+  await expect(wash).toHaveCSS('transition-duration', '1.5s')
   await expect(wash).toHaveCSS('clip-path', 'circle(150% at 50% 100%)')
 
   // After the done pause the page leaves for the Done list by itself.

@@ -95,7 +95,7 @@
   --duration-fast: 120ms;
   --duration-base: 220ms;
   --stagger-step: 60ms; /* the wait between one row's start and the next one's (Done list hello) */
-  --duration-wash: 700ms; /* Done turns the page green: the wash and the colour fades */
+  --duration-wash: 1500ms; /* Done turns the page green: the wash and the colour fades */
   --easing-std: cubic-bezier(0.4, 0, 0.2, 1);
 
   color-scheme: light;

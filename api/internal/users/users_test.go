@@ -137,6 +137,18 @@ func TestDeleteRemovesEverythingOfThatUserOnly(t *testing.T) {
 		if _, err := pool.Exec(ctx, `INSERT INTO user_seen_messages (user_id, message_id) SELECT $1, min(id) FROM nag_messages`, id); err != nil {
 			t.Fatal(err)
 		}
+		// rud. 2.0 tracking (V6): one sent line and one totals row.
+		if _, err := pool.Exec(ctx, `
+			INSERT INTO line_reactions (user_id, reminder_id, schedule_version, push_number, level, curated_id)
+			SELECT $1, r.id, r.schedule_version, 1, 1, (SELECT min(id) FROM nag_messages WHERE level = 1)
+			FROM reminders r WHERE r.user_id = $1`, id); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := pool.Exec(ctx, `
+			INSERT INTO line_totals (user_id, level, source, picked_by, tone, form, shown, done)
+			VALUES ($1, 1, 'curated', 'not_eligible', 'unknown', 'unknown', 3, 1)`, id); err != nil {
+			t.Fatal(err)
+		}
 	}
 
 	nothing := func(context.Context) error { return nil }
@@ -153,6 +165,8 @@ func TestDeleteRemovesEverythingOfThatUserOnly(t *testing.T) {
 		"reminder_events":    `SELECT count(*) FROM reminder_events e JOIN reminders r ON r.id = e.reminder_id WHERE r.user_id = $1`,
 		"push_subscriptions": `SELECT count(*) FROM push_subscriptions WHERE user_id = $1`,
 		"user_seen_messages": `SELECT count(*) FROM user_seen_messages WHERE user_id = $1`,
+		"line_reactions":     `SELECT count(*) FROM line_reactions WHERE user_id = $1`,
+		"line_totals":        `SELECT count(*) FROM line_totals WHERE user_id = $1`,
 	}
 	for table, q := range queries {
 		var left, kept int

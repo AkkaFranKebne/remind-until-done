@@ -34,6 +34,7 @@ let user: User = {
   timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
   defaultTimeOfDay: '09:00',
   defaultNagIntervalMin: 60,
+  personalisedLines: true,
 }
 
 let nextId = 1

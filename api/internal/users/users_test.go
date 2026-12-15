@@ -225,3 +225,76 @@ func TestDeleteKeepsTheRowVisibleUntilItCommitsAndRollsBackOnFailure(t *testing.
 		t.Errorf("after the delete: %v, want ErrNotFound", err)
 	}
 }
+
+// rud. 2.0 (2.0 doc 10.3): turning "Nags that learn" off deletes what was learned about that user,
+// and only that user. Turning it on again, or changing another setting, deletes nothing.
+func TestTurningLearningOffDeletesWhatWasLearned(t *testing.T) {
+	pool := dbtest.Start(t)
+	repo := users.NewRepo(pool)
+	ctx := context.Background()
+	alice, err := repo.FindOrCreate(ctx, "uid-alice", "alice@example.com")
+	if err != nil {
+		t.Fatal(err)
+	}
+	bob, err := repo.FindOrCreate(ctx, "uid-bob", "bob@example.com")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !alice.PersonalisedLines {
+		t.Fatal("a new user has learning off, want on (the column's default)")
+	}
+	learn := func(id string) {
+		t.Helper()
+		if _, err := pool.Exec(ctx, `
+			WITH r AS (INSERT INTO reminders (user_id, title, due_at) VALUES ($1, 'x', now()) RETURNING id, schedule_version)
+			INSERT INTO line_reactions (user_id, reminder_id, schedule_version, push_number, level)
+			SELECT $1, id, schedule_version, 1, 1 FROM r`, id); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := pool.Exec(ctx, `
+			INSERT INTO line_totals (user_id, level, source, picked_by, tone, form, shown, done)
+			VALUES ($1, 1, 'curated', 'not_eligible', 'unknown', 'unknown', 3, 1)`, id); err != nil {
+			t.Fatal(err)
+		}
+	}
+	count := func(id string) (reactions, totals int) {
+		t.Helper()
+		if err := pool.QueryRow(ctx, `SELECT
+			(SELECT count(*) FROM line_reactions WHERE user_id = $1),
+			(SELECT count(*) FROM line_totals WHERE user_id = $1)`, id).Scan(&reactions, &totals); err != nil {
+			t.Fatal(err)
+		}
+		return reactions, totals
+	}
+	learn(alice.ID)
+	learn(bob.ID)
+
+	// Another setting, or "on" again: nothing is deleted.
+	if _, err := repo.Update(ctx, alice.ID, users.Settings{Timezone: ptr("Europe/Stockholm"), PersonalisedLines: ptr(true)}); err != nil {
+		t.Fatal(err)
+	}
+	if r, tot := count(alice.ID); r != 1 || tot != 1 {
+		t.Fatalf("after a timezone change and on: alice has %d reactions, %d totals; want 1 and 1", r, tot)
+	}
+
+	got, err := repo.Update(ctx, alice.ID, users.Settings{PersonalisedLines: ptr(false)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got.PersonalisedLines {
+		t.Error("after turning it off: PersonalisedLines is true")
+	}
+	if r, tot := count(alice.ID); r != 0 || tot != 0 {
+		t.Errorf("after turning it off: alice has %d reactions, %d totals; want 0 and 0", r, tot)
+	}
+	if r, tot := count(bob.ID); r != 1 || tot != 1 {
+		t.Errorf("bob has %d reactions, %d totals; want 1 and 1 (only alice turned it off)", r, tot)
+	}
+	var reminders int
+	if err := pool.QueryRow(ctx, `SELECT count(*) FROM reminders WHERE user_id = $1`, alice.ID).Scan(&reminders); err != nil {
+		t.Fatal(err)
+	}
+	if reminders != 1 {
+		t.Errorf("alice has %d reminders, want 1: only the learning is deleted", reminders)
+	}
+}

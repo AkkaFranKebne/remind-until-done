@@ -110,7 +110,7 @@
         "tags": [
           "user"
         ],
-        "summary": "Update timezone and defaults",
+        "summary": "Update timezone, defaults and the Nags that learn switch",
         "requestBody": {
           "required": true,
           "content": {
@@ -694,7 +694,8 @@
           "email",
           "timezone",
           "defaultTimeOfDay",
-          "defaultNagIntervalMin"
+          "defaultNagIntervalMin",
+          "personalisedLines"
         ],
         "properties": {
           "id": {
@@ -721,6 +722,10 @@
             "maximum": 1440,
             "example": 60,
             "description": "Minutes between repeated pushes until the reminder is done"
+          },
+          "personalisedLines": {
+            "type": "boolean",
+            "description": "The \"Nags that learn\" switch (rud. 2.0). On: rud. notes which of its lines got a Done. On by default."
           }
         }
       },
@@ -738,6 +743,10 @@
             "type": "integer",
             "minimum": 5,
             "maximum": 1440
+          },
+          "personalisedLines": {
+            "type": "boolean",
+            "description": "false also deletes what rud. noted about which lines worked for this user."
           }
         }
       },

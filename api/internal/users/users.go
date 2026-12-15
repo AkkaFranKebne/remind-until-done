@@ -22,6 +22,7 @@ type User struct {
 	Timezone              string // IANA name, e.g. Europe/Stockholm
 	DefaultTimeOfDay      string // "09:00"
 	DefaultNagIntervalMin int
+	PersonalisedLines     bool // the "Nags that learn" switch (rud. 2.0)
 }
 
 // Settings is a partial update: nil fields stay as they are.
@@ -29,6 +30,7 @@ type Settings struct {
 	Timezone              *string
 	DefaultTimeOfDay      *string
 	DefaultNagIntervalMin *int
+	PersonalisedLines     *bool // false also deletes what was learned (2.0 doc 10.3)
 }
 
 // ValidationError is a bad value from the caller (HTTP 400), not a server problem.
@@ -49,11 +51,11 @@ type Repo struct {
 
 func NewRepo(pool *pgxpool.Pool) *Repo { return &Repo{pool: pool} }
 
-const columns = `id, firebase_uid, email, timezone, to_char(default_time_of_day, 'HH24:MI'), default_nag_interval_min`
+const columns = `id, firebase_uid, email, timezone, to_char(default_time_of_day, 'HH24:MI'), default_nag_interval_min, personalised_lines`
 
 func scan(row pgx.Row) (User, error) {
 	var u User
-	err := row.Scan(&u.ID, &u.FirebaseUID, &u.Email, &u.Timezone, &u.DefaultTimeOfDay, &u.DefaultNagIntervalMin)
+	err := row.Scan(&u.ID, &u.FirebaseUID, &u.Email, &u.Timezone, &u.DefaultTimeOfDay, &u.DefaultNagIntervalMin, &u.PersonalisedLines)
 	return u, err
 }
 
@@ -128,20 +130,44 @@ func (r *Repo) FindOrCreate(ctx context.Context, firebaseUID, email string) (Use
 	return u, nil
 }
 
-// Update changes the given settings after checking them.
+// Update changes the given settings after checking them, in one transaction.
+//
+// Turning "Nags that learn" off also deletes what rud. learned about this user: their tracking
+// rows and totals (2.0 doc 10.3). It happens in the same transaction, so the switch is never
+// off while the rows are still there, or the other way round.
 func (r *Repo) Update(ctx context.Context, id string, s Settings) (User, error) {
 	if err := s.Validate(); err != nil {
 		return User{}, err
 	}
-	u, err := scan(r.pool.QueryRow(ctx,
+	tx, err := r.pool.Begin(ctx)
+	if err != nil {
+		return User{}, fmt.Errorf("update user: %w", err)
+	}
+	defer func() { _ = tx.Rollback(ctx) }()
+
+	u, err := scan(tx.QueryRow(ctx,
 		`UPDATE users SET
 		   timezone                 = COALESCE($2, timezone),
 		   default_time_of_day      = COALESCE($3::time, default_time_of_day),
-		   default_nag_interval_min = COALESCE($4, default_nag_interval_min)
+		   default_nag_interval_min = COALESCE($4, default_nag_interval_min),
+		   personalised_lines       = COALESCE($5, personalised_lines)
 		 WHERE id = $1
 		 RETURNING `+columns,
-		id, s.Timezone, s.DefaultTimeOfDay, s.DefaultNagIntervalMin))
+		id, s.Timezone, s.DefaultTimeOfDay, s.DefaultNagIntervalMin, s.PersonalisedLines))
 	if err != nil {
+		return User{}, fmt.Errorf("update user: %w", err)
+	}
+
+	if s.PersonalisedLines != nil && !*s.PersonalisedLines {
+		if _, err := tx.Exec(ctx, `DELETE FROM line_reactions WHERE user_id = $1`, id); err != nil {
+			return User{}, fmt.Errorf("update user: %w", err)
+		}
+		if _, err := tx.Exec(ctx, `DELETE FROM line_totals WHERE user_id = $1`, id); err != nil {
+			return User{}, fmt.Errorf("update user: %w", err)
+		}
+	}
+
+	if err := tx.Commit(ctx); err != nil {
 		return User{}, fmt.Errorf("update user: %w", err)
 	}
 	return u, nil

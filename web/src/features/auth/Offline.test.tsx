@@ -92,4 +92,5 @@ const meBody = {
   timezone: 'Europe/Stockholm',
   defaultTimeOfDay: '09:00',
   defaultNagIntervalMin: 60,
+  personalisedLines: true,
 }

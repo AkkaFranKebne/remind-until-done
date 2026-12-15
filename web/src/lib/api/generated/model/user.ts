@@ -19,4 +19,6 @@ export interface User {
    * @maximum 1440
    */
   defaultNagIntervalMin: number
+  /** The "Nags that learn" switch (rud. 2.0). On: rud. notes which of its lines got a Done. On by default. */
+  personalisedLines: boolean
 }

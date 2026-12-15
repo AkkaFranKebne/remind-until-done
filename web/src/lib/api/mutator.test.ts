@@ -9,6 +9,7 @@ const me = {
   timezone: 'UTC',
   defaultTimeOfDay: '09:00',
   defaultNagIntervalMin: 60,
+  personalisedLines: true,
 }
 
 /** Answers every /api/v1/me call with `status` + `body`, and remembers the requests. */

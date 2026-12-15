@@ -209,7 +209,7 @@ export const getUpdateMeUrl = () => {
 }
 
 /**
- * @summary Update timezone and defaults
+ * @summary Update timezone, defaults and the Nags that learn switch
  */
 export const updateMe = async (
   updateUser: UpdateUser,
@@ -278,7 +278,7 @@ export type UpdateMeMutationError = ErrorType<
 >
 export type UpdateMeMutationVariables = { data: UpdateUser }
 
-/** @summary Update timezone and defaults */
+/** @summary Update timezone, defaults and the Nags that learn switch */
 export const useUpdateMe = <
   TError = ErrorType<
     | BadRequestResponse

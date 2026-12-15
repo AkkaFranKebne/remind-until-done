@@ -15,4 +15,6 @@ export interface UpdateUser {
    * @maximum 1440
    */
   defaultNagIntervalMin?: number
+  /** false also deletes what rud. noted about which lines worked for this user. */
+  personalisedLines?: boolean
 }

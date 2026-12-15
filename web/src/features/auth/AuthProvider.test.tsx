@@ -14,6 +14,7 @@ const me: User = {
   timezone: 'UTC',
   defaultTimeOfDay: '09:00',
   defaultNagIntervalMin: 60,
+  personalisedLines: true,
 }
 
 type Call = { path: string; method: string; auth: string | null; body: unknown }

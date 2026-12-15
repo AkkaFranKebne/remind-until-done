@@ -28,10 +28,17 @@ export const GetMeResponse = /*#__PURE__*/ zod.object({
     .check(
       /*#__PURE__*/ zod.describe('Minutes between repeated pushes until the reminder is done'),
     ),
+  personalisedLines: /*#__PURE__*/ zod
+    .boolean()
+    .check(
+      /*#__PURE__*/ zod.describe(
+        'The "Nags that learn" switch (rud. 2.0). On: rud. notes which of its lines got a Done. On by default.',
+      ),
+    ),
 })
 
 /**
- * @summary Update timezone and defaults
+ * @summary Update timezone, defaults and the Nags that learn switch
  */
 export const updateMeBodyDefaultTimeOfDayRegExp = new RegExp('^([01]\\d|2[0-3]):[0-5]\\d$')
 export const updateMeBodyDefaultNagIntervalMinMin = 5
@@ -48,6 +55,13 @@ export const UpdateMeBody = /*#__PURE__*/ zod.object({
       .check(/*#__PURE__*/ zod.gte(updateMeBodyDefaultNagIntervalMinMin))
       .check(/*#__PURE__*/ zod.lte(updateMeBodyDefaultNagIntervalMinMax)),
   ),
+  personalisedLines: /*#__PURE__*/ zod
+    .optional(/*#__PURE__*/ zod.boolean())
+    .check(
+      /*#__PURE__*/ zod.describe(
+        'false also deletes what rud. noted about which lines worked for this user.',
+      ),
+    ),
 })
 
 export const updateMeResponseDefaultTimeOfDayRegExp = new RegExp('^([01]\\d|2[0-3]):[0-5]\\d$')
@@ -67,6 +81,13 @@ export const UpdateMeResponse = /*#__PURE__*/ zod.object({
     .check(/*#__PURE__*/ zod.lte(updateMeResponseDefaultNagIntervalMinMax))
     .check(
       /*#__PURE__*/ zod.describe('Minutes between repeated pushes until the reminder is done'),
+    ),
+  personalisedLines: /*#__PURE__*/ zod
+    .boolean()
+    .check(
+      /*#__PURE__*/ zod.describe(
+        'The "Nags that learn" switch (rud. 2.0). On: rud. notes which of its lines got a Done. On by default.',
+      ),
     ),
 })
 

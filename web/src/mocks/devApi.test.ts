@@ -123,6 +123,21 @@ test('devices: one per user, the same token keeps its id, a new one replaces it 
   expect((await api(`/devices/${second}`, { method: 'DELETE' })).status).toBe(204)
 })
 
+test('the Nags that learn switch starts on and can be turned off and on (rud. 2.0)', async () => {
+  const me = async (init?: RequestInit) =>
+    z.parse(z.object({ personalisedLines: z.boolean() }), await (await api('/me', init)).json())
+  expect(await me()).toEqual({ personalisedLines: true })
+  for (const personalisedLines of [false, true]) {
+    const patch = { method: 'PATCH', body: JSON.stringify({ personalisedLines }) }
+    expect(await me(patch)).toEqual({ personalisedLines })
+  }
+  const bad = await api('/me', {
+    method: 'PATCH',
+    body: JSON.stringify({ personalisedLines: 'off' }),
+  })
+  expect(bad.status).toBe(400)
+})
+
 test('deleting the account removes the reminders, and doing it again is fine', async () => {
   for (const _ of [1, 2]) {
     const answer = await api('/me', { method: 'DELETE' })

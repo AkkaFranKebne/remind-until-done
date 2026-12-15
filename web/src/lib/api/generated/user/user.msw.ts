@@ -20,6 +20,7 @@ export const getGetMeResponseMock = (
   timezone: faker.string.alpha({ length: { min: 10, max: 20 } }),
   defaultTimeOfDay: faker.helpers.fromRegExp('^([01]\\d|2[0-3]):[0-5]\\d$'),
   defaultNagIntervalMin: faker.number.int({ min: 5, max: 1440 }),
+  personalisedLines: faker.datatype.boolean(),
   ...overrideResponse,
 })
 
@@ -31,6 +32,7 @@ export const getUpdateMeResponseMock = (
   timezone: faker.string.alpha({ length: { min: 10, max: 20 } }),
   defaultTimeOfDay: faker.helpers.fromRegExp('^([01]\\d|2[0-3]):[0-5]\\d$'),
   defaultNagIntervalMin: faker.number.int({ min: 5, max: 1440 }),
+  personalisedLines: faker.datatype.boolean(),
   ...overrideResponse,
 })
 

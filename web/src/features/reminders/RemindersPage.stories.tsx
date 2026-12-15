@@ -14,6 +14,7 @@ const me: User = {
   timezone: 'Europe/Stockholm',
   defaultTimeOfDay: '09:00',
   defaultNagIntervalMin: 60,
+  personalisedLines: true,
 }
 const user = { email: me.email, name: 'Tess' }
 const auth: AuthContextValue = {

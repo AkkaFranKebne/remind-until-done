@@ -18,10 +18,11 @@ type userJSON struct {
 	Timezone              string `json:"timezone"`
 	DefaultTimeOfDay      string `json:"defaultTimeOfDay"`
 	DefaultNagIntervalMin int    `json:"defaultNagIntervalMin"`
+	PersonalisedLines     bool   `json:"personalisedLines"`
 }
 
 func toUserJSON(u users.User) userJSON {
-	return userJSON{u.ID, u.Email, u.Timezone, u.DefaultTimeOfDay, u.DefaultNagIntervalMin}
+	return userJSON{u.ID, u.Email, u.Timezone, u.DefaultTimeOfDay, u.DefaultNagIntervalMin, u.PersonalisedLines}
 }
 
 // GET /api/v1/me: the signed-in user and their settings.
@@ -29,18 +30,20 @@ func (a *API) getMe(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, toUserJSON(currentUser(r.Context())))
 }
 
-// PATCH /api/v1/me: change timezone and defaults. Fields left out stay as they are.
+// PATCH /api/v1/me: change timezone, defaults and the Nags that learn switch. Fields left out
+// stay as they are. Turning the switch off deletes what was learned (users.Repo.Update).
 // The web app sends the phone's timezone right after sign-in.
 func (a *API) patchMe(w http.ResponseWriter, r *http.Request) {
 	var body struct { // UpdateUser in swagger.json
 		Timezone              *string `json:"timezone"`
 		DefaultTimeOfDay      *string `json:"defaultTimeOfDay"`
 		DefaultNagIntervalMin *int    `json:"defaultNagIntervalMin"`
+		PersonalisedLines     *bool   `json:"personalisedLines"`
 	}
 	dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, 4<<10)) // settings are tiny; refuse big bodies
 	dec.DisallowUnknownFields()
 	if err := dec.Decode(&body); err != nil {
-		writeError(w, http.StatusBadRequest, "validation_failed", "body must be a JSON object with timezone, defaultTimeOfDay or defaultNagIntervalMin")
+		writeError(w, http.StatusBadRequest, "validation_failed", "body must be a JSON object with timezone, defaultTimeOfDay, defaultNagIntervalMin or personalisedLines")
 		return
 	}
 
@@ -48,6 +51,7 @@ func (a *API) patchMe(w http.ResponseWriter, r *http.Request) {
 		Timezone:              body.Timezone,
 		DefaultTimeOfDay:      body.DefaultTimeOfDay,
 		DefaultNagIntervalMin: body.DefaultNagIntervalMin,
+		PersonalisedLines:     body.PersonalisedLines,
 	})
 	var verr users.ValidationError
 	switch {

@@ -93,7 +93,7 @@ func (f *fakeUsers) FindOrCreate(_ context.Context, uid, email string) (users.Us
 		return u, nil
 	}
 	f.creates++
-	u := users.User{ID: "id-" + uid, FirebaseUID: uid, Email: email, Timezone: "UTC", DefaultTimeOfDay: "09:00", DefaultNagIntervalMin: 60}
+	u := users.User{ID: "id-" + uid, FirebaseUID: uid, Email: email, Timezone: "UTC", DefaultTimeOfDay: "09:00", DefaultNagIntervalMin: 60, PersonalisedLines: true}
 	f.byUID[uid] = u
 	return u, nil
 }
@@ -106,6 +106,9 @@ func (f *fakeUsers) Update(_ context.Context, id string, s users.Settings) (user
 		if u.ID == id {
 			if s.Timezone != nil {
 				u.Timezone = *s.Timezone
+			}
+			if s.PersonalisedLines != nil {
+				u.PersonalisedLines = *s.PersonalisedLines
 			}
 			f.byUID[uid] = u
 			return u, nil
@@ -233,6 +236,7 @@ func TestPatchMe(t *testing.T) {
 		"bad timezone":     `{"timezone":"Mars/Olympus"}`,
 		"4-minute default": `{"defaultNagIntervalMin":4}`,
 		"unknown field":    `{"email":"other@example.com"}`,
+		"switch as text":   `{"personalisedLines":"off"}`,
 		"not JSON":         `timezone=Europe/Stockholm`,
 		"too big":          `{"timezone":"` + strings.Repeat("x", 5000) + `"}`,
 	} {
@@ -242,6 +246,27 @@ func TestPatchMe(t *testing.T) {
 				t.Errorf("got %d %q, want 400 validation_failed", status, errorCode(body))
 			}
 		})
+	}
+}
+
+// rud. 2.0: the "Nags that learn" switch is on for a new user and can be turned off and on.
+func TestPatchMePersonalisedLines(t *testing.T) {
+	api := newMeAPI()
+
+	status, body := api.call(t, "GET", "/api/v1/me", "Bearer "+invitedToken, "")
+	if status != 200 || body["personalisedLines"] != true {
+		t.Fatalf("new user: got %d personalisedLines=%v, want 200 and true", status, body["personalisedLines"])
+	}
+	for _, want := range []bool{false, true} {
+		status, body := api.call(t, "PATCH", "/api/v1/me", "Bearer "+invitedToken, fmt.Sprintf(`{"personalisedLines":%t}`, want))
+		if status != 200 || body["personalisedLines"] != want {
+			t.Errorf("PATCH %t: got %d personalisedLines=%v", want, status, body["personalisedLines"])
+		}
+	}
+	// Leaving the field out keeps it as it is.
+	_, body = api.call(t, "PATCH", "/api/v1/me", "Bearer "+invitedToken, `{"timezone":"Europe/Stockholm"}`)
+	if body["personalisedLines"] != true {
+		t.Errorf("PATCH without the field: personalisedLines=%v, want it unchanged (true)", body["personalisedLines"])
 	}
 }
 

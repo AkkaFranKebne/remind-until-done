@@ -49,6 +49,9 @@ type Config struct {
 
 	// RATE_LIMIT_PER_MINUTE: requests per user (and per reminder's Done button) a minute, per instance.
 	RateLimitPerMinute int
+	// TRACKING=on: note which nag line each push sent and whether a Done followed (rud. 2.0 doc 3).
+	// Anything else, or not set, is off: a missing setting must never turn a feature on.
+	Tracking bool
 }
 
 func Load() (Config, error) {
@@ -69,6 +72,7 @@ func Load() (Config, error) {
 		TasksQueue:    os.Getenv("TASKS_QUEUE"),
 		SchedulerLog:  os.Getenv("SCHEDULER") == "log",
 		PushLog:       os.Getenv("PUSH") == "log",
+		Tracking:      os.Getenv("TRACKING") == "on",
 	}
 	cfg.RateLimitPerMinute = DefaultRateLimitPerMinute
 	if v := os.Getenv("RATE_LIMIT_PER_MINUTE"); v != "" {

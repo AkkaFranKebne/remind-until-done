@@ -36,7 +36,7 @@ func setupWithTasks(t *testing.T) (*reminders.Service, *scheduling.Fake, *pgxpoo
 	t.Helper()
 	pool := dbtest.Start(t)
 	tasks := &scheduling.Fake{}
-	return reminders.NewService(pool, tasks, logging.New(io.Discard)), tasks, pool, newUser(t, pool, "uid-a")
+	return reminders.NewService(pool, tasks, nil, logging.New(io.Discard)), tasks, pool, newUser(t, pool, "uid-a")
 }
 
 func newUser(t *testing.T, pool *pgxpool.Pool, uid string) string {
@@ -399,7 +399,7 @@ func TestDoneWithoutLinesHasNoLine(t *testing.T) {
 func TestALineProblemCantStopDone(t *testing.T) {
 	_, _, pool, user := setupWithTasks(t)
 	var logs bytes.Buffer
-	s := reminders.NewService(pool, &scheduling.Fake{}, logging.New(&logs))
+	s := reminders.NewService(pool, &scheduling.Fake{}, nil, logging.New(&logs))
 	r := create(t, s, user, "Bin day", in(1))
 	dbtest.AsOwner(t, pool, `ALTER TABLE nag_messages RENAME TO gone`)
 

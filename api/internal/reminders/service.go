@@ -15,6 +15,7 @@ import (
 
 	"github.com/AkkaFranKebne/remind-until-done/api/internal/messages"
 	"github.com/AkkaFranKebne/remind-until-done/api/internal/scheduling"
+	"github.com/AkkaFranKebne/remind-until-done/api/internal/tracking"
 )
 
 // doneLineTimeout limits each step of the done line, picking and marking it seen: Done must not
@@ -25,12 +26,14 @@ type Service struct {
 	pool  *pgxpool.Pool
 	sched scheduling.Scheduler
 	lines *messages.Picker
+	track *tracking.Tracker
 	log   *slog.Logger
 	now   func() time.Time // tests can stop the clock
 }
 
-func NewService(pool *pgxpool.Pool, sched scheduling.Scheduler, log *slog.Logger) *Service {
-	return &Service{pool: pool, sched: sched, lines: messages.NewPicker(pool), log: log, now: time.Now}
+// track may be nil: no tracking.
+func NewService(pool *pgxpool.Pool, sched scheduling.Scheduler, track *tracking.Tracker, log *slog.Logger) *Service {
+	return &Service{pool: pool, sched: sched, lines: messages.NewPicker(pool), track: track, log: log, now: time.Now}
 }
 
 const columns = `id, title, note, due_at, nag_interval_min, status::text, nag_count, next_nag_at,
@@ -281,6 +284,9 @@ func (s *Service) Update(ctx context.Context, userID, id string, in UpdateInput)
 	if err := tx.Commit(ctx); err != nil {
 		return Reminder{}, err
 	}
+	if restart {
+		s.track.Restarted(ctx, userID, r.ID) // rud. 2.0: the old cycle's open line gets no Done now
+	}
 	return r, nil
 }
 
@@ -364,6 +370,7 @@ func (s *Service) markDone(ctx context.Context, userID, id string, version *int)
 		return Reminder{}, err
 	}
 	s.markDoneLineSeen(ctx, userID, id, line)
+	s.track.Done(ctx, userID, r.ID, r.NagCount, r.DueAt) // rud. 2.0: credit the last line sent
 	return r, nil
 }
 
@@ -390,20 +397,39 @@ func (s *Service) markDoneLineSeen(ctx context.Context, userID, id string, line 
 	}
 }
 
-// Delete removes the reminder and its events.
+// Delete removes the reminder and its events. Its open tracking line goes too (rud. 2.0 doc 3.2),
+// before the reminder: line_reactions.reminder_id is ON DELETE SET NULL, so afterwards the row
+// couldn't be found. Finished lines stay, without the reminder.
+//
+// The reminder is locked first, then its rows: the same order as tracking.Sent, so a push being
+// recorded right now is waited for (or waits) instead of deadlocking. Each statement after the lock
+// sees what that push wrote, so its open row goes too.
 func (s *Service) Delete(ctx context.Context, userID, id string) error {
 	id, err := parseID(id)
 	if err != nil {
 		return err
 	}
-	tag, err := s.pool.Exec(ctx, `DELETE FROM reminders WHERE id = $1 AND user_id = $2`, id, userID)
+	tx, err := s.pool.Begin(ctx)
+	if err != nil {
+		return err
+	}
+	defer func() { _ = tx.Rollback(ctx) }()
+
+	var found int
+	err = tx.QueryRow(ctx, `SELECT 1 FROM reminders WHERE id = $1 AND user_id = $2 FOR UPDATE`, id, userID).Scan(&found)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return ErrNotFound
+	}
 	if err != nil {
 		return fmt.Errorf("delete reminder: %w", err)
 	}
-	if tag.RowsAffected() == 0 {
-		return ErrNotFound
+	if _, err := tx.Exec(ctx, `DELETE FROM line_reactions WHERE reminder_id = $1 AND user_id = $2 AND outcome = 'open'`, id, userID); err != nil {
+		return fmt.Errorf("delete open line: %w", err)
 	}
-	return nil
+	if _, err := tx.Exec(ctx, `DELETE FROM reminders WHERE id = $1 AND user_id = $2`, id, userID); err != nil {
+		return fmt.Errorf("delete reminder: %w", err)
+	}
+	return tx.Commit(ctx)
 }
 
 const (

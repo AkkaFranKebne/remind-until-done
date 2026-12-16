@@ -7,4 +7,5 @@ github_repo              = "AkkaFranKebne/remind-until-done"
 github_repository_id     = "1392734426"
 github_owner_id          = "10964553"
 service_url              = "https://rud-api-1045890466216.europe-west3.run.app" # predictable Cloud Run URL
+tracking                 = "on"                                                 # rud. 2.0 tracking (doc 3); prod stays off until M8 PR 4 is there
 firebase_browser_key_uid = "3a4e54c3-3fe9-4033-9bd8-7c222587df9b"               # the Browser key's ID, not the key itself (gitleaks:allow)

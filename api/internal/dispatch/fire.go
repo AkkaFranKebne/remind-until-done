@@ -23,6 +23,7 @@ import (
 	"github.com/AkkaFranKebne/remind-until-done/api/internal/push"
 	"github.com/AkkaFranKebne/remind-until-done/api/internal/reminders"
 	"github.com/AkkaFranKebne/remind-until-done/api/internal/scheduling"
+	"github.com/AkkaFranKebne/remind-until-done/api/internal/tracking"
 )
 
 // ErrTryLater: FCM couldn't take the push. Nothing changed; the API answers 503 so Cloud
@@ -44,12 +45,14 @@ type Dispatcher struct {
 	sched  scheduling.Scheduler
 	lines  *messages.Picker
 	tokens actiontoken.Signer
+	track  *tracking.Tracker
 	log    *slog.Logger
 	now    func() time.Time
 }
 
-func New(pool *pgxpool.Pool, sender push.Sender, sched scheduling.Scheduler, tokens actiontoken.Signer, log *slog.Logger) *Dispatcher {
-	return &Dispatcher{pool: pool, push: sender, sched: sched, lines: messages.NewPicker(pool), tokens: tokens, log: log, now: time.Now}
+// track may be nil: no tracking.
+func New(pool *pgxpool.Pool, sender push.Sender, sched scheduling.Scheduler, tokens actiontoken.Signer, track *tracking.Tracker, log *slog.Logger) *Dispatcher {
+	return &Dispatcher{pool: pool, push: sender, sched: sched, lines: messages.NewPicker(pool), tokens: tokens, track: track, log: log, now: time.Now}
 }
 
 // claimed is what Fire needs from the reminder it claimed.
@@ -151,6 +154,10 @@ func (d *Dispatcher) recordSent(ctx context.Context, t scheduling.Body, userID s
 	if err := messages.MarkSeen(seenCtx, d.pool, userID, line); err != nil {
 		d.log.ErrorContext(ctx, "line not marked as seen", "reminder_id", t.ReminderID, "message_id", line.ID, "err", err)
 	}
+	// rud. 2.0: which line went out (on its own, like the seen line; never stops the nags).
+	attempt := t.N + 1
+	d.track.Sent(ctx, tracking.Push{UserID: userID, ReminderID: t.ReminderID, Version: t.Version,
+		Number: attempt, Level: messages.LevelFor(attempt), LineID: line.ID})
 
 	tx, err := d.pool.Begin(ctx)
 	if err != nil {

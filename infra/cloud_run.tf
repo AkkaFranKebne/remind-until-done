@@ -55,6 +55,10 @@ resource "google_cloud_run_v2_service" "api" {
         value = var.service_url
       }
       env {
+        name  = "TRACKING"
+        value = var.tracking
+      }
+      env {
         name = "DATABASE_URL"
         value_source {
           secret_key_ref {

@@ -7,4 +7,5 @@ github_repo              = "AkkaFranKebne/remind-until-done"
 github_repository_id     = "1392734426"
 github_owner_id          = "10964553"
 service_url              = "https://rud-api-1045734232708.europe-west3.run.app" # predictable Cloud Run URL
+tracking                 = "off"                                                # rud. 2.0 tracking: on only after the Settings switch and privacy page reach prod
 firebase_browser_key_uid = "7db860cd-b06a-4adf-9cb9-4b1f7c767c94"               # the Browser key's ID, not the key itself (gitleaks:allow)

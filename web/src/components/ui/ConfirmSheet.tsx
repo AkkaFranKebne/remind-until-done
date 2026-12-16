@@ -1,7 +1,20 @@
+import { cva } from 'class-variance-authority'
 import { CircleAlert, type LucideIcon } from 'lucide-react'
 import { useRef, type ReactNode } from 'react'
 import { Button } from './Button'
 import { Sheet, SheetDescription, SheetTitle } from './Sheet'
+
+/** The icon tile above the title. */
+const iconTile = cva('mt-2 flex size-11 shrink-0 items-center justify-center rounded-md', {
+  variants: {
+    tone: {
+      /** Hard to undo: Sign out, Delete (the default). */
+      error: 'bg-error-bg text-error-text',
+      /** A setting, not a loss: Stop learning (Inventory → Settings → "Turning it off"). */
+      accent: 'bg-accent-bg text-accent',
+    },
+  },
+})
 
 /**
  * "Are you sure?" sheet that slides up from the bottom (Sign out, Discard a draft, Delete a
@@ -13,6 +26,7 @@ export function ConfirmSheet({
   open,
   onOpenChange,
   icon: Icon,
+  iconTone = 'error',
   title,
   children,
   note,
@@ -27,8 +41,10 @@ export function ConfirmSheet({
 }: {
   open: boolean
   onOpenChange: (open: boolean) => void
-  /** Shown in a red tile above the title (the action is hard to undo). */
+  /** Shown in a tile above the title: red by default (the action is hard to undo). */
   icon: LucideIcon
+  /** accent: a violet tile, for a setting that turns something off (Stop learning). */
+  iconTone?: 'error' | 'accent'
   title: string
   /** What happens, in one or two sentences. */
   children: ReactNode
@@ -62,10 +78,7 @@ export function ConfirmSheet({
       // Focus starts on Cancel: a reflexive Enter must not run the hard-to-undo action.
       initialFocus={cancelRef}
     >
-      <span
-        aria-hidden="true"
-        className="mt-2 flex size-11 shrink-0 items-center justify-center rounded-md bg-error-bg text-error-text"
-      >
+      <span aria-hidden="true" className={iconTile({ tone: iconTone })}>
         <Icon size={22} strokeWidth={1.75} />
       </span>
       <SheetTitle className="text-lg font-bold text-balance">{title}</SheetTitle>

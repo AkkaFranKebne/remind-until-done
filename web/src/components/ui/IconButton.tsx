@@ -30,6 +30,8 @@ type Shared = {
   size?: keyof typeof iconSizes
   /** What it does, for screen readers ("Settings", "Close", "Back"). Required: there's no visible text. */
   label: string
+  /** The icon is filled with the text colour, not only drawn: an "on" state (the Sparkles icon). */
+  filled?: boolean
   className?: string
 }
 
@@ -38,13 +40,14 @@ export function IconButton({
   icon: Icon,
   size = 'md',
   label,
+  filled = false,
   className = 'text-fg',
   ...rest
 }: Shared &
   Omit<ComponentProps<typeof BaseButton>, 'className' | 'render' | 'children' | 'aria-label'>) {
   return (
     <BaseButton aria-label={label} className={cn(base, className)} {...rest}>
-      <Icon {...iconSizes[size]} aria-hidden="true" />
+      <Icon {...iconSizes[size]} fill={filled ? 'currentColor' : 'none'} aria-hidden="true" />
     </BaseButton>
   )
 }
@@ -54,12 +57,13 @@ export function IconLink({
   icon: Icon,
   size = 'md',
   label,
+  filled = false,
   className = 'text-fg',
   ...linkProps
 }: Shared & Omit<LinkProps, 'className' | 'children'>) {
   return (
     <Link aria-label={label} className={cn(base, className)} {...linkProps}>
-      <Icon {...iconSizes[size]} aria-hidden="true" />
+      <Icon {...iconSizes[size]} fill={filled ? 'currentColor' : 'none'} aria-hidden="true" />
     </Link>
   )
 }

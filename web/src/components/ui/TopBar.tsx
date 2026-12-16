@@ -3,6 +3,7 @@ import { cva } from 'class-variance-authority'
 import { SlidersHorizontal } from 'lucide-react'
 import { cn } from '../../lib/cn'
 import { IconLink } from './IconButton'
+import { LearningButton } from './LearningButton'
 
 /**
  * Which background the bar sits on. The Settings icon (and its focus ring) takes the
@@ -15,7 +16,7 @@ import { IconLink } from './IconButton'
 export type TopBarTone =
   'plain' | 'brand' | 'waiting' | 'nag-low' | 'nag-mid' | 'nag-high' | 'overdue' | 'done'
 
-const iconTone = cva('-mr-2', {
+const iconTone = cva('', {
   variants: {
     tone: {
       plain: 'text-fg2',
@@ -34,6 +35,9 @@ type TopBarProps = {
   tone?: TopBarTone
   /** Settings icon on the right. Hide it when nobody is signed in (login, offline, iOS gate). */
   showSettings?: boolean
+  /** "Nags that learn" (GET /me's personalisedLines): the Sparkles icon left of Settings, filled
+   * when on. Shown with the Settings icon only; undefined (not loaded yet) shows no icon. */
+  learning?: boolean
   /** Optional state-based line under the bar, e.g. "3 things need your attention." */
   contextLine?: string
   /** A tone change fades slowly, with the page (state-fade: the reminder page's done wash, Inventory → Motion 3f). */
@@ -63,13 +67,14 @@ const brandText = cva('', {
 })
 
 /**
- * The app header on every screen: logo left, Settings right, no background of its own
+ * The app header on every screen: logo left, Nags that learn and Settings right, no background of its own
  * (it sits on the screen's background or gradient).
  * Design Inventory → Components → "TopBar + context line" and the Phone Screens.
  */
 export function TopBar({
   tone = 'plain',
   showSettings = true,
+  learning,
   contextLine,
   slowFade = false,
 }: TopBarProps) {
@@ -90,12 +95,15 @@ export function TopBar({
             rud.
           </Link>
           {showSettings ? (
-            <IconLink
-              to="/settings"
-              icon={SlidersHorizontal}
-              label="Settings"
-              className={cn(iconTone({ tone }), slowFade && 'state-fade')}
-            />
+            <div className="-mr-2 flex items-center">
+              {learning === undefined ? null : <LearningButton on={learning} />}
+              <IconLink
+                to="/settings"
+                icon={SlidersHorizontal}
+                label="Settings"
+                className={cn(iconTone({ tone }), slowFade && 'state-fade')}
+              />
+            </div>
           ) : null}
         </div>
       </header>

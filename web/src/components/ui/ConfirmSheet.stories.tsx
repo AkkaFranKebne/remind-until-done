@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { LogOut, Trash2 } from 'lucide-react'
+import { LogOut, Sparkles, Trash2 } from 'lucide-react'
 import { type ComponentProps, useState } from 'react'
 import { fn } from 'storybook/test'
 import { Button } from './Button'
@@ -31,6 +31,18 @@ export const Confirming: Story = { args: { confirming: true } }
 
 /** An extra warning in a grey box, under the text. */
 export const WithNote: Story = { args: { note: "This can't be undone." } }
+
+/** Turning a setting off: violet tile (Settings → Nags that learn, Inventory copy). */
+export const AccentIcon: Story = {
+  args: {
+    icon: Sparkles,
+    iconTone: 'accent',
+    title: 'Stop learning?',
+    children: 'rud. forgets which of its lines worked for you.',
+    confirmLabel: 'Stop learning',
+    cancelLabel: 'Keep it',
+  },
+}
 
 /** Throwing something away: red confirm button (Inventory → UX Copy "Discard draft"). */
 export const Danger: Story = {

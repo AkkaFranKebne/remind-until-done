@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { OfflineContent } from '../components/ui/OfflineContent'
 import { TopBar, type TopBarTone } from '../components/ui/TopBar'
+import { useMe } from '../features/auth/useMe'
 import { cn } from '../lib/cn'
 import { useOnline } from '../lib/online'
 
@@ -11,7 +12,8 @@ import { useOnline } from '../lib/online'
  * With no connection the offline message takes the content's place (design doc 5.3). The page stays
  * mounted, only hidden, so a draft or a filter is still there when the connection comes back.
  * The Settings icon hides too, like on the offline screen at start: Settings would only show the
- * same message, and the icon vanishing looked like a broken tap.
+ * same message, and the icon vanishing looked like a broken tap. The Nags that learn icon shows
+ * and hides with it (rud. 2.0 doc 10.2).
  */
 export function AppScreen({
   tone = 'plain',
@@ -38,6 +40,7 @@ export function AppScreen({
   children: ReactNode
 }) {
   const online = useOnline()
+  const me = useMe() // "Nags that learn", for the TopBar's Sparkles icon
   return (
     // relative isolate (only with a layer): the layer covers the whole screen, its -z-10 stays
     // inside this screen, over its background.
@@ -53,6 +56,7 @@ export function AppScreen({
         tone={online ? tone : 'plain'}
         contextLine={online ? contextLine : undefined}
         showSettings={showSettings && online}
+        learning={me?.personalisedLines}
         slowFade={Boolean(under)}
       />
       <main

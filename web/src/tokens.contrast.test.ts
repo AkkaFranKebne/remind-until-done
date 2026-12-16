@@ -173,6 +173,17 @@ const pairs: [string, string, string, number, number?][] = [
   ['logo on the nag-high page', '--on-grad', '--grad-detail-nag-high', LARGE],
   ['logo on the overdue page', '--on-grad', '--grad-detail-overdue', LARGE],
   ['logo on the done page', '--on-grad', '--grad-detail-done', LARGE],
+  // The Nags that learn icon keeps its two colours on every screen (rud. 2.0 doc 10.2): filled
+  // on-grad when on, an on-grad-fg2 outline when off. These are the screens no other pair covers.
+  ['Nags that learn icon, on, on the nag-low page', '--on-grad', '--grad-detail-nag-low', LARGE],
+  ['Nags that learn icon, on, on the nag-mid page', '--on-grad', '--grad-detail-nag-mid', LARGE],
+  [
+    'Nags that learn icon, off, on the overdue list',
+    '--on-grad-fg2',
+    '--grad-shell-overdue',
+    LARGE,
+  ],
+  ['Nags that learn icon, off, on the done list', '--on-grad-fg2', '--grad-shell-done', LARGE],
   ['stat values on the waiting page', '--fg', '--grad-detail-waiting', LARGE],
   ['stat values on the nag-mid page', '--fg', '--grad-detail-nag-mid', LARGE],
   ['stat values on the overdue page', '--fg', '--grad-detail-overdue', LARGE],

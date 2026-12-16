@@ -53,6 +53,24 @@ for (const colorScheme of ['light', 'dark'] as const) {
       await expectNoViolations(page)
     })
 
+    test('the Stop learning sheet', async ({ page }) => {
+      await page.goto('/settings')
+      await page.getByRole('switch', { name: 'Nags that learn' }).click()
+      await expect(page.getByRole('alertdialog', { name: 'Stop learning?' })).toBeVisible()
+      await expectNoViolations(page)
+    })
+
+    test('the list with learning off: the grey Sparkles outline', async ({ page }) => {
+      await page.goto('/settings')
+      await page.getByRole('switch', { name: 'Nags that learn' }).click()
+      await page.getByRole('button', { name: 'Stop learning' }).click()
+      await page.getByRole('link', { name: 'Back' }).click()
+      await expect(
+        page.getByRole('link', { name: 'Nags that learn is off. Open in Settings.' }),
+      ).toBeVisible()
+      await expectNoViolations(page)
+    })
+
     test('the login page', async ({ page }) => {
       await signOut(page)
       await expectNoViolations(page)

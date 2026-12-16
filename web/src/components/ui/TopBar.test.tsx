@@ -61,3 +61,24 @@ test('the logo links to the reminders list', async () => {
 
   expect(await screen.findByRole('link', { name: /rud\./ })).toHaveAttribute('href', '/')
 })
+
+test('shows the Nags that learn icon left of Settings once the setting is known', async () => {
+  renderTopBar({ learning: true })
+
+  const learning = await screen.findByRole('link', {
+    name: 'Nags that learn is on. Open in Settings.',
+  })
+  const settings = screen.getByRole('link', { name: 'Settings' })
+  expect(learning.compareDocumentPosition(settings) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+})
+
+test('no Nags that learn icon before the setting is known, or without Settings', async () => {
+  const { unmount } = renderTopBar()
+  await screen.findByText('rud.')
+  expect(screen.queryByRole('link', { name: /Nags that learn/ })).not.toBeInTheDocument()
+  unmount()
+
+  renderTopBar({ learning: true, showSettings: false })
+  await screen.findByText('rud.')
+  expect(screen.queryByRole('link', { name: /Nags that learn/ })).not.toBeInTheDocument()
+})

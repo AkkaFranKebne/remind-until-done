@@ -3,11 +3,12 @@ import { useState } from 'react'
 import { ChipGroup } from '../../components/ui/ChipGroup'
 import { useMe } from '../auth/useMe'
 import { intervalOptions } from '../reminders/addReminderForm'
+import { LearningSetting } from './LearningSetting'
 import { useSavePreferences } from './useSavePreferences'
 
 /**
- * Settings → Preferences: the defaults new reminders start with, and the time zone (set from the
- * phone, design doc 5.6). Design doc 5.2 Settings, decision 47; Design Inventory → Phone Screens
+ * Settings → Preferences: the defaults new reminders start with, the time zone (set from the
+ * phone, design doc 5.6) and, last, Nags that learn (rud. 2.0). Design doc 5.2 Settings, decision 47; Design Inventory → Phone Screens
  * → Settings ("Default"), Components → "IntervalChips".
  */
 export function PreferencesSection() {
@@ -43,6 +44,7 @@ export function PreferencesSection() {
         <span className="shrink-0 text-base font-medium">Time zone</span>
         <span className="min-w-0 truncate text-sm text-fg2">{me.timezone}</span>
       </div>
+      <LearningSetting />
     </section>
   )
 }

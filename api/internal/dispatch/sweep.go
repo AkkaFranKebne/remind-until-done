@@ -25,6 +25,8 @@ type SweepStats struct {
 	Failed     int  // Cloud Tasks refused, or a cleanup failed; tried again on the next sweep
 	Superseded int  // steps b, c, d: edited or done meanwhile; that change wins
 	Deleted    int  // retention: rows past their time (design doc 7.4)
+	Ignored    int  // rud. 2.0 tracking: lines open 48 hours, now ignored (sweep_tracking.go)
+	RolledUp   int  // rud. 2.0 tracking: lines 90 days old, added to line_totals and deleted (learning off: in Deleted)
 	Finished   bool // false: the time budget ran out first (or the caller hung up)
 }
 
@@ -57,7 +59,8 @@ func (d *Dispatcher) Sweep(ctx context.Context) (SweepStats, error) {
 	}
 	level(context.WithoutCancel(ctx), "sweep_repaired", "released", stats.Released, "booked", stats.Booked,
 		"rebooked", stats.Rebooked, "gave_up", stats.GaveUp, "failed", stats.Failed,
-		"superseded", stats.Superseded, "deleted", stats.Deleted, "finished", stats.Finished)
+		"superseded", stats.Superseded, "deleted", stats.Deleted, "ignored", stats.Ignored,
+		"rolled_up", stats.RolledUp, "finished", stats.Finished)
 	return stats, nil
 }
 

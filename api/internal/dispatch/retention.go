@@ -33,4 +33,8 @@ func (d *Dispatcher) deleteOld(ctx context.Context, stats *SweepStats) {
 		}
 		stats.Deleted += int(tag.RowsAffected())
 	}
+	// Last: a big roll-up can then never take the time the older deletes need.
+	if ctx.Err() == nil {
+		d.sweepTracking(ctx, stats)
+	}
 }

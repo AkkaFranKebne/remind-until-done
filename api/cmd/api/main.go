@@ -23,6 +23,7 @@ import (
 	"github.com/AkkaFranKebne/remind-until-done/api/internal/ratelimit"
 	"github.com/AkkaFranKebne/remind-until-done/api/internal/reminders"
 	"github.com/AkkaFranKebne/remind-until-done/api/internal/scheduling"
+	"github.com/AkkaFranKebne/remind-until-done/api/internal/tracking"
 	"github.com/AkkaFranKebne/remind-until-done/api/internal/users"
 )
 
@@ -110,10 +111,14 @@ func main() {
 	}
 
 	actions := actiontoken.NewSigner(cfg.ActionTokenKey)
+	track := tracking.New(pool, cfg.Tracking, log)
+	if cfg.Tracking {
+		log.Info("TRACKING=on: lines and Dones are noted for Nags that learn")
+	}
 	api := httpapi.New(log, httpapi.Deps{
-		DB: pool, Tokens: tokens, Users: users.NewRepo(pool), Accounts: accounts, Reminders: reminders.NewService(pool, sched, log),
+		DB: pool, Tokens: tokens, Users: users.NewRepo(pool), Accounts: accounts, Reminders: reminders.NewService(pool, sched, track, log),
 		Devices: devices.NewService(pool), Invited: invited, Invoker: invoker,
-		Dispatcher: dispatch.New(pool, sender, sched, actions, log), Actions: actions,
+		Dispatcher: dispatch.New(pool, sender, sched, actions, track, log), Actions: actions,
 		Limit: ratelimit.New(cfg.RateLimitPerMinute),
 	})
 

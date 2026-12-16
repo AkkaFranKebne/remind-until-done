@@ -43,7 +43,7 @@ func newRemindersAPIWithTasks(t *testing.T, tasks *scheduling.Fake) http.Handler
 		},
 		Users:     users.NewRepo(pool),
 		Accounts:  auth.KeepAccounts{},
-		Reminders: reminders.NewService(pool, tasks, logging.New(io.Discard)),
+		Reminders: reminders.NewService(pool, tasks, nil, logging.New(io.Discard)),
 		Devices:   devices.NewService(pool),
 		Invited:   auth.NewAllowlist("alice@example.com,bob@example.com"),
 		Actions:   testActions,

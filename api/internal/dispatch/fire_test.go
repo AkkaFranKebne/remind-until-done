@@ -51,8 +51,8 @@ func setup(t *testing.T) *world {
 		t.Fatal(err)
 	}
 	w := &world{pool: pool, pushes: &push.Fake{}, nags: &scheduling.Fake{}, logs: &bytes.Buffer{}, user: u.ID}
-	w.reminders = reminders.NewService(pool, &scheduling.Fake{}, logging.New(w.logs))
-	w.fire = dispatch.New(pool, w.pushes, w.nags, testTokens, logging.New(w.logs))
+	w.reminders = reminders.NewService(pool, &scheduling.Fake{}, nil, logging.New(w.logs))
+	w.fire = dispatch.New(pool, w.pushes, w.nags, testTokens, nil, logging.New(w.logs))
 	return w
 }
 
@@ -452,7 +452,7 @@ func TestALineSentWhileTappingDoneIsStillSeen(t *testing.T) {
 		}
 	}}
 
-	if err := dispatch.New(w.pool, sender, w.nags, testTokens, logging.New(w.logs)).Fire(ctx, task); err != nil {
+	if err := dispatch.New(w.pool, sender, w.nags, testTokens, nil, logging.New(w.logs)).Fire(ctx, task); err != nil {
 		t.Fatal(err)
 	}
 	if got := w.seenCount(t); got != 2 {
@@ -477,7 +477,7 @@ func TestALineThatCantBeSavedStillCountsThePush(t *testing.T) {
 		}
 	}}
 
-	if err := dispatch.New(w.pool, sender, w.nags, testTokens, logging.New(w.logs)).Fire(ctx, task); err != nil {
+	if err := dispatch.New(w.pool, sender, w.nags, testTokens, nil, logging.New(w.logs)).Fire(ctx, task); err != nil {
 		t.Fatal(err)
 	}
 	r := w.get(t, task.ReminderID)

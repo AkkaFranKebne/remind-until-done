@@ -18,6 +18,10 @@ export SCHEDULER ?= log
 # gcloud auth application-default login with access to the dev project).
 export PUSH ?= log
 
+# rud. 2.0: note which nag line each push sent and whether a Done followed (line_reactions).
+# Turn it off with: make run TRACKING=off
+export TRACKING ?= on
+
 # Start the API on http://localhost:8080 (local database: make db-up migrate in the repo root)
 run:
 	go run ./cmd/api

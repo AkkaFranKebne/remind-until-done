@@ -42,6 +42,16 @@ variable "service_url" {
   default     = ""
 }
 
+variable "tracking" {
+  type        = string
+  description = "on: note which nag line each push sent and whether a Done followed (rud. 2.0 doc 3). Off on prod until the Nags that learn switch and privacy page are there."
+  default     = "off"
+  validation {
+    condition     = contains(["on", "off"], var.tracking)
+    error_message = "tracking must be on or off."
+  }
+}
+
 variable "max_instances" {
   type    = number
   default = 2

@@ -138,6 +138,13 @@ test('the Nags that learn switch starts on and can be turned off and on (rud. 2.
   expect(bad.status).toBe(400)
 })
 
+test('resetting the data turns the switch back on, so no test starts with it off', async () => {
+  await api('/me', { method: 'PATCH', body: JSON.stringify({ personalisedLines: false }) })
+  resetDevData()
+  const me = z.parse(z.object({ personalisedLines: z.boolean() }), await (await api('/me')).json())
+  expect(me.personalisedLines).toBe(true)
+})
+
 test('deleting the account removes the reminders, and doing it again is fine', async () => {
   for (const _ of [1, 2]) {
     const answer = await api('/me', { method: 'DELETE' })

@@ -38,13 +38,17 @@ describe('the Settings icon while offline', () => {
     mockReminders({})
     server.use(http.get('*/api/v1/healthz', () => HttpResponse.error()))
     renderApp('/', new FakeAuthClient(tester))
-    const settings = { name: /settings/i }
+    const settings = { name: 'Settings' }
+    // The Nags that learn icon shows and hides with it (rud. 2.0 doc 10.2).
+    const learning = { name: /^Nags that learn/ }
     expect(await screen.findByRole('link', settings)).toBeInTheDocument()
+    expect(await screen.findByRole('link', learning)).toBeInTheDocument()
 
     act(() => onlineManager.setOnline(false))
 
     expect(screen.getByRole('heading', OFFLINE)).toBeInTheDocument()
     expect(screen.queryByRole('link', settings)).toBeNull()
+    expect(screen.queryByRole('link', learning)).toBeNull()
 
     act(() => onlineManager.setOnline(true))
 

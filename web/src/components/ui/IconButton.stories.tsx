@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { ChevronLeft, SlidersHorizontal, X } from 'lucide-react'
+import { ChevronLeft, SlidersHorizontal, Sparkles, X } from 'lucide-react'
 import { IconButton, IconLink } from './IconButton'
 
 const meta = {
@@ -34,6 +34,11 @@ export const Links: Story = {
 /** The icon takes the text colour you pass, e.g. the screen's tone on a gradient. */
 export const Coloured: Story = {
   args: { icon: SlidersHorizontal, label: 'Settings', className: 'text-tag-done-fg' },
+}
+
+/** filled: the icon is filled with the text colour, an "on" state (the TopBar's Nags that learn icon). */
+export const Filled: Story = {
+  args: { icon: Sparkles, label: 'Nags that learn', filled: true, className: 'text-accent' },
 }
 
 export const Disabled: Story = { args: { disabled: true } }

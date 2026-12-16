@@ -28,14 +28,16 @@ const MINUTE = 60_000
 const HOUR = 60 * MINUTE
 const DAY = 24 * HOUR
 
-let user: User = {
+const startUser = (): User => ({
   id: 'mock-user',
   email: 'tester@example.com',
   timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
   defaultTimeOfDay: '09:00',
   defaultNagIntervalMin: 60,
   personalisedLines: true,
-}
+})
+
+let user = startUser()
 
 let nextId = 1
 const iso = (ms: number) => new Date(ms).toISOString()
@@ -93,6 +95,7 @@ let reminders = seed()
 
 /** Back to the starting data (tests). */
 export function resetDevData() {
+  user = startUser()
   reminders = seed()
   resetDevDevices()
 }

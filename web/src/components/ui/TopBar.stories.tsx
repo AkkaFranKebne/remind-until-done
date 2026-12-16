@@ -35,6 +35,18 @@ export const WithContextLine: Story = {
 /** Login, offline, iOS gate, 404: nobody is signed in, so no Settings icon. */
 export const LogoOnly: Story = { args: { showSettings: false } }
 
+/** The list with Nags that learn on: the filled Sparkles icon left of Settings. */
+export const LearningOn: Story = {
+  args: { tone: 'brand', learning: true, contextLine: '3 things need your attention.' },
+  decorators: [(Story) => <Screen gradient="bg-(image:--grad-shell-brand)">{Story()}</Screen>],
+}
+
+/** Learning off: the same icon as a grey outline. */
+export const LearningOff: Story = {
+  args: { tone: 'brand', learning: false, contextLine: '3 things need your attention.' },
+  decorators: [(Story) => <Screen gradient="bg-(image:--grad-shell-brand)">{Story()}</Screen>],
+}
+
 export const Brand: Story = {
   args: { tone: 'brand' },
   decorators: [(Story) => <Screen gradient="bg-(image:--grad-shell-brand)">{Story()}</Screen>],

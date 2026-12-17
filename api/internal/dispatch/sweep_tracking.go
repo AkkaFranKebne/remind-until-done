@@ -5,6 +5,8 @@ import (
 	"errors"
 
 	"github.com/jackc/pgx/v5"
+
+	"github.com/AkkaFranKebne/remind-until-done/api/internal/tags"
 )
 
 // The sweep's part of rud. 2.0 tracking (2.0 doc 3.3, 3.4). It runs on every sweep whatever
@@ -87,8 +89,8 @@ func (d *Dispatcher) usersWithOldReactions(ctx context.Context, after string) ([
 // deleted: the switch-off already deleted the totals, and must not get new ones.
 //
 // now() is the same for the whole transaction, so the INSERT and the DELETE see the same rows.
-// Tags (tone, form) come in M9: until then every line counts as 'unknown'. Every line is curated
-// until M11 brings generated ones.
+// A line counts under its tags (tone, form, 2.0 doc 4.1) as they are at roll-up time, and as
+// 'unknown' while it has none. Every line is curated until M11 brings generated ones.
 func (d *Dispatcher) rollUp(ctx context.Context, userID string) (int, bool, error) {
 	tx, err := d.pool.Begin(ctx)
 	if err != nil {
@@ -104,14 +106,16 @@ func (d *Dispatcher) rollUp(ctx context.Context, userID string) (int, bool, erro
 	if learning {
 		if _, err := tx.Exec(ctx,
 			`INSERT INTO line_totals (user_id, level, source, picked_by, tone, form, shown, done)
-			 SELECT user_id, level, 'curated', picked_by, 'unknown', 'unknown',
-			        count(*), count(*) FILTER (WHERE outcome = 'done')
-			 FROM line_reactions
-			 WHERE user_id = $1 AND sent_at < now() - interval '90 days'
-			 GROUP BY user_id, level, picked_by
+			 SELECT r.user_id, r.level, 'curated', r.picked_by,
+			        coalesce(m.tone, $2), coalesce(m.form, $2),
+			        count(*), count(*) FILTER (WHERE r.outcome = 'done')
+			 FROM line_reactions r
+			 LEFT JOIN nag_messages m ON m.id = r.curated_id
+			 WHERE r.user_id = $1 AND r.sent_at < now() - interval '90 days'
+			 GROUP BY r.user_id, r.level, r.picked_by, coalesce(m.tone, $2), coalesce(m.form, $2)
 			 ON CONFLICT (user_id, level, source, picked_by, tone, form) DO UPDATE
 			 SET shown = line_totals.shown + EXCLUDED.shown, done =  line_totals.done + EXCLUDED.done
-			 `, userID); err != nil {
+			 `, userID, tags.Unknown); err != nil {
 			return 0, false, err
 		}
 	}

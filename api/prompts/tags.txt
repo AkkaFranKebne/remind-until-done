@@ -1,0 +1,15 @@
+<tones>
+dry: Deadpan and understated. The joke is in what is left unsaid.
+playful: Light, friendly teasing.
+absurd: An exaggerated or impossible image.
+warm: Kind and encouraging, on the user's side.
+dramatic: Theatrical or exaggerated, including mock praise for putting the task off.
+direct: Plain and to the point, little or no joke.
+</tones>
+
+<forms>
+statement: Says something.
+question: Asks something.
+command: Tells the user to do something.
+mini-story: A tiny scene, something that happened over time.
+</forms>

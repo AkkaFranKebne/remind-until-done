@@ -17,6 +17,7 @@ locals {
     "logging.googleapis.com",               # the log-based push metric
     "billingbudgets.googleapis.com",        # the budget
     "apikeys.googleapis.com",               # managing the browser key's restrictions (firebase.tf)
+    "aiplatform.googleapis.com",            # Vertex AI (Gemini), rud. 2.0: the tagger from M9, the API from M10
   ]
 }
 

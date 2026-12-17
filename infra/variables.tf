@@ -44,7 +44,7 @@ variable "service_url" {
 
 variable "tracking" {
   type        = string
-  description = "on: note which nag line each push sent and whether a Done followed (rud. 2.0 doc 3). Off on prod until the Nags that learn switch and privacy page are there."
+  description = "on: note which nag line each push sent and whether a Done followed (rud. 2.0 doc 3). Turn on only where the Nags that learn switch and privacy page are live."
   default     = "off"
   validation {
     condition     = contains(["on", "off"], var.tracking)

@@ -84,6 +84,18 @@ func TestCheckFindsBrokenRules(t *testing.T) {
 		{"second-to-last", func(l []messages.Line) []messages.Line { l[0].Text = "The second-to-last nag."; return l }, "exact counts"},
 		{"the same text", func(l []messages.Line) []messages.Line { l[1].Text = "psst!"; return l }, "same text as id 1"},
 		{"a level with no active lines", func(l []messages.Line) []messages.Line { l[2].Active = false; return l }, "level 3 has no active"},
+		{"a tone without a form", func(l []messages.Line) []messages.Line { l[0].Tone = "dry"; return l }, "both tags"},
+		{"a form without a tone", func(l []messages.Line) []messages.Line { l[0].Form = "question"; return l }, "both tags"},
+		{"a tone not on the list", func(l []messages.Line) []messages.Line {
+			l[0].Tone, l[0].Form = "funny", "statement"
+			return l
+		}, `tone "funny" is not one of`},
+		{"a form not on the list", func(l []messages.Line) []messages.Line { l[0].Tone, l[0].Form = "dry", "story"; return l }, `form "story" is not one of`},
+		{"a quote in a tag", func(l []messages.Line) []messages.Line { l[0].Tone, l[0].Form = "dry'", "statement"; return l }, "is not one of"},
+		{"a bad tag on a retired line", func(l []messages.Line) []messages.Line {
+			l = append(l, messages.Line{ID: 6, Level: 1, Text: "Gone.", Active: false, Tone: "funny", Form: "statement"})
+			return l
+		}, `tone "funny"`},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -103,19 +115,32 @@ func TestCheckAllows(t *testing.T) {
 		// A retired line may repeat another, or keep its count: it's never sent.
 		messages.Line{ID: 8, Level: 4, Text: "This is nag 12.", Active: false},
 		messages.Line{ID: 9, Level: 1, Text: "Psst.", Active: false},
+		// Tagged lines, active or retired.
+		messages.Line{ID: 10, Level: 2, Text: "Plot twist: still here.", Active: true, Tone: "dry", Form: "statement"},
+		messages.Line{ID: 11, Level: 3, Text: "Gone now.", Active: false, Tone: "direct", Form: "mini-story"},
 	)
 	if err := messages.Check(lines); err != nil {
 		t.Error(err)
 	}
 }
 
+// RenderSQL doubles a quote in a tag even without Check (security review, M9 PR 2).
+func TestRenderSQLQuotesTagsOnItsOwn(t *testing.T) {
+	sql := string(messages.RenderSQL([]messages.Line{{ID: 1, Level: 1, Text: "Psst.", Active: true, Tone: "dry'); --", Form: "statement"}}))
+	if !strings.Contains(sql, "'dry''); --'") {
+		t.Errorf("tag not quoted:\n%s", sql)
+	}
+}
+
 func TestParseCSVRefusesAWrongFile(t *testing.T) {
 	for name, in := range map[string]string{
-		"no header": "1,1,\"Psst.\",true\n",
-		"bad id":    "id,level,text,active\nx,1,\"Psst.\",true\n",
-		"bad level": "id,level,text,active\n1,x,\"Psst.\",true\n",
-		"bad flag":  "id,level,text,active\n1,1,\"Psst.\",maybe\n",
-		"too short": "id,level,text,active\n1,1\n",
+		"no header":      "1,1,\"Psst.\",true,,\n",
+		"the old header": "id,level,text,active\n1,1,\"Psst.\",true\n",
+		"bad id":         "id,level,text,active,tone,form\nx,1,\"Psst.\",true,,\n",
+		"bad level":      "id,level,text,active,tone,form\n1,x,\"Psst.\",true,,\n",
+		"bad flag":       "id,level,text,active,tone,form\n1,1,\"Psst.\",maybe,,\n",
+		"too short":      "id,level,text,active,tone,form\n1,1\n",
+		"no tag columns": "id,level,text,active,tone,form\n1,1,\"Psst.\",true\n",
 	} {
 		if _, err := messages.ParseCSV(strings.NewReader(in)); err == nil {
 			t.Errorf("%s: no error", name)
@@ -124,12 +149,17 @@ func TestParseCSVRefusesAWrongFile(t *testing.T) {
 }
 
 func TestParseCSVReadsQuotesAndCommas(t *testing.T) {
-	got, err := messages.ParseCSV(strings.NewReader("id,level,text,active\n1,2,\"It's \"\"here\"\", still.\",false\n"))
+	got, err := messages.ParseCSV(strings.NewReader("id,level,text,active,tone,form\n" +
+		"1,2,\"It's \"\"here\"\", still.\",false,,\n" +
+		"2,1,\"Psst.\",true,dry,statement\n"))
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := messages.Line{ID: 1, Level: 2, Text: `It's "here", still.`, Active: false}
-	if len(got) != 1 || got[0] != want {
+	want := []messages.Line{
+		{ID: 1, Level: 2, Text: `It's "here", still.`, Active: false},
+		{ID: 2, Level: 1, Text: "Psst.", Active: true, Tone: "dry", Form: "statement"},
+	}
+	if !slices.Equal(got, want) {
 		t.Errorf("got %+v", got)
 	}
 }
@@ -198,6 +228,39 @@ func TestTheSQLLoadsAndUpdates(t *testing.T) {
 	}
 	if level != 2 || text != "It's edited." || isActive {
 		t.Errorf("edit not applied: %d %q %t", level, text, isActive)
+	}
+
+	// Tags reach the database, and taking them off empties the columns again.
+	tagged := slices.Clone(lines)
+	tagged[1].Tone, tagged[1].Form = "dry", "statement"
+	if _, err := pool.Exec(ctx, string(messages.RenderSQL(tagged))); err != nil {
+		t.Fatal(err)
+	}
+	var tone, form *string
+	if err := pool.QueryRow(ctx, `SELECT tone, form FROM nag_messages WHERE id = 2`).Scan(&tone, &form); err != nil {
+		t.Fatal(err)
+	}
+	if tone == nil || *tone != "dry" || form == nil || *form != "statement" {
+		t.Errorf("tags not loaded: %v %v", tone, form)
+	}
+	if _, err := pool.Exec(ctx, string(messages.RenderSQL(lines))); err != nil {
+		t.Fatal(err)
+	}
+	if err := pool.QueryRow(ctx, `SELECT tone, form FROM nag_messages WHERE id = 2`).Scan(&tone, &form); err != nil {
+		t.Fatal(err)
+	}
+	if tone != nil || form != nil {
+		t.Errorf("tags not cleared: %v %v", tone, form)
+	}
+
+	// The database refuses a tag that isn't on the list, and a line with one tag only (V7).
+	for _, bad := range []string{
+		`UPDATE nag_messages SET tone = 'funny', form = 'statement' WHERE id = 2`,
+		`UPDATE nag_messages SET tone = 'dry' WHERE id = 2`,
+	} {
+		if _, err := pool.Exec(ctx, bad); err == nil {
+			t.Errorf("accepted: %s", bad)
+		}
 	}
 
 	// A line deleted from the end of the file stops being sent, and its row stays:

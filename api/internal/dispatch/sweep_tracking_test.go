@@ -22,6 +22,21 @@ func (w *world) addReaction(t *testing.T, reminderID string, push, level int, ou
 	}
 }
 
+// addLineReaction is addReaction for a known curated line (0: no line, as after ON DELETE SET NULL).
+func (w *world) addLineReaction(t *testing.T, reminderID string, lineID int, outcome string, age time.Duration) {
+	t.Helper()
+	var curated *int
+	if lineID != 0 {
+		curated = &lineID
+	}
+	if _, err := w.pool.Exec(ctx,
+		`INSERT INTO line_reactions (user_id, reminder_id, schedule_version, push_number, level, curated_id, outcome, sent_at)
+		 VALUES ($1, $2, 1, 1, 1, $3, $4, now() - make_interval(secs => $5))`,
+		w.user, reminderID, curated, outcome, age.Seconds()); err != nil {
+		t.Fatal(err)
+	}
+}
+
 // outcomes lists the user's rows as "push outcome", oldest first, with "(at)" when outcome_at is set.
 func (w *world) outcomes(t *testing.T) []string {
 	t.Helper()
@@ -52,7 +67,7 @@ func (w *world) outcomes(t *testing.T) []string {
 func (w *world) totals(t *testing.T) []string {
 	t.Helper()
 	rows, err := w.pool.Query(ctx,
-		`SELECT level, source, picked_by, tone, form, shown, done FROM line_totals WHERE user_id = $1 ORDER BY level`, w.user)
+		`SELECT level, source, picked_by, tone, form, shown, done FROM line_totals WHERE user_id = $1 ORDER BY level, tone, form`, w.user)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -123,6 +138,36 @@ func TestSweepRollsUpLinesOlderThan90Days(t *testing.T) {
 	wantList(t, "line_totals", w.totals(t),
 		"1 curated not_eligible unknown unknown 3/2",
 		"2 curated not_eligible unknown unknown 1/0")
+}
+
+// A tagged line counts under its tags; an untagged one, or a row whose line is gone, as unknown.
+func TestSweepRollsUpLinesUnderTheirTags(t *testing.T) {
+	w := setup(t)
+	r := w.newReminder(t).ReminderID
+	var tagged, untagged int
+	if err := w.pool.QueryRow(ctx,
+		`SELECT min(id), max(id) FROM nag_messages WHERE level = 1 AND active`).Scan(&tagged, &untagged); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := w.pool.Exec(ctx,
+		`UPDATE nag_messages SET tone = 'dry', form = 'statement' WHERE id = $1`, tagged); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := w.pool.Exec(ctx,
+		`UPDATE nag_messages SET tone = NULL, form = NULL WHERE id = $1`, untagged); err != nil {
+		t.Fatal(err)
+	}
+	w.addLineReaction(t, r, tagged, "done", 91*day)
+	w.addLineReaction(t, r, tagged, "ignored", 91*day)
+	w.addLineReaction(t, r, untagged, "ignored", 91*day)
+	w.addLineReaction(t, r, 0, "ignored", 91*day)
+
+	if _, err := w.fire.Sweep(ctx); err != nil {
+		t.Fatal(err)
+	}
+	wantList(t, "line_totals", w.totals(t),
+		"1 curated not_eligible dry statement 2/1",
+		"1 curated not_eligible unknown unknown 2/0")
 }
 
 // The switch is off: old rows still go (the 90-day promise), but no counts are kept.

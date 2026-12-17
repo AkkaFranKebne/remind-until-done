@@ -23,18 +23,20 @@ The CSV is the source. `make messages` builds a SQL file from it. Flyway runs th
 
 ## 1. Edit the CSV
 
-Each row is `id,level,text,active`. Levels: 1 gentle (pushes 1 to 3), 2 teasing (4 to 8), 3 last calls (9 to 11), 4 final nag (12), 5 done (shown when a reminder is marked done).
+Each row is `id,level,text,active,tone,form`. Levels: 1 gentle (pushes 1 to 3), 2 teasing (4 to 8), 3 last calls (9 to 11), 4 final nag (12), 5 done (shown when a reminder is marked done).
+
+`tone` and `form` are the line's tags (rud. 2.0 doc 4.1), from the lists in `api/internal/tags` (meanings in `api/prompts/tags.txt`). A line has both or neither: a new line leaves them empty (`...,true,,`) until the tagger tags it, and the owner reviews those tags in a pull request. A changed text keeps its tags; if the change makes them wrong, empty them so the tagger tags it again.
 
 - **Change a line:** edit its text and keep its id and level.
 - **Retire a line:** set `active` to `false`. Never delete a row, renumber, or reuse an id: `user_seen_messages` remembers ids. A retired line keeps its text.
-- **Add a line:** a new row at the end, with the next id (ids run 1, 2, 3… with no gaps), its level and `true`.
+- **Add a line:** a new row at the end, with the next id (ids run 1, 2, 3… with no gaps), its level, `true` and two empty tags.
 - **Write it to the rules** in `api/AGENTS.md` under "Writing nag lines": at most 60 characters, the voice of its level, and none of the rejected styles. When the owner reviews lines, add what they liked and rejected to those rules.
 
 ## 2. Check and build
 
 In `api/`:
 
-- `make messages`: checks every rule `messages.Check` knows (60 characters for active lines, no exact counts, no brackets or long dashes, no "pending", no duplicates, every level has a line) and rewrites the SQL file. It names each line that breaks a rule, by id.
+- `make messages`: checks every rule `messages.Check` knows (60 characters for active lines, no exact counts, no brackets or long dashes, no "pending", no duplicates, every level has a line, tags both or neither and on the list) and rewrites the SQL file. It names each line that breaks a rule, by id.
 - `go test ./internal/messages/` for a quick check, or `make fmt vet test` for everything (Docker must be running).
 
 The tone rules (no "we", no lines about the notification, and so on) aren't checked by code. Read the changed lines against them.

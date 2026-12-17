@@ -3,20 +3,16 @@ package messages_test
 import (
 	"encoding/csv"
 	"os"
-	"slices"
 	"strconv"
 	"strings"
 	"testing"
+
+	"github.com/AkkaFranKebne/remind-until-done/api/internal/tags"
 )
 
 // The tagger's answer key (rud. 2.0 doc 4.3): 40 curated lines the owner tagged by hand on
 // 30 November 2026. The tagger eval (M9) scores the model against it, so it must keep pointing
-// at real, active lines with tags from the agreed list (2.0 doc 4.1).
-// The tagger PR moves these two lists into the one place the prompts read them from.
-var (
-	goldTones = []string{"dry", "playful", "absurd", "warm", "dramatic", "direct"}
-	goldForms = []string{"statement", "question", "command", "mini-story"}
-)
+// at real, active lines with tags from the agreed list (2.0 doc 4.1, internal/tags).
 
 func TestTheTaggerGoldSetPointsAtActiveLinesWithKnownTags(t *testing.T) {
 	f, err := os.Open(apiPath("evals", "tagger_gold.csv"))
@@ -55,11 +51,11 @@ func TestTheTaggerGoldSetPointsAtActiveLinesWithKnownTags(t *testing.T) {
 		} else if !isActive {
 			t.Errorf("line %d was retired: tag its replacement instead", id)
 		}
-		if !slices.Contains(goldTones, r[1]) {
-			t.Errorf("line %d: tone %q is not one of %v", id, r[1], goldTones)
+		if !tags.IsTone(r[1]) {
+			t.Errorf("line %d: tone %q is not one of %v", id, r[1], tags.Tones)
 		}
-		if !slices.Contains(goldForms, r[2]) {
-			t.Errorf("line %d: form %q is not one of %v", id, r[2], goldForms)
+		if !tags.IsForm(r[2]) {
+			t.Errorf("line %d: form %q is not one of %v", id, r[2], tags.Forms)
 		}
 	}
 }

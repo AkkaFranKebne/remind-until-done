@@ -14,6 +14,8 @@ import (
 	"strings"
 	"unicode"
 	"unicode/utf8"
+
+	"github.com/AkkaFranKebne/remind-until-done/api/internal/tags"
 )
 
 const (
@@ -29,16 +31,21 @@ type Line struct {
 	Level  int
 	Text   string
 	Active bool
+	// The line's tags (rud. 2.0 doc 4.1), from internal/tags. Empty until tagged.
+	Tone string
+	Form string
 }
 
-// ParseCSV reads messages.csv: the header id,level,text,active and then one line per row.
+const header = "id,level,text,active,tone,form"
+
+// ParseCSV reads messages.csv: the header id,level,text,active,tone,form and then one line per row.
 func ParseCSV(r io.Reader) ([]Line, error) {
 	rows, err := csv.NewReader(r).ReadAll()
 	if err != nil {
 		return nil, err
 	}
-	if len(rows) == 0 || strings.Join(rows[0], ",") != "id,level,text,active" {
-		return nil, errors.New("the first row must be id,level,text,active")
+	if len(rows) == 0 || strings.Join(rows[0], ",") != header {
+		return nil, errors.New("the first row must be " + header)
 	}
 	lines := make([]Line, 0, len(rows)-1)
 	for i, row := range rows[1:] {
@@ -54,7 +61,7 @@ func ParseCSV(r io.Reader) ([]Line, error) {
 		if err != nil {
 			return nil, fmt.Errorf("row %d: active: %w", i+2, err)
 		}
-		lines = append(lines, Line{ID: id, Level: level, Text: row[2], Active: active})
+		lines = append(lines, Line{ID: id, Level: level, Text: row[2], Active: active, Tone: row[4], Form: row[5]})
 	}
 	return lines, nil
 }
@@ -106,6 +113,18 @@ func Check(lines []Line) error {
 		if strings.ContainsFunc(l.Text, func(r rune) bool { return r == '\\' || unicode.IsControl(r) }) {
 			report(l.ID, "no backslashes or control characters in text")
 		}
+		// Tags (rud. 2.0 doc 4.1): both or neither, since a line is untagged until the tagger runs.
+		// Checked on retired lines too: RenderSQL writes every line's tags, and V7 would refuse a
+		// wrong one in the deploy. Only listed names pass, so a tag can never hold a quote.
+		if (l.Tone == "") != (l.Form == "") {
+			report(l.ID, "a line has both tags, tone and form, or neither")
+		}
+		if l.Tone != "" && !tags.IsTone(l.Tone) {
+			report(l.ID, "tone %q is not one of %v", l.Tone, tags.Tones)
+		}
+		if l.Form != "" && !tags.IsForm(l.Form) {
+			report(l.ID, "form %q is not one of %v", l.Form, tags.Forms)
+		}
 		if !l.Active {
 			continue
 		}
@@ -140,19 +159,30 @@ func Check(lines []Line) error {
 func RenderSQL(lines []Line) []byte {
 	var b bytes.Buffer
 	b.WriteString("-- Generated from db/seed/messages.csv by \"make messages\". Don't edit: edit the CSV.\n")
-	b.WriteString("INSERT INTO nag_messages (id, level, text, active) VALUES\n")
+	b.WriteString("INSERT INTO nag_messages (id, level, text, active, tone, form) VALUES\n")
 	for i, l := range lines {
 		sep := ","
 		if i == len(lines)-1 {
 			sep = ""
 		}
-		fmt.Fprintf(&b, "(%d, %d, '%s', %t)%s\n", l.ID, l.Level, strings.ReplaceAll(l.Text, "'", "''"), l.Active, sep)
+		fmt.Fprintf(&b, "(%d, %d, '%s', %t, %s, %s)%s\n", l.ID, l.Level, strings.ReplaceAll(l.Text, "'", "''"), l.Active, sqlTag(l.Tone), sqlTag(l.Form), sep)
 	}
-	b.WriteString("ON CONFLICT (id) DO UPDATE SET level = EXCLUDED.level, text = EXCLUDED.text, active = EXCLUDED.active\n")
-	b.WriteString("WHERE (nag_messages.level, nag_messages.text, nag_messages.active)\n")
-	b.WriteString("  IS DISTINCT FROM (EXCLUDED.level, EXCLUDED.text, EXCLUDED.active);\n")
+	b.WriteString("ON CONFLICT (id) DO UPDATE SET level = EXCLUDED.level, text = EXCLUDED.text, active = EXCLUDED.active,\n")
+	b.WriteString("  tone = EXCLUDED.tone, form = EXCLUDED.form\n")
+	b.WriteString("WHERE (nag_messages.level, nag_messages.text, nag_messages.active, nag_messages.tone, nag_messages.form)\n")
+	b.WriteString("  IS DISTINCT FROM (EXCLUDED.level, EXCLUDED.text, EXCLUDED.active, EXCLUDED.tone, EXCLUDED.form);\n")
 	if len(lines) > 0 {
 		fmt.Fprintf(&b, "UPDATE nag_messages SET active = false WHERE id > %d AND active;\n", lines[len(lines)-1].ID)
 	}
 	return b.Bytes()
+}
+
+// sqlTag writes a tag for RenderSQL: NULL when the line has none. Check allows only the names in
+// internal/tags, but the quote is doubled anyway, like the text's, so RenderSQL stays safe even
+// if a later caller forgets Check.
+func sqlTag(tag string) string {
+	if tag == "" {
+		return "NULL"
+	}
+	return "'" + strings.ReplaceAll(tag, "'", "''") + "'"
 }

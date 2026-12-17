@@ -27,24 +27,6 @@ A to-do reminder that doesn't give up. You set a reminder, and it keeps sending 
 - **A safety net.** A daily sweep rebooks any chain that broke, for example after a network blip, and an alert email reports when it did.
 - **Done from the notification.** The push carries a signed, short-lived token that can do only one thing, mark that reminder done, so tapping Done works without opening the app.
 
-## Next: rud. 2.0, nags that learn
-
-rud. sends random lines from a curated list today. rud. 2.0 learns which kinds of lines get each person to tap Done, then has an AI model write new lines in those styles. Your reminders never reach the model: it gets only rud.'s own lines and a few counts.
-
-- Learning is on by default and can be turned off in Settings. Turning it off deletes what was learned.
-- A Sparkles icon at the top of the screen shows whether it's on.
-- The plan, with every decision and its reason, is in the [rud. 2.0 design doc](https://claude.ai/artifact/4mUX81K12VKNgMRQ3m6g48). Its [milestones](https://claude.ai/artifact/4mUX81K12VKNgMRQ3m6g48#milestones-and-risks):
-
-| # | Milestone | What it adds |
-|---|---|---|
-| M8 | Tracking | Which line each push sent, and whether a Done followed. The Settings switch, the icon and the privacy page |
-| M9 | Tags | Every curated line tagged by tone and form, checked against the owner's own tags |
-| M10 | Embeddings and retrieval | Finding lines like the ones that worked, with vector search |
-| M11 | Generation and checks | The model writes lines; checks and a judge model throw out bad ones; a monthly spending cap |
-| M12 | Rollout | On prod for the owner first, then for everyone, with a measured hypothesis |
-| M13 | Batch mode | The nightly writing step in batches, for about half the cost |
-| M14 | Promoting AI lines | The owner moves good AI lines into the curated list |
-
 ## Stack
 
 | Area | What |
@@ -87,3 +69,21 @@ make db-up migrate        # repo root: local Postgres + migrations
 cd api && make run        # the API
 cd web && nvm use && npm ci && npm run dev   # the web app
 ```
+
+## Next: rud. 2.0, nags that learn
+
+rud. sends random lines from a curated list today. rud. 2.0 learns which kinds of lines get each person to tap Done, then has an AI model write new lines in those styles. Your reminders never reach the model: it gets only rud.'s own lines and a few counts.
+
+- Learning is on by default and can be turned off in Settings. Turning it off deletes what was learned.
+- A Sparkles icon at the top of the screen shows whether it's on.
+- The plan, with every decision and its reason, is in the [rud. 2.0 design doc](https://claude.ai/artifact/4mUX81K12VKNgMRQ3m6g48). Its [milestones](https://claude.ai/artifact/4mUX81K12VKNgMRQ3m6g48#milestones-and-risks):
+
+| # | Milestone | What it adds |
+|---|---|---|
+| M8 | Tracking | Which line each push sent, and whether a Done followed. The Settings switch, the icon and the privacy page |
+| M9 | Tags | Every curated line tagged by tone and form, checked against the owner's own tags |
+| M10 | Embeddings and retrieval | Finding lines like the ones that worked, with vector search |
+| M11 | Generation and checks | The model writes lines; checks and a judge model throw out bad ones; a monthly spending cap |
+| M12 | Rollout | On prod for the owner first, then for everyone, with a measured hypothesis |
+| M13 | Batch mode | The nightly writing step in batches, for about half the cost |
+| M14 | Promoting AI lines | The owner moves good AI lines into the curated list |

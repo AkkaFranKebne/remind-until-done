@@ -1,37 +1,37 @@
 id,level,text,active,tone,form
-1,1,"Psst. This is still waiting for you.",true,,
+1,1,"Psst. This is still waiting for you.",true,playful,statement
 2,1,"A tiny nudge from your tiny conscience.",false,,
 3,1,"Just a friendly reminder that this exists.",false,,
-4,1,"No rush. Okay, a little rush.",true,,
-5,1,"This won't do itself. We checked.",true,,
+4,1,"No rush. Okay, a little rush.",true,playful,statement
+5,1,"This won't do itself. We checked.",true,dry,statement
 6,1,"Gently tapping you on the shoulder.",false,,
-7,1,"You haven't forgotten, right? Right?",true,,
+7,1,"You haven't forgotten, right? Right?",true,playful,question
 8,1,"A soft ping from your future self.",false,,
 9,1,"This is your reminder, reminding you.",false,,
 10,1,"Still on the list. Still waiting.",false,,
 11,1,"One small tap for you, one giant relief for your to-do list.",false,,
 12,1,"We believe in you. Also, this is still due.",false,,
 13,1,"Friendly nudge. Very friendly. Extremely friendly.",false,,
-14,1,"This thing isn't going to do itself.",true,,
+14,1,"This thing isn't going to do itself.",true,direct,statement
 15,1,"Just checking in. This is still here, and so are we.",false,,
 16,1,"Your to-do list called. It misses you.",false,,
 17,1,"A gentle wave from the land of unfinished tasks.",false,,
 18,1,"Still here. Patient. So very patient.",false,,
 19,1,"Consider this a warm, caring notification.",false,,
-20,1,"This isn't nagging. It's encouragement.",true,,
+20,1,"This isn't nagging. It's encouragement.",true,warm,statement
 21,1,"The task remains. The task endures.",false,,
-22,1,"One tap away from never seeing this again.",true,,
+22,1,"One tap away from never seeing this again.",true,direct,statement
 23,1,"This reminder is giving you its best puppy eyes.",false,,
-24,1,"Hey you. Yes, you. This thing.",true,,
+24,1,"Hey you. Yes, you. This thing.",true,playful,command
 25,1,"A polite cough in your direction.",false,,
 26,1,"Your future self is rooting for you.",false,,
 27,1,"Still undone. Still waiting. Still yours.",false,,
 28,1,"This is a gentle reminder to do the thing.",false,,
-29,1,"No pressure. Some pressure.",true,,
+29,1,"No pressure. Some pressure.",true,playful,statement
 30,1,"We whisper: this is still on your list.",false,,
-31,1,"A soft buzz of accountability.",true,,
+31,1,"A soft buzz of accountability.",true,warm,statement
 32,1,"The task awaits. Patiently. For now.",false,,
-33,1,"This won't bite. It just wants to be done.",true,,
+33,1,"This won't bite. It just wants to be done.",true,warm,statement
 34,1,"Consider this a friendly post-it note.",false,,
 35,1,"Reminder: you have a reminder.",false,,
 36,1,"Your conscience sent this.",false,,
@@ -44,22 +44,22 @@ id,level,text,active,tone,form
 43,1,"This is still waiting. Warmly.",false,,
 44,1,"Consider this a friendly heads-up.",false,,
 45,1,"The thing you need to do is still the thing you need to do.",false,,
-46,1,"A little bird said to remind you.",true,,
-47,1,"Coming in peace. And with a reminder.",true,,
+46,1,"A little bird said to remind you.",true,warm,mini-story
+47,1,"Coming in peace. And with a reminder.",true,warm,statement
 48,1,"This task is very fond of you. Please do it.",false,,
-49,1,"Still yours. Still doable.",true,,
+49,1,"Still yours. Still doable.",true,direct,statement
 50,1,"A gentle nudge wrapped in good intentions.",false,,
 51,1,"This is not an alarm. This is a nudge.",false,,
 52,1,"Your checklist is incomplete. Gently.",false,,
-53,1,"This can be done. By you. Today.",true,,
+53,1,"This can be done. By you. Today.",true,warm,command
 54,1,"A soft reminder that soft reminders exist.",false,,
 55,1,"This is still on your list, friend.",false,,
-56,1,"Tap once to feel accomplished.",true,,
+56,1,"Tap once to feel accomplished.",true,warm,command
 57,1,"The task is patient. We are less so.",false,,
 58,1,"A whisper from your responsibilities.",false,,
 59,1,"This thing still needs doing. Lovingly.",false,,
 60,1,"We're just here to remind you. No judgment.",false,,
-61,1,"You've got this. Also, do the thing.",true,,
+61,1,"You've got this. Also, do the thing.",true,warm,command
 62,1,"A calm, collected ping about your waiting task.",false,,
 63,1,"This reminder is wearing its nicest outfit for you.",false,,
 64,1,"Still here. Still smiling. Still waiting.",false,,
@@ -68,9 +68,9 @@ id,level,text,active,tone,form
 67,1,"This is the sound of one task waiting.",false,,
 68,1,"We're with you every step of the way. Starting with this step.",false,,
 69,1,"A friendly reminder that deadlines are real.",false,,
-70,1,"This task has been very patient with you.",true,,
+70,1,"This task has been very patient with you.",true,playful,statement
 71,1,"Just a note: this still needs attention.",false,,
-72,1,"Your future self would appreciate this being done.",true,,
+72,1,"Your future self would appreciate this being done.",true,warm,statement
 73,1,"A small ping for a small action with a big payoff.",false,,
 74,1,"This is still here. How are you?",false,,
 75,1,"The thing awaits. The thing is ready when you are.",false,,
@@ -90,22 +90,22 @@ id,level,text,active,tone,form
 89,1,"We're in your corner. Do the thing.",false,,
 90,1,"This is a hug in notification form. Also: task.",false,,
 91,1,"Still waiting. Still possible. Still yours.",false,,
-92,1,"You are capable of this.",true,,
-93,1,"This task is not going anywhere without you.",true,,
+92,1,"You are capable of this.",true,warm,statement
+93,1,"This task is not going anywhere without you.",true,warm,statement
 94,1,"We come bearing a gentle, caring reminder.",false,,
-95,1,"Task here. Nice to see you again.",true,,
+95,1,"Task here. Nice to see you again.",true,warm,statement
 96,1,"This is your reminder saying hello.",false,,
 97,1,"A polite notification about an impolitely waiting task.",false,,
 98,1,"We're just here to help. This is help.",false,,
-99,1,"Still on the list. Still in your corner.",true,,
-100,1,"This task chose you. Don't let it down.",true,,
+99,1,"Still on the list. Still in your corner.",true,warm,statement
+100,1,"This task chose you. Don't let it down.",true,dramatic,command
 101,1,"A warm, gentle, thoroughly kind reminder.",false,,
 102,1,"Your to-do list is waving. Wave back by doing it.",false,,
 103,1,"We believe in your ability to do this thing.",false,,
-104,1,"Waiting. Hopefully not forever.",true,,
+104,1,"Waiting. Hopefully not forever.",true,dry,statement
 105,1,"A nudge from now to your future done-list.",false,,
-106,1,"This reminder has the patience of a saint.",true,,
-107,1,"Still yours. Still doable today.",true,,
+106,1,"This reminder has the patience of a saint.",true,absurd,statement
+107,1,"Still yours. Still doable today.",true,direct,statement
 108,1,"We're just a notification, but we care.",false,,
 109,1,"This task is cheering for you from the sidelines.",false,,
 110,1,"A soft, warm, gentle, kind reminder. Still a reminder though.",false,,
@@ -116,38 +116,38 @@ id,level,text,active,tone,form
 115,1,"A friendly ping about an unfriendly waiting task.",false,,
 116,1,"This is still on the agenda. Gently on the agenda.",false,,
 117,1,"We're nudging you. Lovingly. Persistently.",false,,
-118,1,"This task wants to be done. Let it.",true,,
+118,1,"This task wants to be done. Let it.",true,warm,command
 119,1,"A gentle reminder that gentle reminders work.",false,,
-120,1,"Task. You. Let's make it happen.",true,,
+120,1,"Task. You. Let's make it happen.",true,direct,command
 121,1,"This is still waiting with great patience.",false,,
 122,1,"A soft tap on the shoulder of your attention.",false,,
 123,1,"Your checklist is incomplete. We noticed.",false,,
 124,1,"This reminder is your friend. Do what friends say.",false,,
 125,1,"Still waiting. We'll wait. A bit longer.",false,,
-126,1,"A tiny nudge toward a satisfying checkmark.",true,,
+126,1,"A tiny nudge toward a satisfying checkmark.",true,warm,statement
 127,1,"This task is not going to do itself. We asked.",false,,
 128,1,"We're rooting for you. This is us rooting.",false,,
 129,1,"A kind, caring, soft, gentle reminder. Do it.",false,,
 130,1,"This is still on your list, and that's okay.",false,,
 131,1,"We nudge because we care. We care because we nudge.",false,,
 132,1,"This task is ready when you are. Are you ready?",false,,
-133,1,"A friendly wave from your unfinished business.",true,,
+133,1,"A friendly wave from your unfinished business.",true,playful,statement
 134,1,"Still here. Still patient. Still yours to finish.",false,,
 135,1,"This is the gentlest nudge we can legally send.",false,,
-136,1,"You're almost done. Once you start.",true,,
+136,1,"You're almost done. Once you start.",true,playful,statement
 137,1,"We're not worried. We're just... reminding.",false,,
 138,1,"This task deserves your attention. Gently.",false,,
-139,1,"A note from your calmer future self.",true,,
+139,1,"A note from your calmer future self.",true,warm,statement
 140,1,"Still waiting. That's fine. For now.",false,,
 141,1,"This reminder is giving you the benefit of the doubt.",false,,
 142,1,"A nudge, delivered with care and mild concern.",false,,
 143,1,"Hey. We just wanted to check in about this thing.",false,,
-144,1,"Still on your list. Just so you know.",true,,
+144,1,"Still on your list. Just so you know.",true,direct,statement
 145,1,"A polite, patient, persistent ping.",false,,
 146,1,"We're not rushing you. We're just... here.",false,,
 147,1,"This is still waiting. As it has been. As it will be.",false,,
 148,1,"A light tap on your schedule's shoulder.",false,,
-149,1,"Your future self is quietly hoping you handle this.",true,,
+149,1,"Your future self is quietly hoping you handle this.",true,warm,statement
 150,1,"This task is unfinished. You are capable. Let's connect.",false,,
 151,1,"A small, warm reminder about a thing you need to do.",false,,
 152,1,"Still here, friend. Still here.",false,,
@@ -157,7 +157,7 @@ id,level,text,active,tone,form
 156,1,"This is still waiting and we're still optimistic.",false,,
 157,1,"A soft alert that things still need doing.",false,,
 158,1,"Your to-do list is patiently tapping its foot.",false,,
-159,1,"This task hasn't moved. Maybe you should.",true,,
+159,1,"This task hasn't moved. Maybe you should.",true,playful,command
 160,1,"A warm, patient, persistent reminder. The best kind.",false,,
 161,1,"We're here. The task is here. Let's all meet.",false,,
 162,1,"Still waiting. Still possible. We believe.",false,,
@@ -169,7 +169,7 @@ id,level,text,active,tone,form
 168,1,"We're with you. The task is with you. Let's go.",false,,
 169,1,"This is still on the list, and the list is patient.",false,,
 170,1,"A kind nudge toward the satisfying feeling of done.",false,,
-171,1,"Nobody's rushing you. Much.",true,,
+171,1,"Nobody's rushing you. Much.",true,playful,statement
 172,1,"This task is still waiting. Very politely.",false,,
 173,1,"A small ping about a task with a big payoff.",false,,
 174,1,"Your unfinished business would like a word.",false,,
@@ -242,7 +242,7 @@ id,level,text,active,tone,form
 241,1,"This is a soft reminder to do a thing.",false,,
 242,1,"A nudge shaped like a notification.",false,,
 243,1,"We're rooting for you. The task is also rooting for you.",false,,
-244,1,"This task wants closure. Please provide it.",true,,
+244,1,"This task wants closure. Please provide it.",true,dramatic,command
 245,1,"A kind tap on the shoulder of your busy brain.",false,,
 246,1,"Your to-do list says hi. Please write back.",false,,
 247,1,"This is still waiting, but tomorrow it could be done.",false,,
@@ -375,7 +375,7 @@ id,level,text,active,tone,form
 374,1,"This is still on your list, and your list is forever.",false,,
 375,1,"A soft tap between you and your unfinished task.",false,,
 376,1,"Your responsibilities are calling. In a very quiet voice.",false,,
-377,1,"So close to done you can almost taste it.",true,,
+377,1,"So close to done you can almost taste it.",true,warm,statement
 378,1,"This reminder is wearing its most patient expression.",false,,
 379,1,"A warm nudge from now to your completed future.",false,,
 380,1,"We're here. We nudge. We believe. You do.",false,,
@@ -474,7 +474,7 @@ id,level,text,active,tone,form
 473,1,"A warm notification from your warm, supportive reminder app.",false,,
 474,1,"Still here. Soft as ever. Gentle as always. Still a task.",false,,
 475,1,"This task is ready. This task is willing. Come on.",false,,
-476,1,"You've done harder things than this.",true,,
+476,1,"You've done harder things than this.",true,warm,statement
 477,1,"We're rooting for you with every soft nudge we have.",false,,
 478,1,"This is still on your list. The list hasn't changed.",false,,
 479,1,"A kind nudge in the direction of done.",false,,
@@ -522,7 +522,7 @@ id,level,text,active,tone,form
 521,1,"One small action, one large sigh of relief.",false,,
 522,1,"This task is patiently waving from your to-do list.",false,,
 523,1,"A friendly heads-up from your future done-self.",false,,
-524,1,"The task is here. What a coincidence.",true,,
+524,1,"The task is here. What a coincidence.",true,dry,statement
 525,1,"This reminder is the softest alarm you own.",false,,
 526,1,"Your action list has one starred item. Stars don't lie.",false,,
 527,1,"A gentle prod in the general direction of done.",false,,
@@ -556,7 +556,7 @@ id,level,text,active,tone,form
 555,1,"We carry a single message: this still needs doing.",false,,
 556,1,"One thing remains. It's this thing. Right here.",false,,
 557,1,"A soft reminder wrapped in the best of intentions.",false,,
-558,1,"Your future self filed a request. This is it.",true,,
+558,1,"Your future self filed a request. This is it.",true,dramatic,statement
 559,1,"Still undone. Still yours. Still entirely completable.",false,,
 560,1,"This reminder has one job. It is doing its job.",false,,
 561,1,"A friendly ping from the world of things that need doing.",false,,
@@ -609,7 +609,7 @@ id,level,text,active,tone,form
 608,1,"This task is in the gentle reminder phase. Embrace it.",false,,
 609,1,"We nudge with the energy of someone who genuinely cares.",false,,
 610,1,"Still undone. Still hopeful. Still incredibly possible.",false,,
-611,1,"What if today's the day?",true,,
+611,1,"What if today's the day?",true,warm,question
 612,1,"This reminder has never stopped believing in you.",false,,
 613,1,"Your responsibilities are gentle today. Tomorrow: unclear.",false,,
 614,1,"A nudge from the part of you that set this reminder.",false,,
@@ -645,7 +645,7 @@ id,level,text,active,tone,form
 644,1,"Your to-do list is giving you its most encouraging look.",false,,
 645,1,"Still waiting. We're in this with you. All the way.",false,,
 646,1,"A gentle tap that says: you've got this, and also: do this.",false,,
-647,1,"Past you trusted future you. Don't let them down.",true,,
+647,1,"Past you trusted future you. Don't let them down.",true,warm,command
 648,1,"We nudge forward because backward is not where done lives.",false,,
 649,1,"Still here. Every nudge is a fresh start.",false,,
 650,1,"A warm notification in the spirit of gentle progress.",false,,
@@ -661,7 +661,7 @@ id,level,text,active,tone,form
 660,1,"We send gentle reminders because you set up gentle reminders.",false,,
 661,1,"Still here. Patient. Warm. Exactly as designed.",false,,
 662,1,"A soft reminder that this is still something you wanted done.",false,,
-663,1,"This task hasn't moved. Maybe today it does.",true,,
+663,1,"This task hasn't moved. Maybe today it does.",true,dry,statement
 664,1,"We're the notification you set because you cared enough to.",false,,
 665,1,"Still waiting. Still yours. Still completely doable.",false,,
 666,1,"A friendly reminder from the kinder corner of your obligations.",false,,
@@ -753,7 +753,7 @@ id,level,text,active,tone,form
 752,1,"This reminder has logged another appearance. Hello again.",false,,
 753,1,"Your to-do list sends its warmest, most pointed regards.",false,,
 754,1,"Still waiting. We nudge because done is just one tap away.",false,,
-755,1,"The best version of later is now.",true,,
+755,1,"The best version of later is now.",true,dramatic,statement
 756,1,"This task has one ask. You have one tap. Perfect match.",false,,
 757,1,"We're here. The task is here. This is where done begins.",false,,
 758,1,"Still here. Every nudge is a belief that you'll act.",false,,
@@ -818,7 +818,7 @@ id,level,text,active,tone,form
 817,1,"We nudge because we care more about done than about silence.",false,,
 818,1,"Still here. Warm. Patient. Nudging. Yours.",false,,
 819,1,"A soft reminder that this exists and needs a tap to not exist.",false,,
-820,1,"Smart past-you set this reminder. Your turn.",true,,
+820,1,"Smart past-you set this reminder. Your turn.",true,warm,command
 821,1,"We're here with the task, the tap, and the belief you'll connect them.",false,,
 822,1,"Still waiting. The hope is fresh. The nudge is sincere.",false,,
 823,1,"A gentle reminder that your done list is one tap longer after this.",false,,
@@ -883,13 +883,13 @@ id,level,text,active,tone,form
 882,1,"Your attention is requested, gently, by this thing.",false,,
 883,1,"Still undone. We remain your most optimistic companion.",false,,
 884,1,"A gentle reminder that the done column has a space reserved.",false,,
-885,1,"Do this before you forget again.",true,,
+885,1,"Do this before you forget again.",true,direct,command
 886,1,"We're nudging from a place of genuine care.",false,,
 887,1,"Still here. Patient. Warm. Completely here.",false,,
 888,1,"A soft push toward the version of today where this is done.",false,,
 889,1,"This reminder is powered by your past self's foresight.",false,,
 890,1,"Still waiting. We persist because that's the point.",false,,
-891,1,"This won't get easier by waiting.",true,,
+891,1,"This won't get easier by waiting.",true,dramatic,statement
 892,1,"Your task is waving from the list. Wave back with a tap.",false,,
 893,1,"Still here. We've made friends with patience.",false,,
 894,1,"A warm nudge from your planning past to your acting present.",false,,
@@ -921,7 +921,7 @@ id,level,text,active,tone,form
 920,1,"Still here. Warm. Consistent. Believing.",false,,
 921,1,"A soft reminder that this has a simple solution: a tap.",false,,
 922,1,"This reminder exists because you cared enough to set it.",false,,
-923,1,"Your future self would like a word. The word is: done.",true,,
+923,1,"Your future self would like a word. The word is: done.",true,dramatic,statement
 924,1,"Still waiting. We keep faith in the eventual tap.",false,,
 925,1,"A gentle notification, right on schedule, about a waiting thing.",false,,
 926,1,"This task is ready. This task is waiting. This task is yours.",false,,
@@ -992,39 +992,39 @@ id,level,text,active,tone,form
 991,1,"We nudge because that's how done happens.",false,,
 992,1,"Still here. The task. The reminder. The patient waiting.",false,,
 993,1,"A warm tap on the shoulder of your attention.",false,,
-994,2,"Plot twist: it still hasn't done itself.",true,,
+994,2,"Plot twist: it still hasn't done itself.",true,dry,statement
 995,2,"Spoiler: this reminder isn't going away.",false,,
 996,2,"We'd say you forgot, but you clearly didn't. Yet here we are.",false,,
-997,2,"You knew this would be back.",true,,
-998,2,"Oh look, this again.",true,,
+997,2,"You knew this would be back.",true,playful,statement
+998,2,"Oh look, this again.",true,dry,statement
 999,2,"The reminder remains. The irony deepens.",false,,
-1000,2,"You're impressively good at ignoring things.",true,,
+1000,2,"You're impressively good at ignoring things.",true,playful,statement
 1001,2,"This task called. It wants to know if you're okay.",false,,
 1002,2,"Still undone. We're taking notes.",false,,
-1003,2,"Funny how 'later' keeps arriving.",true,,
+1003,2,"Funny how 'later' keeps arriving.",true,dry,statement
 1004,2,"Not to be pushy, but we're being a little pushy.",false,,
 1005,2,"Another hour, another nudge. Comfortable pattern you've got.",false,,
 1006,2,"We're back. Did you miss us? The task didn't miss you. It's been right here.",false,,
 1007,2,"Your to-do list has commitment issues. We're helping it work through them.",false,,
 1008,2,"Still here. We've got snacks. We can do this all day.",false,,
-1009,2,"Back to ignoring this? Interesting strategy.",true,,
+1009,2,"Back to ignoring this? Interesting strategy.",true,playful,question
 1010,2,"We hate to say we told you so. We're saying it anyway.",false,,
 1011,2,"The task remains. The hours pass. The notifications accumulate.",false,,
-1012,2,"Plot twist: you can stop these any time. One tap.",true,,
+1012,2,"Plot twist: you can stop these any time. One tap.",true,dramatic,statement
 1013,2,"We're not judging. We're a little judging.",false,,
 1014,2,"Still waiting. We've started knitting while we wait.",false,,
-1015,2,"You're busy, got it. This takes one tap.",true,,
+1015,2,"You're busy, got it. This takes one tap.",true,warm,statement
 1016,2,"The reminder, like time itself, waits for no one. Except you. We wait for you.",false,,
 1017,2,"Back again. We feel like we're in a bit of a cycle here.",false,,
-1018,2,"Spoiler: this ends when you do the thing.",true,,
+1018,2,"Spoiler: this ends when you do the thing.",true,dry,statement
 1019,2,"Your future self is already grateful. Just thought you should know.",false,,
 1020,2,"Still here. We brought a book. We'll be fine.",false,,
 1021,2,"The task persists. As do we. As do you, in avoiding it.",false,,
-1022,2,"This task has been here so long it started decorating.",true,,
+1022,2,"This task has been here so long it started decorating.",true,absurd,mini-story
 1023,2,"Swiping us away is a skill. Tapping Done is a better one.",false,,
 1024,2,"This is us, not taking the hint that you're taking.",false,,
 1025,2,"Still undone. A modern tragedy in push notification form.",false,,
-1026,2,"You saw this and moved on. Bold choice.",true,,
+1026,2,"You saw this and moved on. Bold choice.",true,playful,statement
 1027,2,"The thing about ignoring reminders is they don't care.",false,,
 1028,2,"Still here. We've settled in. Very cosy.",false,,
 1029,2,"Your task is starting to feel like a houseplant you forgot to water.",false,,
@@ -1033,16 +1033,16 @@ id,level,text,active,tone,form
 1032,2,"Still waiting. We're comfortable here. How about you?",false,,
 1033,2,"You set this reminder, which means you knew this would happen. Hi.",false,,
 1034,2,"The task waits. We wait. Everybody's waiting except the clock.",false,,
-1035,2,"Not saying you're procrastinating. Just implying it.",true,,
+1035,2,"Not saying you're procrastinating. Just implying it.",true,playful,statement
 1036,2,"Still here. We've started doing crosswords while we wait.",false,,
 1037,2,"Your to-do list is starting to feel like a roommate you ignore.",false,,
 1038,2,"We sent a nudge. You ignored it. We sent another. Pattern forming.",false,,
 1039,2,"This thing is still undone, in case you were keeping track. You weren't.",false,,
 1040,2,"Plot twist: the task was inside you all along. Now please do it.",false,,
-1041,2,"Baaack. You knew it would be.",true,,
+1041,2,"Baaack. You knew it would be.",true,playful,statement
 1042,2,"Still here. Getting quite good at this waiting game.",false,,
-1043,2,"You'll do this eventually. Why not now?",true,,
-1044,2,"This has outlasted your attention span.",true,,
+1043,2,"You'll do this eventually. Why not now?",true,warm,question
+1044,2,"This has outlasted your attention span.",true,playful,statement
 1045,2,"We're not mad. We're just... persistently here.",false,,
 1046,2,"Still waiting. The saga continues.",false,,
 1047,2,"Your task is giving you a look right now. You know the one.",false,,
@@ -1050,7 +1050,7 @@ id,level,text,active,tone,form
 1049,2,"Another hour gone. Another reminder sent. You see where this is going.",false,,
 1050,2,"Still here. We've gotten very comfortable in your notification tray.",false,,
 1051,2,"The task doesn't sleep. Neither do we. We sleep. But we wake up and check.",false,,
-1052,2,"Starting to think you enjoy these notifications.",true,,
+1052,2,"Starting to think you enjoy these notifications.",true,playful,statement
 1053,2,"Still undone. We're updating our records accordingly.",false,,
 1054,2,"Your avoidance skills are truly something to behold.",false,,
 1055,2,"The reminder remains. We remain. This is our life now.",false,,
@@ -1063,9 +1063,9 @@ id,level,text,active,tone,form
 1062,2,"The thing about us is we don't have feelings to hurt. So we'll keep going.",false,,
 1063,2,"Still here. Just in case you needed reminding that we'd still be here.",false,,
 1064,2,"Your procrastination has been formally noted. And notified about.",false,,
-1065,2,"This could stop. It won't. You know why.",true,,
+1065,2,"This could stop. It won't. You know why.",true,dry,statement
 1066,2,"Still undone. The notification tray grows heavy.",false,,
-1067,2,"Ignoring reminders at Olympic level.",true,,
+1067,2,"Ignoring reminders at Olympic level.",true,playful,statement
 1068,2,"We're not going anywhere. Just putting that out there.",false,,
 1069,2,"Still waiting. We've developed a personality while waiting.",false,,
 1070,2,"Another nudge. Another hour. Another entry in the annals of waiting tasks.",false,,
@@ -1081,7 +1081,7 @@ id,level,text,active,tone,form
 1080,2,"We're starting to feel like part of the family. The nagging part.",false,,
 1081,2,"Still undone. Your avoidance is noted and respected. Noted more than respected.",false,,
 1082,2,"The task has started to feel personal. It isn't. But still.",false,,
-1083,2,"Back like the tide. With a task.",true,,
+1083,2,"Back like the tide. With a task.",true,dramatic,statement
 1084,2,"Still waiting. We've started a diary of this experience.",false,,
 1085,2,"You're very consistent at being inconsistent about this.",false,,
 1086,2,"The reminder endures. So must we. So must the nudging.",false,,
@@ -1103,7 +1103,7 @@ id,level,text,active,tone,form
 1102,2,"Still here. We've redone the notification tray in your honour.",false,,
 1103,2,"The reminder has more commitment than most relationships.",false,,
 1104,2,"Still waiting. We're impressed by the consistency of the non-doing.",false,,
-1105,2,"You knew you'd need a reminder. You were right.",true,,
+1105,2,"You knew you'd need a reminder. You were right.",true,warm,statement
 1106,2,"We return, as we always return, with a task and a mild attitude.",false,,
 1107,2,"Still here. The task, like us, is not going anywhere.",false,,
 1108,2,"Another nudge added to the growing collection.",false,,
@@ -1121,7 +1121,7 @@ id,level,text,active,tone,form
 1120,2,"Another nudge in the long, proud tradition of these nudges.",false,,
 1121,2,"Still here. We're practically part of your routine now.",false,,
 1122,2,"Your task is still here. Still yours. Still waiting for you specifically.",false,,
-1123,2,"Someone should do something. Hint: you.",true,,
+1123,2,"Someone should do something. Hint: you.",true,playful,statement
 1124,2,"Still undone. The notifications multiply. The task does not decrease.",false,,
 1125,2,"We come back because we care. Also because we were programmed to.",false,,
 1126,2,"Still waiting. We've started humming while we wait.",false,,
@@ -1138,7 +1138,7 @@ id,level,text,active,tone,form
 1137,2,"The task has the patience of a saint. We have the persistence of a notification.",false,,
 1138,2,"Another nudge. Another opportunity. Another chance to end this.",false,,
 1139,2,"Still waiting. We're going nowhere and doing it proudly.",false,,
-1140,2,"You're very good at living with unfinished things.",true,,
+1140,2,"You're very good at living with unfinished things.",true,playful,statement
 1141,2,"We persist because persistence is our whole thing.",false,,
 1142,2,"Still here. We've started making predictions about when you'll do it.",false,,
 1143,2,"The task sits. The reminder buzzes. The pattern holds.",false,,
@@ -1164,12 +1164,12 @@ id,level,text,active,tone,form
 1163,2,"Your task is patient but your task has limits. We don't.",false,,
 1164,2,"We return. As rain returns. As tide returns. As nudges return.",false,,
 1165,2,"Still waiting. The unfinished task endures.",false,,
-1166,2,"You've mastered the art of the strategic delay.",true,,
+1166,2,"You've mastered the art of the strategic delay.",true,playful,statement
 1167,2,"We're not impressed by the delay. We're used to it.",false,,
 1168,2,"Still here. Committed to this more than most things in our lives.",false,,
 1169,2,"Another nudge in the ongoing story of this task.",false,,
 1170,2,"Still undone. We've started a support group for persistent reminders.",false,,
-1171,2,"This task has outlived some houseplants.",true,,
+1171,2,"This task has outlived some houseplants.",true,absurd,statement
 1172,2,"We come back. We always come back. This is who we are.",false,,
 1173,2,"Still waiting. Your task is developing a complex.",false,,
 1174,2,"You set this reminder. Past you was looking out for you. Nice of them.",false,,
@@ -1182,7 +1182,7 @@ id,level,text,active,tone,form
 1181,2,"Still waiting. We've given this task a nickname. It's 'The One That Waits'.",false,,
 1182,2,"We don't have hobbies. We have you. And this task.",false,,
 1183,2,"Still here. The hours stack up. The task does not diminish.",false,,
-1184,2,"Your capacity for delay is almost admirable.",true,,
+1184,2,"Your capacity for delay is almost admirable.",true,playful,statement
 1185,2,"We're back. Like a boomerang. A very determined, task-oriented boomerang.",false,,
 1186,2,"Still waiting. The task has become part of the furniture.",false,,
 1187,2,"Another nudge from the notification system that cares too much.",false,,
@@ -1245,7 +1245,7 @@ id,level,text,active,tone,form
 1244,2,"We're back. You knew we'd be back. The task says hi.",false,,
 1245,2,"Still waiting. Another chapter in this remarkable story.",false,,
 1246,2,"Another nudge from your most reliable, and annoying, app.",false,,
-1247,2,"Bets are being placed on when you'll do this.",true,,
+1247,2,"Bets are being placed on when you'll do this.",true,playful,statement
 1248,2,"The task has been here long enough to claim squatter's rights.",false,,
 1249,2,"We come. We remind. We leave. We come back.",false,,
 1250,2,"Still undone. Your task is becoming a landmark in your life.",false,,
@@ -1270,7 +1270,7 @@ id,level,text,active,tone,form
 1269,2,"Still here. We've developed a deep understanding of your schedule. And your avoidance.",false,,
 1270,2,"We nudge. We don't give up. We nudge again. You know this.",false,,
 1271,2,"Still waiting. The task has become a fixture.",false,,
-1272,2,"One tap and it can finally retire.",true,,
+1272,2,"One tap and it can finally retire.",true,warm,statement
 1273,2,"We're back because that's what we do. Consistently. Forever.",false,,
 1274,2,"Still here. The most consistent thing in your life right now.",false,,
 1275,2,"Another reminder in what is becoming an epic series.",false,,
@@ -1302,20 +1302,20 @@ id,level,text,active,tone,form
 1301,2,"Still waiting. The task remains. As does our commitment to reminding you.",false,,
 1302,2,"Another reminder from your most faithful, most annoying notification.",false,,
 1303,2,"Still here. We've stopped counting hours and started counting character.",false,,
-1304,2,"You built a monument to delay. One tap ends it.",true,,
-1305,2,"Back again. You seem surprised. Don't be.",true,,
+1304,2,"You built a monument to delay. One tap ends it.",true,playful,statement
+1305,2,"Back again. You seem surprised. Don't be.",true,dry,statement
 1306,2,"We've been thinking about you. And the task. Mostly the task.",false,,
 1307,2,"Still here. Getting more comfortable by the hour.",false,,
-1308,2,"Inspired by your commitment to not doing this.",true,,
+1308,2,"Inspired by your commitment to not doing this.",true,playful,statement
 1309,2,"The task remains. So, apparently, does your avoidance strategy.",false,,
 1310,2,"We've been taking bets on when you'll do this. No one's winning.",false,,
 1311,2,"Still undone. We're nothing if not consistent. Unlike you.",false,,
-1312,2,"Another stellar performance of not-doing.",true,,
+1312,2,"Another stellar performance of not-doing.",true,playful,statement
 1313,2,"You and this task have a complicated relationship. We're the witness.",false,,
 1314,2,"We're back. As expected. As always. As we shall ever be.",false,,
 1315,2,"Still here. We've brought snacks this time. Long haul energy.",false,,
 1316,2,"The notification that time forgot. Except time remembers. We remember.",false,,
-1317,2,"Your avoidance game is strong.",true,,
+1317,2,"Your avoidance game is strong.",true,playful,statement
 1318,2,"Another nudge. Another eye-roll. Another hour, apparently.",false,,
 1319,2,"We're starting to feel like part of your daily routine.",false,,
 1320,2,"Still here. The task hasn't given up hope. We'll say that.",false,,
@@ -1346,12 +1346,12 @@ id,level,text,active,tone,form
 1345,2,"Another check-in. The results: same as last time.",false,,
 1346,2,"We've grown attached to this task through sheer exposure.",false,,
 1347,2,"Still waiting. The saga continues. As sagas tend to do.",false,,
-1348,2,"You could end this any moment. Interesting, isn't it?",true,,
+1348,2,"You could end this any moment. Interesting, isn't it?",true,playful,question
 1349,2,"The nudge arrives. The nudge is noted. The task remains. Curtain.",false,,
 1350,2,"Still here. We've run out of ways to be surprised and started being consistent.",false,,
 1351,2,"Another hour without resolution. We document this faithfully.",false,,
 1352,2,"We're here. We were here last time. We will be here next time.",false,,
-1353,2,"Your delay has achieved a certain grandeur.",true,,
+1353,2,"Your delay has achieved a certain grandeur.",true,dramatic,statement
 1354,2,"The task and the reminder: a long-running production.",false,,
 1355,2,"Another nudge. You've gotten very good at swiping us away.",false,,
 1356,2,"Still here. We've accepted this as our destiny with you.",false,,
@@ -1363,7 +1363,7 @@ id,level,text,active,tone,form
 1362,2,"Another nudge. The task: patient. You: creative in avoidance.",false,,
 1363,2,"We're here. We've always been here. We will continue to be here.",false,,
 1364,2,"Still waiting. The gentle sarcasm phase is fully underway.",false,,
-1365,2,"You've turned 'later' into an art form.",true,,
+1365,2,"You've turned 'later' into an art form.",true,playful,statement
 1366,2,"Another check-in. The findings: waiting. Again.",false,,
 1367,2,"We keep showing up because showing up is what we committed to.",false,,
 1368,2,"Still here. The task has started writing its memoirs.",false,,
@@ -1387,7 +1387,7 @@ id,level,text,active,tone,form
 1386,2,"Another check-in from your most committed notification.",false,,
 1387,2,"We're here because persistence is the only tool we have.",false,,
 1388,2,"Still waiting. The pattern is well established.",false,,
-1389,2,"Avoiding this task is basically your hobby now.",true,,
+1389,2,"Avoiding this task is basically your hobby now.",true,playful,mini-story
 1390,2,"Another nudge. Another hour. Another chance. Same answer from you.",false,,
 1391,2,"We return, as we have returned, as we shall return.",false,,
 1392,2,"Still here. The task has seen us enough times to recognise us.",false,,
@@ -1422,12 +1422,12 @@ id,level,text,active,tone,form
 1421,2,"The nudge returns. As the tide returns. As we return.",false,,
 1422,2,"Another hour in which the task remained your responsibility.",false,,
 1423,2,"We're back, as ever, with the same message about the same task.",false,,
-1424,2,"Your delay has matured like a fine cheese.",true,,
+1424,2,"Your delay has matured like a fine cheese.",true,absurd,statement
 1425,2,"The task has been watching you watch other notifications.",false,,
 1426,2,"Another nudge. We're committed. The task is committed. You're busy.",false,,
 1427,2,"We keep showing up because showing up is the only option we have.",false,,
 1428,2,"Still here. The hours accumulate. The task does not diminish.",false,,
-1429,2,"Your talent for deferral continues to impress.",true,,
+1429,2,"Your talent for deferral continues to impress.",true,playful,statement
 1430,2,"Another entry in the growing anthology of this task's waiting state.",false,,
 1431,2,"We come back every time. Every single time. This is who we are.",false,,
 1432,2,"Still undone. We're here. The task is here. Together, waiting.",false,,
@@ -1459,7 +1459,7 @@ id,level,text,active,tone,form
 1458,2,"Another nudge. We bring it. You consider it. Then: not yet.",false,,
 1459,2,"We persist because the task needs an advocate and we volunteered.",false,,
 1460,2,"Still waiting. We've settled into a comfortable rhythm of persistence.",false,,
-1461,2,"Waited long enough to earn a seniority bonus.",true,,
+1461,2,"Waited long enough to earn a seniority bonus.",true,absurd,mini-story
 1462,2,"Another hour. Another nudge. The persistence is the feature.",false,,
 1463,2,"We're here. We were here. We will be here. It's very us.",false,,
 1464,2,"Still here. The task is our north star.",false,,
@@ -1507,7 +1507,7 @@ id,level,text,active,tone,form
 1506,2,"Another hour. Another reminder. The pattern is very, very established.",false,,
 1507,2,"We come back with the reliability of something built to come back.",false,,
 1508,2,"Still undone. We're the constant in your variable task life.",false,,
-1509,2,"This has outlasted your enthusiasm. Not your ability.",true,,
+1509,2,"This has outlasted your enthusiasm. Not your ability.",true,warm,statement
 1510,2,"Another nudge. Still here. Still this task. Still your move.",false,,
 1511,2,"We persist with the calm confidence of something that cannot be ignored forever.",false,,
 1512,2,"Still waiting. We're committed in a way that should be inspiring.",false,,
@@ -1554,7 +1554,7 @@ id,level,text,active,tone,form
 1553,2,"Another check-in. The task: still waiting. Your move: still available.",false,,
 1554,2,"We're back. The task is here. The nudge is fresh. The hope is real.",false,,
 1555,2,"Still here. We've passed comfortable and entered familiar territory.",false,,
-1556,2,"Your procrastination has impressive range.",true,,
+1556,2,"Your procrastination has impressive range.",true,playful,statement
 1557,2,"Another nudge. The task is here. You are here. The gap: one tap.",false,,
 1558,2,"We persist because persisting is how we close the gap between waiting and done.",false,,
 1559,2,"Still undone. The nudge. The task. The unshakeable commitment to reminding.",false,,
@@ -1623,7 +1623,7 @@ id,level,text,active,tone,form
 1622,2,"You've mastered the strategic non-response to reminders.",false,,
 1623,2,"Another hour. Another nudge. Classic pattern.",false,,
 1624,2,"We're here because here is where we've always been.",false,,
-1625,2,"Your delay has reached artisanal quality.",true,,
+1625,2,"Your delay has reached artisanal quality.",true,playful,statement
 1626,2,"The task has grown more attached to the waiting column than we'd like.",false,,
 1627,2,"We've sent quite a few of these. One more. As a treat. For us.",false,,
 1628,2,"Still here. The task: unwavering. You: elsewhere.",false,,
@@ -1637,10 +1637,10 @@ id,level,text,active,tone,form
 1636,2,"Another nudge. You've gotten very practised at swiping these away.",false,,
 1637,2,"We're not going anywhere. We'd like you to go somewhere. To done.",false,,
 1638,2,"Still here. The task's patience is legendary.",false,,
-1639,2,"Quite a streak of not doing this.",true,,
+1639,2,"Quite a streak of not doing this.",true,playful,statement
 1640,2,"We persist because your procrastination is not our cue to stop.",false,,
 1641,2,"Still undone. We've developed a rich inner life while waiting.",false,,
-1642,2,"Here long enough to start its own club.",true,,
+1642,2,"Here long enough to start its own club.",true,absurd,statement
 1643,2,"Another nudge in the ongoing saga of this persistent task.",false,,
 1644,2,"We come back every single time. Every. Single. Time.",false,,
 1645,2,"Still waiting. Your avoidance is our inspiration to persist.",false,,
@@ -1648,7 +1648,7 @@ id,level,text,active,tone,form
 1647,2,"Another hour. Another opportunity to end this. Same non-action.",false,,
 1648,2,"We're here. We were here. We will continue to be here.",false,,
 1649,2,"Still here. Growing more invested in this task with each nudge.",false,,
-1650,2,"You've turned 'waiting' into a lifestyle.",true,,
+1650,2,"You've turned 'waiting' into a lifestyle.",true,playful,statement
 1651,2,"Another nudge. The task is starting to feel like furniture.",false,,
 1652,2,"We keep showing up because the task keeps not going away.",false,,
 1653,2,"Still undone. We're developing character through this.",false,,
@@ -1979,9 +1979,9 @@ id,level,text,active,tone,form
 1978,2,"We come back because the task hasn't given up on you.",false,,
 1979,2,"Still waiting. We're here. The task is here. Together: waiting.",false,,
 1980,3,"We're not saying this is urgent. We're saying it's URGENT.",false,,
-1981,3,"The clock is running. The task is not.",true,,
+1981,3,"The clock is running. The task is not.",true,dramatic,mini-story
 1982,3,"Dramatic music plays as this reminder returns.",false,,
-1983,3,"This is getting serious.",true,,
+1983,3,"This is getting serious.",true,dramatic,statement
 1984,3,"The final chapters of this task's patience are being written.",false,,
 1985,3,"We've moved past nudging. We're now in the concerned phase.",false,,
 1986,3,"This is us, not messing around anymore.",false,,
@@ -1995,10 +1995,10 @@ id,level,text,active,tone,form
 1994,3,"We're concerned. Genuinely. About this task.",false,,
 1995,3,"This task has been waiting long enough to write a novel.",false,,
 1996,3,"The casual phase has passed. We're in the serious zone now.",false,,
-1997,3,"Hear this: the task needs doing.",true,,
+1997,3,"Hear this: the task needs doing.",true,direct,command
 1998,3,"This is the part where the music swells and you do the thing.",false,,
-1999,3,"Not panicking. But in the neighbourhood of panic.",true,,
-2000,3,"The task deserves better. It has a lawyer now.",true,,
+1999,3,"Not panicking. But in the neighbourhood of panic.",true,dramatic,statement
+2000,3,"The task deserves better. It has a lawyer now.",true,absurd,mini-story
 2001,3,"This reminder has become its own dramatic story.",false,,
 2002,3,"We've officially moved from nudging to imploring.",false,,
 2003,3,"The hours are not unlimited. Neither are the nags.",false,,
@@ -2029,7 +2029,7 @@ id,level,text,active,tone,form
 2028,3,"This reminder has turned a corner. A dramatic, important corner.",false,,
 2029,3,"The task stands at the precipice. One tap brings it back.",false,,
 2030,3,"We're in the final act. The final act calls for action.",false,,
-2031,3,"Standing in the rain, shouting your name.",true,,
+2031,3,"Standing in the rain, shouting your name.",true,dramatic,mini-story
 2032,3,"The moment of reckoning approaches for this task.",false,,
 2033,3,"We're not calm anymore. We're urgent but composed.",false,,
 2034,3,"This task has accumulated enough waiting to fill a memoir.",false,,
@@ -2107,7 +2107,7 @@ id,level,text,active,tone,form
 2106,3,"This is the reminder, fully committed to getting this done.",false,,
 2107,3,"The time for gentle has long since passed. We're past past.",false,,
 2108,3,"We need this done. We need it done today. We need it done now.",false,,
-2109,3,"Enough delays to fill an autobiography.",true,,
+2109,3,"Enough delays to fill an autobiography.",true,dry,mini-story
 2110,3,"The reminder sounds its urgent, sincere, genuine alarm.",false,,
 2111,3,"We've escalated to the highest level of concerned nudging.",false,,
 2112,3,"This is the task at its most urgent. Be at your most capable.",false,,
@@ -2123,7 +2123,7 @@ id,level,text,active,tone,form
 2122,3,"The urgency dial is at maximum. We repeat: maximum.",false,,
 2123,3,"We're in the final stage. The final stage requires action.",false,,
 2124,3,"This is the reminder at full volume. Full metaphorical volume.",false,,
-2125,3,"The task will not be denied.",true,,
+2125,3,"The task will not be denied.",true,dramatic,statement
 2126,3,"We've moved past all pretense. This needs to be done.",false,,
 2127,3,"This reminder is making its most serious request.",false,,
 2128,3,"The time for the task is now. Not later. Now. This now.",false,,
@@ -2148,7 +2148,7 @@ id,level,text,active,tone,form
 2147,3,"This is the moment everything has been building toward.",false,,
 2148,3,"The reminder sounds its clearest, most urgent signal.",false,,
 2149,3,"We need you to act with the confidence of someone who acts.",false,,
-2150,3,"Waited long enough to have opinions about you.",true,,
+2150,3,"Waited long enough to have opinions about you.",true,playful,mini-story
 2151,3,"The final chapter of this reminder is being written. Write it well.",false,,
 2152,3,"We're at the end of the gentle road. The urgent road is here.",false,,
 2153,3,"This is the task, urgent and ready, waiting for you.",false,,
@@ -2192,7 +2192,7 @@ id,level,text,active,tone,form
 2191,3,"This reminder is everything that remains to be said.",false,,
 2192,3,"The final push is here. The final push is this push.",false,,
 2193,3,"We've given every gentle nudge. We've given every tease. Now: urgent.",false,,
-2194,3,"Enough waiting time for a certification.",true,,
+2194,3,"Enough waiting time for a certification.",true,dry,mini-story
 2195,3,"The reminder makes its most urgent plea.",false,,
 2196,3,"We need you to do this the way the task needs to be done.",false,,
 2197,3,"This is the push notification equivalent of a very concerned friend.",false,,
@@ -2240,7 +2240,7 @@ id,level,text,active,tone,form
 2239,3,"The final push is almost here. This push is almost the final push.",false,,
 2240,3,"We need you to understand that we need you to do this.",false,,
 2241,3,"This task is almost out of time. You still have some. Use it.",false,,
-2242,3,"Final approach. Land this task.",true,,
+2242,3,"Final approach. Land this task.",true,dramatic,command
 2243,3,"This is urgent. This is serious. This is the task. Do it.",false,,
 2244,3,"The dramatic arc is nearly complete. You determine the ending.",false,,
 2245,3,"We're making our most serious, most urgent appeal right now.",false,,
@@ -2265,7 +2265,7 @@ id,level,text,active,tone,form
 2264,3,"This push is among the most important pushes we've sent.",false,,
 2265,3,"The reminder sounds its urgent, clear, serious alarm.",false,,
 2266,3,"We're past gentle. Past teasing. Firmly in final-act territory.",false,,
-2267,3,"Running out of nags. Please stop needing them.",true,,
+2267,3,"Running out of nags. Please stop needing them.",true,playful,command
 2268,3,"The final push approaches. Every push before it matters.",false,,
 2269,3,"We need you to do this with urgency equal to ours.",false,,
 2270,3,"This is the task's final serious appeal before overdue arrives.",false,,
@@ -2275,7 +2275,7 @@ id,level,text,active,tone,form
 2274,3,"The dramatic music plays its final measures before resolution.",false,,
 2275,3,"We speak with every ounce of urgency available to a notification.",false,,
 2276,3,"This is the push that says: please, before the last push.",false,,
-2277,3,"So close to overdue it can see it from here.",true,,
+2277,3,"So close to overdue it can see it from here.",true,dry,statement
 2278,3,"We need you to act with the force of accumulated urgency.",false,,
 2279,3,"The final approach is underway. Land this thing.",false,,
 2280,3,"We're at the end of our serious escalation. Act before we get there.",false,,
@@ -2339,9 +2339,9 @@ id,level,text,active,tone,form
 2338,3,"This task can no longer be casually nudged.",false,,
 2339,3,"We're moving from gentle to urgent, via serious.",false,,
 2340,3,"This is us, being clear: this task needs doing now.",false,,
-2341,3,"The hour is late. Literally.",true,,
+2341,3,"The hour is late. Literally.",true,dry,statement
 2342,3,"We've entered the phase that requires action.",false,,
-2343,3,"This task is running low on patience.",true,,
+2343,3,"This task is running low on patience.",true,dramatic,statement
 2344,3,"The gentle phase has clocked out. Urgent has clocked in.",false,,
 2345,3,"We're not playing around. Look at how not-playing-around we are.",false,,
 2346,3,"We speak plainly now: this needs to happen today.",false,,
@@ -2368,7 +2368,7 @@ id,level,text,active,tone,form
 2367,3,"This is the notification that means business.",false,,
 2368,3,"The casual era is over. We've entered the serious era.",false,,
 2369,3,"We're at the stage where this really, genuinely needs doing.",false,,
-2370,3,"This task has been patient. The situation has not.",true,,
+2370,3,"This task has been patient. The situation has not.",true,dramatic,statement
 2371,3,"The urgent phase has arrived with all due urgency.",false,,
 2372,3,"We're asking, clearly and directly, for action on this task.",false,,
 2373,3,"This is the point where gentle becomes insufficient.",false,,
@@ -2393,7 +2393,7 @@ id,level,text,active,tone,form
 2392,3,"We've elevated everything about this notification.",false,,
 2393,3,"This task needs done with the commitment that only action provides.",false,,
 2394,3,"The dramatic phase has arrived and it means business.",false,,
-2395,3,"This needs to happen. Now.",true,,
+2395,3,"This needs to happen. Now.",true,direct,command
 2396,3,"This is the tone shift you expected. Here it is. Act.",false,,
 2397,3,"The urgency meter has ticked into serious territory.",false,,
 2398,3,"We need this done with urgency that matches the moment.",false,,
@@ -2406,7 +2406,7 @@ id,level,text,active,tone,form
 2405,3,"This task cannot continue to be deferred. We're saying this formally.",false,,
 2406,3,"The dramatic moment is not a metaphor. This is it.",false,,
 2407,3,"We need this done with everything that urgent means.",false,,
-2408,3,"'Later' is no longer acceptable.",true,,
+2408,3,"'Later' is no longer acceptable.",true,direct,statement
 2409,3,"The urgency has arrived. It's real. Please respond to it.",false,,
 2410,3,"We're past the phase where gentle works. This is past that phase.",false,,
 2411,3,"This task needs attention with the urgency of needing attention.",false,,
@@ -2427,7 +2427,7 @@ id,level,text,active,tone,form
 2426,3,"This task is in the zone where done is urgently required.",false,,
 2427,3,"The dramatic chapter is happening now. You're in it.",false,,
 2428,3,"We need this done with the force of accumulated urgency.",false,,
-2429,3,"Enough with the waiting.",true,,
+2429,3,"Enough with the waiting.",true,direct,statement
 2430,3,"The task has moved into its most urgent phase. Match its energy.",false,,
 2431,3,"We're speaking with maximum seriousness about this task.",false,,
 2432,3,"This task needs action with the urgency that serious moments carry.",false,,
@@ -2445,7 +2445,7 @@ id,level,text,active,tone,form
 2444,3,"This is not a subtle nudge. This is an urgent request.",false,,
 2445,3,"The task has graduated to the serious tier. Graduate with it.",false,,
 2446,3,"We're making our most urgent, most direct request.",false,,
-2447,3,"Later is now.",true,,
+2447,3,"Later is now.",true,direct,statement
 2448,3,"The urgent phase is the decisive phase. Be decisive.",false,,
 2449,3,"We've stopped being gentle and started being necessary.",false,,
 2450,3,"This task is calling for a different kind of response.",false,,
@@ -2500,7 +2500,7 @@ id,level,text,active,tone,form
 2499,3,"The serious push is here. It is the most serious push.",false,,
 2500,3,"We need you to act with the urgency this situation holds.",false,,
 2501,3,"This is the notification that speaks with its whole voice.",false,,
-2502,3,"The task is done being patient.",true,,
+2502,3,"The task is done being patient.",true,dramatic,statement
 2503,3,"We've dropped the gentle. We've dropped the teasing. We're here: urgent.",false,,
 2504,3,"This task needs resolution with the urgency of something that does.",false,,
 2505,3,"We're speaking with everything we have about this task.",false,,
@@ -2574,7 +2574,7 @@ id,level,text,active,tone,form
 2573,3,"This task needs done and done needs you and you need to act.",false,,
 2574,3,"The serious notification speaks: act. Please. Now.",false,,
 2575,3,"We're at the level of urgency where we hope it lands.",false,,
-2576,3,"Postponing is no longer available.",true,,
+2576,3,"Postponing is no longer available.",true,direct,statement
 2577,3,"The dramatic hour makes its most dramatic request.",false,,
 2578,3,"We need this done before overdue is the only answer.",false,,
 2579,3,"This push is the most urgent push in this task's cycle.",false,,
@@ -2646,7 +2646,7 @@ id,level,text,active,tone,form
 2645,3,"The urgent push is here and it means every word.",false,,
 2646,3,"We need this done. Not as a suggestion. As a necessity.",false,,
 2647,3,"This is the notification where the tone has fully shifted.",false,,
-2648,3,"The clock is not waiting.",true,,
+2648,3,"The clock is not waiting.",true,dramatic,statement
 2649,3,"We've given gentle nudges. Now we give urgent ones.",false,,
 2650,3,"This task is in the serious part of its story.",false,,
 2651,3,"We're not hinting anymore. We're stating.",false,,
@@ -2747,7 +2747,7 @@ id,level,text,active,tone,form
 2746,3,"This task is in the final non-overdue minutes. Act in them.",false,,
 2747,3,"The dramatic arc needs you to be the protagonist.",false,,
 2748,3,"We speak with urgency because the task has earned it.",false,,
-2749,3,"Down on one knee here. Please.",true,,
+2749,3,"Down on one knee here. Please.",true,dramatic,command
 2750,3,"The urgent notification delivers its most important content.",false,,
 2751,3,"We need this done before overdue makes the decision for you.",false,,
 2752,3,"This task is at the edge of its patience. We are too.",false,,
@@ -2792,7 +2792,7 @@ id,level,text,active,tone,form
 2791,3,"This push is the one we needed to work.",false,,
 2792,3,"The dramatic chapter reaches its most critical moment.",false,,
 2793,3,"We need this done before overdue becomes the story.",false,,
-2794,3,"Almost overdue. One tap prevents it.",true,,
+2794,3,"Almost overdue. One tap prevents it.",true,direct,statement
 2795,3,"The serious notification speaks with maximum seriousness.",false,,
 2796,3,"We speak with the urgency of something that cannot be silent.",false,,
 2797,3,"This push is the most important push. We mean it this time.",false,,
@@ -2941,58 +2941,58 @@ id,level,text,active,tone,form
 2940,3,"We speak clearly: this task needs action. Now.",false,,
 2941,3,"The dramatic arc has reached its decisive moment.",false,,
 2942,4,"Final boss level. One tap and it's over: Done.",false,,
-2943,4,"Last push. Last chance. Last nag. Your move.",true,,
-2944,4,"Final. Last. Definitive. One tap.",true,,
+2943,4,"Last push. Last chance. Last nag. Your move.",true,playful,command
+2944,4,"Final. Last. Definitive. One tap.",true,playful,command
 2945,4,"After this, it's overdue. Your call.",false,,
 2946,4,"Last push. Last chance. Last nag. Your move.",false,,
 2947,4,"We've done our part. Now it's all you.",false,,
 2948,4,"This is the last thing we'll say about this. For now.",false,,
-2949,4,"Final word on this: Done?",true,,
+2949,4,"Final word on this: Done?",true,direct,question
 2950,4,"After this notification, silence. Make it count.",false,,
-2951,4,"Final nag. After this, it's up to you.",true,,
+2951,4,"Final nag. After this, it's up to you.",true,direct,statement
 2952,4,"The final bell. The last call. The ultimate nudge.",false,,
-2953,4,"This is it. The last nag.",true,,
-2954,4,"Out of nags. Not out of time.",true,,
-2955,4,"Last chance before overdue.",true,,
+2953,4,"This is it. The last nag.",true,direct,statement
+2954,4,"Out of nags. Not out of time.",true,direct,statement
+2955,4,"Last chance before overdue.",true,direct,statement
 2956,4,"Our final word on this task: Done?",false,,
 2957,4,"The last nag in this cycle. Make it the one that worked.",false,,
 2958,4,"We've given everything. This is the last of everything.",false,,
-2959,4,"Last push. Your move.",true,,
+2959,4,"Last push. Your move.",true,direct,command
 2960,4,"After this push, we give up. You don't have to.",false,,
-2961,4,"The last nag. Make it the one that worked.",true,,
-2962,4,"Final notice. One tap.",true,,
+2961,4,"The last nag. Make it the one that worked.",true,direct,command
+2962,4,"Final notice. One tap.",true,direct,command
 2963,4,"We bow out after this. The task doesn't.",false,,
 2964,4,"This is our final argument. It's a good one: Done.",false,,
 2965,4,"After this, overdue. Before this, done. Choose.",false,,
-2966,4,"Last nag. Then it's just you and the task.",true,,
+2966,4,"Last nag. Then it's just you and the task.",true,direct,statement
 2967,4,"Final notification. Final opportunity. Final tap awaits.",false,,
 2968,4,"The final curtain falls after this. Unless you act.",false,,
-2969,4,"Last call for Done.",true,,
-2970,4,"Final nag. Overdue is next.",true,,
+2969,4,"Last call for Done.",true,direct,statement
+2970,4,"Final nag. Overdue is next.",true,direct,statement
 2971,4,"Last push of this cycle. We hope it's the one that lands.",false,,
 2972,4,"After this notification, silence from us. Not from your conscience.",false,,
 2973,4,"This is the last nag RUD will send for this reminder.",false,,
-2974,4,"Last word on this: Done.",true,,
-2975,4,"Last nag. Overdue is warming up.",true,,
-2976,4,"This is the final nag. Let it land.",true,,
+2974,4,"Last word on this: Done.",true,direct,statement
+2975,4,"Last nag. Overdue is warming up.",true,dramatic,statement
+2976,4,"This is the final nag. Let it land.",true,direct,command
 2977,4,"After this push, the task becomes overdue. One tap prevents that.",false,,
 2978,4,"We're signing off after this. Please sign off on the task.",false,,
 2979,4,"This is it. The last one. We hope it's the one.",false,,
-2980,4,"The last nag. Overdue is next in line.",true,,
-2981,4,"One tap stands between this and overdue.",true,,
-2982,4,"Last chance to be done before overdue.",true,,
-2983,4,"Final nag. Tap Done.",true,,
-2984,4,"Final nag. Then it's over to you.",true,,
+2980,4,"The last nag. Overdue is next in line.",true,direct,statement
+2981,4,"One tap stands between this and overdue.",true,direct,statement
+2982,4,"Last chance to be done before overdue.",true,direct,statement
+2983,4,"Final nag. Tap Done.",true,direct,command
+2984,4,"Final nag. Then it's over to you.",true,direct,statement
 2985,4,"After this push, silence. Except your conscience.",false,,
 2986,4,"This is where our nagging ends and your choice begins.",false,,
 2987,4,"After this notification, we stop. The task doesn't.",false,,
 2988,4,"Our last word on this reminder: one tap, and done.",false,,
-2989,4,"Last nag. After this, overdue.",true,,
+2989,4,"Last nag. After this, overdue.",true,direct,statement
 2990,4,"Last push before overdue. Last chance to be done.",false,,
-2991,4,"Final notification. Done or overdue?",true,,
-2992,4,"Last chance. Done beats overdue.",true,,
+2991,4,"Final notification. Done or overdue?",true,direct,question
+2992,4,"Last chance. Done beats overdue.",true,direct,statement
 2993,4,"Final nag. Best nag. Last nag. Goodbye until Done.",false,,
-2994,4,"The final nag. Short and sweet: Done?",true,,
+2994,4,"The final nag. Short and sweet: Done?",true,direct,question
 2995,4,"This is the last thing we send about this. Make it mean something.",false,,
 2996,4,"We've nagged until we can't nag anymore. Almost done nagging. Done?",false,,
 2997,4,"The final push has arrived. It's this one. Right now.",false,,
@@ -3000,51 +3000,51 @@ id,level,text,active,tone,form
 2999,4,"Our final nag is our most sincere: please do this.",false,,
 3000,4,"This is the last chance before overdue writes the ending.",false,,
 3001,4,"We're done after this. The task doesn't have to be.",false,,
-3002,4,"Final nag. Overdue is at the door.",true,,
+3002,4,"Final nag. Overdue is at the door.",true,dramatic,statement
 3003,4,"After this, silence from us. Make the task silent too. By doing it.",false,,
 3004,4,"Final nag. Final plea. Final moment. Final chance.",false,,
 3005,4,"This is it. Last one. No more after this. Done?",false,,
-3006,4,"Final nag. Last stop before overdue.",true,,
-3007,4,"Last call. After this, overdue takes over.",true,,
-3008,4,"Final nag. You can still win this.",true,,
+3006,4,"Final nag. Last stop before overdue.",true,direct,statement
+3007,4,"Last call. After this, overdue takes over.",true,direct,statement
+3008,4,"Final nag. You can still win this.",true,warm,statement
 3009,4,"After this, we go quiet. We hope the task goes done.",false,,
 3010,4,"Final push. If this isn't the one, we'll still be here. Silently.",false,,
 3011,4,"This is the last notification before the overdue label arrives.",false,,
-3012,4,"Final nag. Done or overdue. Pick done.",true,,
+3012,4,"Final nag. Done or overdue. Pick done.",true,direct,command
 3013,4,"This is the final push. It's also the most important push.",false,,
 3014,4,"After this notification, the only sound is overdue.",false,,
-3015,4,"Final nag. Your future self is watching.",true,,
-3016,4,"Last chance to beat overdue.",true,,
+3015,4,"Final nag. Your future self is watching.",true,dramatic,statement
+3016,4,"Last chance to beat overdue.",true,direct,statement
 3017,4,"This is where the nagging stops and the overdue starts. Unless.",false,,
 3018,4,"Our last push is our most heartfelt: please just do this.",false,,
-3019,4,"Last nag. Then the task is all yours.",true,,
-3020,4,"Final notice before overdue.",true,,
+3019,4,"Last nag. Then the task is all yours.",true,direct,statement
+3020,4,"Final notice before overdue.",true,direct,statement
 3021,4,"One tap stands between done and overdue. We know which one we want.",false,,
 3022,4,"This is the final appeal. We've never appealed harder.",false,,
 3023,4,"After this notification, overdue. Before this notification, you.",false,,
-3024,4,"Final nag. Nothing left but one tap.",true,,
+3024,4,"Final nag. Nothing left but one tap.",true,direct,statement
 3025,4,"This is the last push RUD sends for this reminder. Use it.",false,,
-3026,4,"The final nag. You've got this.",true,,
+3026,4,"The final nag. You've got this.",true,warm,statement
 3027,4,"After this, we stop. Please don't let the task stop being done.",false,,
-3028,4,"This is the last you'll hear of this. Done?",true,,
+3028,4,"This is the last you'll hear of this. Done?",true,direct,question
 3029,4,"Last notification. Last chance. Last call for completion.",false,,
-3030,4,"Last nag. Done beats overdue every time.",true,,
+3030,4,"Last nag. Done beats overdue every time.",true,playful,mini-story
 3031,4,"This is the final notification in this reminder's nagging cycle.",false,,
 3032,4,"After this, silence. After your tap, relief.",false,,
 3033,4,"Final push. Final plea. This is the one we hoped would work.",false,,
-3034,4,"One final tap. Then it's over.",true,,
+3034,4,"One final tap. Then it's over.",true,direct,statement
 3035,4,"After this, overdue is the next thing that happens. Unless you act.",false,,
-3036,4,"Final nag. Overdue is next. Done is better.",true,,
+3036,4,"Final nag. Overdue is next. Done is better.",true,direct,statement
 3037,4,"Last chance before overdue. Last chance is this chance.",false,,
 3038,4,"One tap. That's all. That's the entire remaining ask.",false,,
-3039,4,"Last nag. Close the loop.",true,,
+3039,4,"Last nag. Close the loop.",true,direct,command
 3040,4,"We've spent every nag we had. Please spend one tap.",false,,
-3041,4,"Last nag. Make it the one you answered.",true,,
-3042,4,"Final nag. Done is right there.",true,,
-3043,4,"The last nag. Tap Done and call it even.",true,,
+3041,4,"Last nag. Make it the one you answered.",true,direct,command
+3042,4,"Final nag. Done is right there.",true,direct,statement
+3043,4,"The last nag. Tap Done and call it even.",true,direct,command
 3044,4,"One tap between now and overdue. We know what we want.",false,,
 3045,4,"After this push, our job here is done. Is yours?",false,,
-3046,4,"Last nag. No more after this. Just you and Done.",true,,
+3046,4,"Last nag. No more after this. Just you and Done.",true,direct,statement
 3047,4,"We're done after this. The task doesn't have to wait for done.",false,,
 3048,4,"Final notification. One tap. Done. End scene.",false,,
 3049,4,"After this, overdue. Right now, still possible. Do it.",false,,
@@ -3692,23 +3692,23 @@ id,level,text,active,tone,form
 3691,4,"Final push. Last hope. One tap. Done.",false,,
 3692,4,"After this, we're done. Please be done too.",false,,
 3693,4,"Final push. Everything. One tap. Please.",false,,
-3694,5,"Done. Knew you had it in you.",true,,
-3695,5,"Finally. So proud it hurts.",true,,
-3696,5,"That's it. That's the whole thing. You did it.",true,,
-3697,5,"Checkmark achieved. You may now relax.",true,,
-3698,5,"Done. The to-do list is slightly lighter.",true,,
+3694,5,"Done. Knew you had it in you.",true,warm,statement
+3695,5,"Finally. So proud it hurts.",true,playful,statement
+3696,5,"That's it. That's the whole thing. You did it.",true,warm,statement
+3697,5,"Checkmark achieved. You may now relax.",true,playful,command
+3698,5,"Done. The to-do list is slightly lighter.",true,dry,statement
 3699,5,"We'll stop nagging now. You've earned it.",false,,
-3700,5,"It's done. Take a moment. You deserve it.",true,,
-3701,5,"Look at you, doing the thing.",true,,
-3702,5,"Done! Your future self owes you one.",true,,
+3700,5,"It's done. Take a moment. You deserve it.",true,warm,statement
+3701,5,"Look at you, doing the thing.",true,playful,statement
+3702,5,"Done! Your future self owes you one.",true,warm,statement
 3703,5,"Task complete. The universe is slightly more in order.",false,,
-3704,5,"You did the thing. The thing is done.",true,,
-3705,5,"Officially off the list. How does it feel?",true,,
+3704,5,"You did the thing. The thing is done.",true,dry,statement
+3705,5,"Officially off the list. How does it feel?",true,warm,question
 3706,5,"We nagged. You delivered. Perfect partnership.",false,,
 3707,5,"Done. We're retiring this notification with dignity.",false,,
-3708,5,"It happened. It's real. You actually did it.",true,,
+3708,5,"It happened. It's real. You actually did it.",true,warm,statement
 3709,5,"Marked done. The nagging was worth it.",false,,
-3710,5,"One less thing standing between you and peace.",true,,
+3710,5,"One less thing standing between you and peace.",true,warm,statement
 3711,5,"Done! Go tell someone. They'll be less impressed than we are.",false,,
 3712,5,"That's a wrap. Mission accomplished.",false,,
 3713,5,"We'll stop now. You've more than earned the silence.",false,,
@@ -3718,29 +3718,29 @@ id,level,text,active,tone,form
 3717,5,"Done. We're not crying. You're crying.",false,,
 3718,5,"Achievement unlocked: did the thing.",false,,
 3719,5,"It's in the done pile. The done pile is good.",false,,
-3720,5,"Completed. Always believed in you.",true,,
+3720,5,"Completed. Always believed in you.",true,warm,statement
 3721,5,"The nagging stops here. You won.",false,,
 3722,5,"Done! The to-do list didn't stand a chance.",false,,
 3723,5,"Marked done. This is what peak performance looks like.",false,,
 3724,5,"You finished it. We'll take partial credit.",false,,
-3725,5,"Done. That's a weight off. Go enjoy it.",true,,
+3725,5,"Done. That's a weight off. Go enjoy it.",true,warm,command
 3726,5,"Task terminated with extreme prejudice.",false,,
 3727,5,"You came. You saw. You checked the box.",false,,
 3728,5,"Done. We promise we weren't worried.",false,,
-3729,5,"The thing is done. The thing is really done.",true,,
+3729,5,"The thing is done. The thing is really done.",true,dry,statement
 3730,5,"We pushed. You delivered. Beautiful.",false,,
-3731,5,"Done! Your to-do list just sighed with relief.",true,,
+3731,5,"Done! Your to-do list just sighed with relief.",true,absurd,statement
 3732,5,"Completed. We'll remember this fondly.",false,,
 3733,5,"It's done. Write it in the sky.",false,,
 3734,5,"Done. We saw that coming. We always do.",false,,
-3735,5,"Task closed. Peace restored.",true,,
+3735,5,"Task closed. Peace restored.",true,dry,statement
 3736,5,"You did the thing. The thing thanks you.",false,,
 3737,5,"Done. The nag machine stands down.",false,,
 3738,5,"We asked nicely. You delivered. 10/10.",false,,
 3739,5,"Done! Please enjoy this moment of satisfaction.",false,,
 3740,5,"Task complete. You're the protagonist now.",false,,
 3741,5,"The waiting is over. You won.",false,,
-3742,5,"Done. Today was the day after all.",true,,
+3742,5,"Done. Today was the day after all.",true,warm,statement
 3743,5,"You finished it. The rest of us are inspired.",false,,
 3744,5,"Done. Mark it, feel it, move on gloriously.",false,,
 3745,5,"Completed. The to-do list bows.",false,,
@@ -3748,17 +3748,17 @@ id,level,text,active,tone,form
 3747,5,"Done. No more nudges. For this one.",false,,
 3748,5,"Task: defeated. You: victorious.",false,,
 3749,5,"Done! We'll tell the others.",false,,
-3750,5,"Checked off. The anxiety fades.",true,,
+3750,5,"Checked off. The anxiety fades.",true,warm,statement
 3751,5,"Done. We're already so proud of the next task you'll eventually do.",false,,
 3752,5,"Completed. The procrastination monster has been slain.",false,,
 3753,5,"You did it while we were barely watching. Impressive.",false,,
-3754,5,"Done. It was always going to be you.",true,,
+3754,5,"Done. It was always going to be you.",true,warm,statement
 3755,5,"One down. The list goes on. But celebrate this.",false,,
 3756,5,"Done! You've outwitted the to-do list. For now.",false,,
 3757,5,"Task: gone. Conscience: quiet.",false,,
 3758,5,"Done. We'll add this to your highlight reel.",false,,
 3759,5,"Completed. High five. From your phone.",false,,
-3760,5,"Done! The background hum of dread is gone.",true,,
+3760,5,"Done! The background hum of dread is gone.",true,absurd,statement
 3761,5,"You finished. We witnessed. It was great.",false,,
 3762,5,"Done. We can all relax now.",false,,
 3763,5,"Task complete. The done pile grows.",false,,
@@ -3766,14 +3766,14 @@ id,level,text,active,tone,form
 3765,5,"Done. No more gentle nudges about this one.",false,,
 3766,5,"Officially done. Frame it.",false,,
 3767,5,"Done. You have proven the naysayers wrong. There were no naysayers.",false,,
-3768,5,"Task closed. Peace begins.",true,,
+3768,5,"Task closed. Peace begins.",true,dry,statement
 3769,5,"Done. We'll miss nagging you about this specifically.",false,,
 3770,5,"You did it. The item is crossed out. In your heart.",false,,
-3771,5,"Done! A small victory. Worth celebrating.",true,,
-3772,5,"The responsible adult in you wins today.",true,,
+3771,5,"Done! A small victory. Worth celebrating.",true,warm,statement
+3772,5,"The responsible adult in you wins today.",true,playful,statement
 3773,5,"Done. It's a done thing now. That's what you are. A done-thing-doer.",false,,
 3774,5,"Task finished. We believed in you from notification one.",false,,
-3775,5,"Done. Proof that you're capable of great things.",true,,
+3775,5,"Done. Proof that you're capable of great things.",true,warm,statement
 3776,5,"Completed. This version of you gets the credit.",false,,
 3777,5,"Done. A round of silence for the finished task.",false,,
 3778,5,"You did the hard part: starting. The finishing was just showing up.",false,,
@@ -3781,193 +3781,193 @@ id,level,text,active,tone,form
 3780,5,"Task: retired. You: a legend.",false,,
 3781,5,"Done. We'll be right here for the next one.",false,,
 3782,5,"Completed. Proof that persistence works. Ours, mostly.",false,,
-3783,5,"Done! The satisfaction is real. Sit with it.",true,,
+3783,5,"Done! The satisfaction is real. Sit with it.",true,warm,command
 3784,5,"You finished. We're already drafting our next reminder.",false,,
 3785,5,"Done. Noted. Celebrated. Moving on.",false,,
 3786,5,"Task complete. The list grows shorter. The peace grows louder.",false,,
-3787,5,"Done. Knew you'd get there.",true,,
+3787,5,"Done. Knew you'd get there.",true,warm,statement
 3788,5,"Completed. The deadline didn't win today.",false,,
 3789,5,"Done! One small tap, one giant step for your peace of mind.",false,,
 3790,5,"Task finished. Defeated, fully and for good.",false,,
 3791,5,"Done. You and us, we make a good team.",false,,
 3792,5,"Completed. Rest. You've earned it. Until the next one.",false,,
 3793,5,"Done. The end. Until the next reminder.",false,,
-3794,1,"This won't take long.",true,,
-3795,1,"Hey. This one. Remember it?",true,,
-3796,1,"Your future self says thanks in advance.",true,,
+3794,1,"This won't take long.",true,direct,statement
+3795,1,"Hey. This one. Remember it?",true,playful,question
+3796,1,"Your future self says thanks in advance.",true,warm,statement
 3797,1,"Tap once. Feel great.",false,,
 3798,1,"This task is small. Your relief won't be.",false,,
-3799,1,"A few minutes now. No guilt later.",true,,
-3800,1,"Nobody else is going to do this. Everyone was asked.",true,,
+3799,1,"A few minutes now. No guilt later.",true,direct,statement
+3800,1,"Nobody else is going to do this. Everyone was asked.",true,dramatic,statement
 3801,1,"On the list. Not for long, hopefully.",false,,
 3802,1,"One tap and this is history.",false,,
-3803,1,"This task is ready. Are you?",true,,
-3804,1,"You've done this kind of thing before.",true,,
-3805,1,"It's a small thing. Do the small thing.",true,,
+3803,1,"This task is ready. Are you?",true,direct,question
+3804,1,"You've done this kind of thing before.",true,warm,statement
+3805,1,"It's a small thing. Do the small thing.",true,direct,command
 3806,1,"Waiting patiently. For now.",false,,
-3807,1,"A quick one. You've got this.",true,,
-3808,1,"Remember this? It remembers you.",true,,
-3809,1,"Do it now and forget about it for good.",true,,
-3810,1,"This would fit nicely in your done pile.",true,,
-3811,1,"Future you is crossing their fingers.",true,,
-3812,1,"Still doable. Still today.",true,,
-3813,1,"Hey. Quick thing.",true,,
-3814,1,"This one's still open.",true,,
+3807,1,"A quick one. You've got this.",true,warm,statement
+3808,1,"Remember this? It remembers you.",true,absurd,statement
+3809,1,"Do it now and forget about it for good.",true,direct,command
+3810,1,"This would fit nicely in your done pile.",true,warm,statement
+3811,1,"Future you is crossing their fingers.",true,warm,statement
+3812,1,"Still doable. Still today.",true,direct,statement
+3813,1,"Hey. Quick thing.",true,direct,statement
+3814,1,"This one's still open.",true,direct,statement
 3815,1,"Not urgent yet. Let's keep it that way.",false,,
-3816,1,"The easiest win of your day is right here.",true,,
-3817,1,"You set this for a reason.",true,,
-3818,1,"This task isn't scary.",true,,
-3819,1,"Do it before it gets dramatic.",true,,
+3816,1,"The easiest win of your day is right here.",true,warm,statement
+3817,1,"You set this for a reason.",true,dry,statement
+3818,1,"This task isn't scary.",true,warm,statement
+3819,1,"Do it before it gets dramatic.",true,playful,command
 3820,1,"Your to-do list would like one less item.",false,,
-3821,1,"You'll be glad you did this.",true,,
-3822,1,"Nothing fancy. Just the thing.",true,,
-3823,1,"Tick it off. You'll feel lighter.",true,,
+3821,1,"You'll be glad you did this.",true,warm,statement
+3822,1,"Nothing fancy. Just the thing.",true,direct,statement
+3823,1,"Tick it off. You'll feel lighter.",true,warm,command
 3824,1,"This one's short. Like the task.",false,,
-3825,1,"Still on your plate.",true,,
-3826,1,"Here's that thing you wanted to do.",true,,
-3827,1,"Just a quick tap away from done.",true,,
-3828,1,"Get this one off your mind.",true,,
+3825,1,"Still on your plate.",true,direct,statement
+3826,1,"Here's that thing you wanted to do.",true,direct,statement
+3827,1,"Just a quick tap away from done.",true,warm,statement
+3828,1,"Get this one off your mind.",true,direct,command
 3829,1,"Quick. Easy. Done. In that order.",false,,
-3830,1,"This task called dibs on a minute of your day.",true,,
-3831,1,"You'll be done before you know it.",true,,
-3832,1,"One small win, coming right up.",true,,
-3833,1,"This could be done by now.",true,,
-3834,1,"Today's a good day to get this done.",true,,
+3830,1,"This task called dibs on a minute of your day.",true,playful,statement
+3831,1,"You'll be done before you know it.",true,warm,statement
+3832,1,"One small win, coming right up.",true,warm,statement
+3833,1,"This could be done by now.",true,dry,statement
+3834,1,"Today's a good day to get this done.",true,warm,statement
 3835,1,"Your list is one tap from shorter.",false,,
-3836,1,"Don't worry, it's an easy one.",true,,
-3837,1,"You remembered. Now do it.",true,,
-3838,1,"This has been on the list long enough.",true,,
-3839,1,"Still very possible.",true,,
-3840,1,"Let's get this out of the way.",true,,
-3841,1,"Clear it, then forget it.",true,,
-3842,1,"This one's quick. Really.",true,,
-3843,1,"Your brain will thank you for one less thing.",true,,
+3836,1,"Don't worry, it's an easy one.",true,warm,command
+3837,1,"You remembered. Now do it.",true,direct,command
+3838,1,"This has been on the list long enough.",true,dry,statement
+3839,1,"Still very possible.",true,direct,statement
+3840,1,"Let's get this out of the way.",true,direct,command
+3841,1,"Clear it, then forget it.",true,direct,command
+3842,1,"This one's quick. Really.",true,direct,statement
+3843,1,"Your brain will thank you for one less thing.",true,warm,statement
 3844,1,"A little effort, a lot of relief.",false,,
-3845,1,"That thing? Still a thing.",true,,
-3846,1,"Imagine this already done.",true,,
-3847,1,"No big deal. Just do it.",true,,
-3848,1,"Hey. About that thing.",true,,
+3845,1,"That thing? Still a thing.",true,dry,statement
+3846,1,"Imagine this already done.",true,warm,command
+3847,1,"No big deal. Just do it.",true,direct,command
+3848,1,"Hey. About that thing.",true,direct,statement
 3849,1,"On your side. Also the task's.",false,,
-3850,1,"Remember why you set this.",true,,
+3850,1,"Remember why you set this.",true,direct,command
 3851,1,"Do it now. Enjoy later.",false,,
 3852,1,"This task is patient. Don't push it.",false,,
-3853,1,"Knock knock. It's your to-do.",true,,
-3854,1,"A quick word from your past self.",true,,
-3855,1,"Let's make this the last time you see this.",true,,
+3853,1,"Knock knock. It's your to-do.",true,playful,statement
+3854,1,"A quick word from your past self.",true,playful,statement
+3855,1,"Let's make this the last time you see this.",true,direct,command
 3856,1,"Small task. Tiny effort. Big smile.",false,,
-3857,1,"It's on your list. You know what to do.",true,,
+3857,1,"It's on your list. You know what to do.",true,direct,statement
 3858,1,"Today you, meet the task.",false,,
-3859,1,"Still yours. Easy to finish.",true,,
+3859,1,"Still yours. Easy to finish.",true,warm,statement
 3860,1,"This task would love to be crossed off.",false,,
 3861,1,"Done beats perfect. Do it.",false,,
-3862,1,"A quick win is waiting.",true,,
-3863,5,"Done. Nice work.",true,,
-3864,5,"Done. That feels better, right?",true,,
-3865,5,"Off your list. Off your mind.",true,,
-3866,5,"Done. One less thing to think about.",true,,
-3867,5,"You did it. Enjoy the quiet.",true,,
-3868,5,"Done. Well handled.",true,,
-3869,5,"Done and dusted.",true,,
-3870,5,"Done. Your list is lighter now.",true,,
-3871,5,"That's done. Breathe out.",true,,
-3872,5,"Done. You can stop thinking about it.",true,,
-3873,5,"Finished. Good for you.",true,,
-3874,5,"Done. Take a moment for yourself.",true,,
-3875,5,"Done. That wasn't so bad.",true,,
-3876,5,"Done. Your future self says thanks.",true,,
-3877,5,"Done. That one's handled.",true,,
-3878,5,"Done. Feels good, doesn't it?",true,,
-3879,5,"All done. Go enjoy your day.",true,,
-3880,5,"Done. Proud of you.",true,,
-3881,5,"Finished. Take a breather.",true,,
-3882,5,"Done. That's off your plate.",true,,
-3883,5,"Done. You followed through.",true,,
-3884,5,"Done. Simple as that.",true,,
-3885,4,"Final nag. Done now beats overdue later.",true,,
-3886,4,"Last nag. One tap keeps this off overdue.",true,,
-3887,4,"Final reminder. Then it turns overdue.",true,,
-3888,4,"Last nag before this goes overdue.",true,,
-3889,4,"Final nag. Still time to tap Done.",true,,
-3890,4,"Last nag. Done is one tap away.",true,,
-3891,4,"Final nag. Do it now and it's done.",true,,
-3892,4,"Last nag. Overdue is close.",true,,
-3893,4,"Final nag. This one counts.",true,,
-3894,4,"Last nag. Now or overdue.",true,,
-3895,4,"Final nag. Tap Done before it's overdue.",true,,
-3896,4,"Final nag. Your move. Make it Done.",true,,
-3897,4,"Last nag. Still doable. Barely.",true,,
-3898,4,"Final nag. The clock is almost out.",true,,
-3899,4,"Last nag. After this, it shows as overdue.",true,,
-3900,4,"Final nag. Do it and be done with it.",true,,
-3901,4,"Last nag. Don't let it slip to overdue.",true,,
-3902,4,"Final nag. There's still time.",true,,
-3903,4,"Last nag. Today it's done or overdue.",true,,
-3904,4,"Final nag. One tap, and it's off your list.",true,,
-3905,4,"Last nag. Overdue is waiting. Done is quicker.",true,,
-3906,4,"Final nag. It's still not too late.",true,,
-3907,3,"Waited long enough to grow a beard.",true,,
-3908,3,"This task has seen the seasons change.",true,,
-3909,3,"Waited long enough to qualify for a pension.",true,,
-3910,3,"Enough waiting to fill a photo album.",true,,
-3911,3,"Waited long enough to learn a language.",true,,
-3912,3,"This has waited longer than most queues.",true,,
-3913,3,"This task has outlasted the milk in your fridge.",true,,
-3914,3,"Waited long enough to binge a whole series.",true,,
-3915,3,"This needs doing. Today.",true,,
-3916,3,"No more 'tomorrow'.",true,,
-3917,3,"'Soon' has expired.",true,,
-3918,3,"The waiting has to stop.",true,,
-3919,3,"Time to get this done.",true,,
-3920,3,"This can't wait any longer.",true,,
-3921,3,"This is getting urgent.",true,,
-3922,3,"Do this before it's overdue.",true,,
-3923,3,"Overdue is getting close.",true,,
-3924,3,"'Someday' has been cancelled.",true,,
-3925,3,"'In a minute' was hours ago.",true,,
-3926,3,"'Later' has come and gone.",true,,
-3927,3,"This task has started to sigh loudly.",true,,
-3928,3,"This task is tapping its foot loudly.",true,,
-3929,3,"This task has started pacing.",true,,
-3930,3,"This task keeps checking its watch.",true,,
-3931,3,"Waited long enough to finish every crossword.",true,,
-3932,3,"This task is now officially impatient.",true,,
-3933,3,"Today, not tomorrow.",true,,
-3934,3,"Shouting from the rooftops: do this.",true,,
-3935,3,"Waving both arms: this task.",true,,
-3936,3,"This needs you. Now.",true,,
-3937,3,"The wait is over. Do it.",true,,
-3938,3,"Delay is no longer an option.",true,,
-3939,3,"No more pushing this back.",true,,
-3940,3,"Waited long enough to have a favourite chair.",true,,
-3941,3,"This task has memorised your excuses.",true,,
-3942,3,"'I'll do it later' has worn thin.",true,,
-3943,2,"Spoiler: one tap, and this stops.",true,,
-3944,2,"Plot twist: you do it now.",true,,
-3945,2,"Back again. Like a song stuck in your head.",true,,
-3946,2,"Back, as promised.",true,,
-3947,2,"You're getting really good at 'later'.",true,,
-3948,2,"Your avoidance has reached expert level.",true,,
-3949,2,"You've ignored this with real style.",true,,
-3950,2,"Your dodging skills are world class.",true,,
-3951,2,"This task has been here so long it has a spare key.",true,,
-3952,2,"This task has been here so long it gets mail here.",true,,
-3953,2,"This task has outlived some New Year's resolutions.",true,,
-3954,2,"Bets are on. Most say 'next week'.",true,,
-3955,2,"Spoiler: future you will thank you.",true,,
-3956,2,"Someone has to do this. Spoiler: it's you.",true,,
-3957,2,"You've postponed this with great skill.",true,,
-3958,2,"Interesting how this keeps coming back, isn't it?",true,,
-3959,2,"Your procrastination deserves a trophy.",true,,
-3960,2,"Ignoring this is a choice. A bold one.",true,,
-3961,2,"This task is older than your last haircut.",true,,
-3962,2,"One tap and this stops haunting you.",true,,
-3963,2,"Doing this is faster than reading this.",true,,
-3964,2,"You've dodged this like a pro.",true,,
-3965,2,"Your delay is starting to look intentional.",true,,
-3966,1,"Make it so.",true,,
-3967,1,"Engage!",true,,
-3968,1,"Remember this one? Thought so.",true,,
-3969,1,"Go on. You know you want to.",true,,
-3970,1,"A minute, tops.",true,,
-3971,1,"Let's get it done.",true,,
-3972,1,"Ready when you are. Which could be now.",true,,
+3862,1,"A quick win is waiting.",true,warm,statement
+3863,5,"Done. Nice work.",true,direct,statement
+3864,5,"Done. That feels better, right?",true,warm,question
+3865,5,"Off your list. Off your mind.",true,direct,statement
+3866,5,"Done. One less thing to think about.",true,direct,statement
+3867,5,"You did it. Enjoy the quiet.",true,warm,statement
+3868,5,"Done. Well handled.",true,warm,statement
+3869,5,"Done and dusted.",true,direct,statement
+3870,5,"Done. Your list is lighter now.",true,warm,statement
+3871,5,"That's done. Breathe out.",true,warm,statement
+3872,5,"Done. You can stop thinking about it.",true,direct,statement
+3873,5,"Finished. Good for you.",true,warm,statement
+3874,5,"Done. Take a moment for yourself.",true,warm,statement
+3875,5,"Done. That wasn't so bad.",true,warm,statement
+3876,5,"Done. Your future self says thanks.",true,warm,statement
+3877,5,"Done. That one's handled.",true,direct,statement
+3878,5,"Done. Feels good, doesn't it?",true,warm,question
+3879,5,"All done. Go enjoy your day.",true,warm,command
+3880,5,"Done. Proud of you.",true,warm,statement
+3881,5,"Finished. Take a breather.",true,warm,command
+3882,5,"Done. That's off your plate.",true,direct,statement
+3883,5,"Done. You followed through.",true,warm,statement
+3884,5,"Done. Simple as that.",true,direct,statement
+3885,4,"Final nag. Done now beats overdue later.",true,direct,statement
+3886,4,"Last nag. One tap keeps this off overdue.",true,direct,statement
+3887,4,"Final reminder. Then it turns overdue.",true,direct,statement
+3888,4,"Last nag before this goes overdue.",true,direct,statement
+3889,4,"Final nag. Still time to tap Done.",true,direct,statement
+3890,4,"Last nag. Done is one tap away.",true,direct,statement
+3891,4,"Final nag. Do it now and it's done.",true,direct,statement
+3892,4,"Last nag. Overdue is close.",true,direct,statement
+3893,4,"Final nag. This one counts.",true,direct,statement
+3894,4,"Last nag. Now or overdue.",true,direct,statement
+3895,4,"Final nag. Tap Done before it's overdue.",true,direct,command
+3896,4,"Final nag. Your move. Make it Done.",true,direct,statement
+3897,4,"Last nag. Still doable. Barely.",true,dry,statement
+3898,4,"Final nag. The clock is almost out.",true,dramatic,statement
+3899,4,"Last nag. After this, it shows as overdue.",true,direct,statement
+3900,4,"Final nag. Do it and be done with it.",true,direct,command
+3901,4,"Last nag. Don't let it slip to overdue.",true,direct,command
+3902,4,"Final nag. There's still time.",true,direct,statement
+3903,4,"Last nag. Today it's done or overdue.",true,direct,statement
+3904,4,"Final nag. One tap, and it's off your list.",true,direct,statement
+3905,4,"Last nag. Overdue is waiting. Done is quicker.",true,direct,statement
+3906,4,"Final nag. It's still not too late.",true,direct,statement
+3907,3,"Waited long enough to grow a beard.",true,absurd,mini-story
+3908,3,"This task has seen the seasons change.",true,absurd,mini-story
+3909,3,"Waited long enough to qualify for a pension.",true,absurd,mini-story
+3910,3,"Enough waiting to fill a photo album.",true,absurd,mini-story
+3911,3,"Waited long enough to learn a language.",true,absurd,mini-story
+3912,3,"This has waited longer than most queues.",true,absurd,mini-story
+3913,3,"This task has outlasted the milk in your fridge.",true,absurd,mini-story
+3914,3,"Waited long enough to binge a whole series.",true,absurd,mini-story
+3915,3,"This needs doing. Today.",true,direct,statement
+3916,3,"No more 'tomorrow'.",true,direct,statement
+3917,3,"'Soon' has expired.",true,dry,statement
+3918,3,"The waiting has to stop.",true,direct,statement
+3919,3,"Time to get this done.",true,direct,command
+3920,3,"This can't wait any longer.",true,direct,statement
+3921,3,"This is getting urgent.",true,direct,statement
+3922,3,"Do this before it's overdue.",true,direct,command
+3923,3,"Overdue is getting close.",true,direct,statement
+3924,3,"'Someday' has been cancelled.",true,dry,statement
+3925,3,"'In a minute' was hours ago.",true,dry,statement
+3926,3,"'Later' has come and gone.",true,dry,statement
+3927,3,"This task has started to sigh loudly.",true,absurd,statement
+3928,3,"This task is tapping its foot loudly.",true,absurd,mini-story
+3929,3,"This task has started pacing.",true,absurd,statement
+3930,3,"This task keeps checking its watch.",true,absurd,statement
+3931,3,"Waited long enough to finish every crossword.",true,absurd,mini-story
+3932,3,"This task is now officially impatient.",true,absurd,statement
+3933,3,"Today, not tomorrow.",true,direct,command
+3934,3,"Shouting from the rooftops: do this.",true,dramatic,command
+3935,3,"Waving both arms: this task.",true,dramatic,command
+3936,3,"This needs you. Now.",true,dramatic,statement
+3937,3,"The wait is over. Do it.",true,dramatic,command
+3938,3,"Delay is no longer an option.",true,direct,statement
+3939,3,"No more pushing this back.",true,direct,command
+3940,3,"Waited long enough to have a favourite chair.",true,absurd,mini-story
+3941,3,"This task has memorised your excuses.",true,absurd,statement
+3942,3,"'I'll do it later' has worn thin.",true,dry,statement
+3943,2,"Spoiler: one tap, and this stops.",true,direct,statement
+3944,2,"Plot twist: you do it now.",true,dramatic,mini-story
+3945,2,"Back again. Like a song stuck in your head.",true,dry,statement
+3946,2,"Back, as promised.",true,direct,statement
+3947,2,"You're getting really good at 'later'.",true,playful,statement
+3948,2,"Your avoidance has reached expert level.",true,playful,statement
+3949,2,"You've ignored this with real style.",true,playful,statement
+3950,2,"Your dodging skills are world class.",true,playful,statement
+3951,2,"This task has been here so long it has a spare key.",true,absurd,statement
+3952,2,"This task has been here so long it gets mail here.",true,absurd,mini-story
+3953,2,"This task has outlived some New Year's resolutions.",true,absurd,mini-story
+3954,2,"Bets are on. Most say 'next week'.",true,dry,statement
+3955,2,"Spoiler: future you will thank you.",true,warm,statement
+3956,2,"Someone has to do this. Spoiler: it's you.",true,dry,statement
+3957,2,"You've postponed this with great skill.",true,playful,statement
+3958,2,"Interesting how this keeps coming back, isn't it?",true,dry,question
+3959,2,"Your procrastination deserves a trophy.",true,playful,statement
+3960,2,"Ignoring this is a choice. A bold one.",true,dry,statement
+3961,2,"This task is older than your last haircut.",true,absurd,mini-story
+3962,2,"One tap and this stops haunting you.",true,warm,mini-story
+3963,2,"Doing this is faster than reading this.",true,playful,statement
+3964,2,"You've dodged this like a pro.",true,playful,statement
+3965,2,"Your delay is starting to look intentional.",true,dry,statement
+3966,1,"Make it so.",true,dramatic,command
+3967,1,"Engage!",true,dramatic,command
+3968,1,"Remember this one? Thought so.",true,dry,question
+3969,1,"Go on. You know you want to.",true,warm,command
+3970,1,"A minute, tops.",true,direct,statement
+3971,1,"Let's get it done.",true,warm,command
+3972,1,"Ready when you are. Which could be now.",true,dry,statement

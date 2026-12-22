@@ -11,10 +11,12 @@ import (
 
 // The eval's targets (2.0 doc 4.3, milestone M9).
 const (
-	// TargetAgreement is the share of gold lines whose tone the tagger must match: 34 of 40.
-	TargetAgreement = 0.85
-	// TargetConsistency is the share of lines that must get the same tone in every run.
-	TargetConsistency = 0.90
+	// TargetAgreement is the share of gold lines whose tone the tagger must match in every run:
+	// 28 of 40. Good versions scored 75-88% and worse ones 40-68% (2.0 decision 38): the six
+	// tones overlap, and the owner's own second reading agreed with the first on about half.
+	TargetAgreement = 0.70
+	// TargetConsistency is the share of lines that must get the same tone in every run: 32 of 40.
+	TargetConsistency = 0.80
 	// Runs is how often the eval tags the gold set, to measure consistency.
 	Runs = 3
 )

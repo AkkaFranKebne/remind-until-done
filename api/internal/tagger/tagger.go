@@ -72,16 +72,24 @@ func (p Prompt) For(lines []messages.Line) string {
 	return strings.Replace(p.text, "{{lines}}", b.String(), 1)
 }
 
-// Examples returns the texts in the prompt's <examples> block, so a test can check that none of
-// them is a gold line (a leak between the test data and the prompt, 2.0 doc 4.2).
-func (p Prompt) Examples() []string {
+// Example is one line of the prompt's <examples> block: "text" -> tone, form.
+type Example struct {
+	Text, Tone, Form string
+}
+
+// Examples returns the prompt's <examples> block, so tests can check that none of them is a gold
+// line (a leak between the test data and the prompt, 2.0 doc 4.2) and that their tags exist.
+func (p Prompt) Examples() []Example {
 	_, rest, _ := strings.Cut(p.text, "<examples>")
 	block, _, _ := strings.Cut(rest, "</examples>")
-	var out []string
+	var out []Example
 	for line := range strings.Lines(block) {
-		if text, _, ok := strings.Cut(strings.TrimSpace(line), " -> "); ok {
-			out = append(out, strings.Trim(text, `"`))
+		text, tagsPart, ok := strings.Cut(strings.TrimSpace(line), " -> ")
+		if !ok {
+			continue
 		}
+		tone, form, _ := strings.Cut(tagsPart, ",")
+		out = append(out, Example{Text: strings.Trim(text, `"`), Tone: strings.TrimSpace(tone), Form: strings.TrimSpace(form)})
 	}
 	return out
 }

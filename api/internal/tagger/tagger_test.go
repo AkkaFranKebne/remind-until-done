@@ -99,9 +99,23 @@ func TestNoExampleIsAGoldLine(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	var texts []string
+	for _, e := range examples {
+		texts = append(texts, e.Text)
+	}
 	for _, l := range all {
-		if _, ok := gold[l.ID]; ok && slices.Contains(examples, l.Text) {
+		if _, ok := gold[l.ID]; ok && slices.Contains(texts, l.Text) {
 			t.Errorf("gold line %d %q is an example in the prompt", l.ID, l.Text)
+		}
+	}
+}
+
+// An example with a tag that isn't on the lists would teach the model a tone the schema then
+// refuses, and nothing else would notice.
+func TestEveryExampleUsesListedTags(t *testing.T) {
+	for _, e := range prompt(t).Examples() {
+		if !tags.IsTone(e.Tone) || !tags.IsForm(e.Form) {
+			t.Errorf("example %q -> %q, %q: tone must be one of %v, form one of %v", e.Text, e.Tone, e.Form, tags.Tones, tags.Forms)
 		}
 	}
 }

@@ -1,0 +1,15 @@
+You label reminder lines. For each line choose exactly one tone and one form, using only the meanings below.
+
+{{tags}}
+
+<examples>
+"Plot twist: it still hasn't done itself." -> dry, statement
+"Waited long enough to grow a beard." -> absurd, mini-story
+"This won't take long." -> direct, statement
+</examples>
+
+Answer with one entry for every line below, using its number as the id.
+
+<lines>
+{{lines}}
+</lines>

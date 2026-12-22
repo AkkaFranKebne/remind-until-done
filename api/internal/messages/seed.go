@@ -186,3 +186,17 @@ func sqlTag(tag string) string {
 	}
 	return "'" + strings.ReplaceAll(tag, "'", "''") + "'"
 }
+
+// WriteCSV writes lines in messages.csv's own format: the text always in double quotes (a quote
+// in it doubled), everything else bare. ParseCSV then WriteCSV gives the file back byte for
+// byte, so a tool that fills in tags changes only the tags in the diff.
+func WriteCSV(w io.Writer, lines []Line) error {
+	var b bytes.Buffer
+	b.WriteString(header + "\n")
+	for _, l := range lines {
+		fmt.Fprintf(&b, "%d,%d,\"%s\",%t,%s,%s\n",
+			l.ID, l.Level, strings.ReplaceAll(l.Text, `"`, `""`), l.Active, l.Tone, l.Form)
+	}
+	_, err := w.Write(b.Bytes())
+	return err
+}

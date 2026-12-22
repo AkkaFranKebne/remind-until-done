@@ -1,10 +1,10 @@
 <tones>
 dry: Deadpan and understated. The joke is in what is left unsaid.
-playful: Light, friendly teasing.
+playful: Light, friendly teasing, including mock praise for putting the task off. If it teases at all, it is playful, not warm.
 absurd: An exaggerated or impossible image.
-warm: Kind and encouraging, on the user's side.
-dramatic: Theatrical or exaggerated, including mock praise for putting the task off.
-direct: Plain and to the point, little or no joke.
+warm: Kind and encouraging, on the user's side, with no tease.
+dramatic: Theatrical or exaggerated, with a flourish.
+direct: Plain and to the point, little or no joke. Saying plainly that this is the last nag, or what comes next, is direct.
 </tones>
 
 <forms>

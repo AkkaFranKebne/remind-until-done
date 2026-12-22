@@ -1,4 +1,4 @@
-.PHONY: run test vet fmt build docker fire sweep messages
+.PHONY: run test vet fmt build docker fire sweep messages evals tag-lines
 
 # Your personal local settings, not in git (.gitignore has .env.*). For example:
 #   ALLOWED_EMAILS=you@gmail.com
@@ -40,6 +40,16 @@ sweep:
 
 # After editing db/seed/messages.csv: check the rules and regenerate the Flyway file.
 messages:
+	go run ./cmd/genmessages
+
+# rud. 2.0 tagger (needs "gcloud auth application-default login"; calls Gemini on dev, a few cents).
+# Score it against the owner's 40 hand-tagged lines (api/evals/tagger_gold.csv):
+evals:
+	go run ./cmd/tagger eval
+
+# Tag every active untagged line in db/seed/messages.csv, then regenerate the Flyway file.
+tag-lines:
+	go run ./cmd/tagger tag
 	go run ./cmd/genmessages
 
 test:

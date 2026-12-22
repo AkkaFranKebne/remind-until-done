@@ -132,6 +132,35 @@ func TestRenderSQLQuotesTagsOnItsOwn(t *testing.T) {
 	}
 }
 
+// The tagger writes the file back: only the tags may change, so every other byte must stay.
+func TestWriteCSVGivesTheFileBack(t *testing.T) {
+	want, err := os.ReadFile(apiPath("db", "seed", "messages.csv"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got bytes.Buffer
+	if err := messages.WriteCSV(&got, realLines(t)); err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(got.Bytes(), want) {
+		t.Error("WriteCSV(ParseCSV(messages.csv)) is not the same file")
+	}
+
+	// Quotes and tags survive a round trip.
+	lines := []messages.Line{{ID: 1, Level: 2, Text: `It's "here", still.`, Active: true, Tone: "dry", Form: "statement"}}
+	got.Reset()
+	if err := messages.WriteCSV(&got, lines); err != nil {
+		t.Fatal(err)
+	}
+	back, err := messages.ParseCSV(&got)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !slices.Equal(back, lines) {
+		t.Errorf("round trip: got %+v", back)
+	}
+}
+
 func TestParseCSVRefusesAWrongFile(t *testing.T) {
 	for name, in := range map[string]string{
 		"no header":      "1,1,\"Psst.\",true,,\n",

@@ -29,4 +29,4 @@ Run in `infra/`. Needs `gcloud auth application-default login`.
 ## Never
 - Never commit `*.tfstate`, `*.tfplan` or `.terraform/` (already in `.gitignore`).
 - Never widen the Workload Identity condition in `wif.tf` (only `deploy.yml` on `main`, matching environment).
-- Never grant `roles/owner`, `roles/editor` or IAM admin roles to a service account.
+- Never grant `roles/owner`, `roles/editor` or IAM admin roles to a service account. Google's default compute account gets Editor automatically; `service_accounts.tf` takes it away (`google_project_iam_member_remove`).

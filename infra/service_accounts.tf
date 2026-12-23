@@ -62,3 +62,14 @@ resource "google_project_iam_member" "api_firebase_users" {
   role    = google_project_iam_custom_role.api_firebase_users.id
   member  = "serviceAccount:${google_service_account.api.email}"
 }
+
+# Google gives the default compute account (<project number>-compute@...) Editor on the whole
+# project when the Compute or Cloud Run API is turned on. Nothing in rud. runs as it: Cloud Run
+# uses rud-api, Cloud Tasks and Scheduler use rud-invoker. With the Vertex AI API on (2.0 decision
+# 37), Editor would also let anything that runs as it call Gemini, which costs money. So take
+# Editor away. If someone adds it back, the next plan proposes removing it again.
+resource "google_project_iam_member_remove" "default_compute_no_editor" {
+  project = var.project_id
+  role    = "roles/editor"
+  member  = "serviceAccount:${data.google_project.this.number}-compute@developer.gserviceaccount.com"
+}

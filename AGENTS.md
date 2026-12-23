@@ -80,7 +80,6 @@ Region and other settings: `infra/envs/*.tfvars` and the GitHub environment vari
 - Any time: `npm audit` in `web/` also reports findings in dev tools (mostly inside `firebase-tools`, the deploy CLI; also `jest`, `orval`, `vite-plugin-pwa`). None ship in the app; `npm audit --omit=dev` shows only what does. Check for releases that fix them.
 - Any time: a lint rule so app code can't import test-only code (`msw`, `@faker-js/faker`, `*.msw.ts`). The built bundle is already checked (`npm run check:bundle` in CI); a lint rule would catch it earlier, in the editor.
 - Any time: MSW 3 (ES modules only). Under Jest it needs an experimental Node flag plus patches; MSW's docs suggest Vitest. Upgrade together with a Jest → Vitest decision (ask the owner).
-- Before M10 (rud. 2.0): remove Editor from the default compute service account. Nothing runs as it today, but with the Vertex AI API on (2.0 decision 37) Editor includes calling Gemini, which costs money.
 - Any time: pin `api/Dockerfile`'s base images by digest (`golang:1.27@sha256:...`, `distroless/static-debian12:nonroot@sha256:...`). They use tags only, so a changed image under the same tag reaches the next deploy without a PR; `:nonroot` has no version, so Dependabot never proposes an update for it. Once pinned, Dependabot keeps the digests current.
 - Any time: semgrep's rules download from semgrep.dev on every CI run. If that ever blocks CI (or deploys, which run `ci.yml`), keep a pinned copy of the rule files in the repo.
 

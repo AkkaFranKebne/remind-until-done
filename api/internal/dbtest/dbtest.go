@@ -18,8 +18,8 @@ import (
 	"github.com/AkkaFranKebne/remind-until-done/api/internal/db"
 )
 
-// Same image (and digest) as docker-compose.yml.
-const postgresImage = "postgres:18.6-alpine@sha256:9ba53c7d41ea093baf5c1ba635ba5434c4f979880527d49bb7d9237d3193085b"
+// Same image (and digest) as docker-compose.yml: Postgres with pgvector, as on Neon.
+const postgresImage = "pgvector/pgvector:0.8.7-pg18-trixie@sha256:ab49524d18df7200b74ac9a475e1db6297fc1eb57da4c214c63d10ecc4b754fa"
 
 // AppRole is the role the API logs in as in dev and prod (V4__app_role.sql): rows only.
 const AppRole = "rud_app"

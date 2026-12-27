@@ -11,8 +11,10 @@
 # (docker buildx imagetools inspect <image>:<tag> prints the digest).
 services:
   db:
-    # Same major version as Neon (check the deploy log: "PostgreSQL 18.x").
-    image: postgres:18.6-alpine@sha256:9ba53c7d41ea093baf5c1ba635ba5434c4f979880527d49bb7d9237d3193085b
+    # The official Postgres image plus the pgvector extension (rud. 2.0, M10), the same versions as
+    # Neon: Postgres 18.7, pgvector 0.8.7 (check on Neon: select * from pg_available_extensions
+    # where name = 'vector'). Debian-based, not Alpine: pgvector publishes no Alpine image.
+    image: pgvector/pgvector:0.8.7-pg18-trixie@sha256:ab49524d18df7200b74ac9a475e1db6297fc1eb57da4c214c63d10ecc4b754fa
     environment:
       # Local-only login. Neon's real one lives in Secret Manager.
       POSTGRES_USER: rud

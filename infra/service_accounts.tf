@@ -63,6 +63,23 @@ resource "google_project_iam_member" "api_firebase_users" {
   member  = "serviceAccount:${google_service_account.api.email}"
 }
 
+# API may call Gemini models on Vertex AI: embeddings from M10, writing and judging lines from M11
+# (2.0 decision 37). Its own small role with one permission: aiplatform.endpoints.predict should be
+# what generateContent and embedContent check (checked on dev after the apply). The ready-made
+# roles/aiplatform.user holds 486 permissions, including creating datasets, endpoints and training
+# jobs. A 403 from Vertex AI is fixed by adding the one permission it names here, never that role.
+resource "google_project_iam_custom_role" "api_vertex_predict" {
+  role_id     = "rudApiVertexPredict"
+  title       = "RUD API: call Vertex AI models"
+  permissions = ["aiplatform.endpoints.predict"]
+}
+
+resource "google_project_iam_member" "api_vertex_predict" {
+  project = var.project_id
+  role    = google_project_iam_custom_role.api_vertex_predict.id
+  member  = "serviceAccount:${google_service_account.api.email}"
+}
+
 # Google gives the default compute account (<project number>-compute@...) Editor on the whole
 # project when the Compute or Cloud Run API is turned on. Nothing in rud. runs as it: Cloud Run
 # uses rud-api, Cloud Tasks and Scheduler use rud-invoker. With the Vertex AI API on (2.0 decision

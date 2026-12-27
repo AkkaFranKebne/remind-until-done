@@ -72,7 +72,7 @@ func TestMigrationsCreateTheSchema(t *testing.T) {
 		}
 		tables = append(tables, name)
 	}
-	for _, want := range []string{"users", "reminders", "push_subscriptions", "reminder_events", "nag_messages", "user_seen_messages"} {
+	for _, want := range []string{"users", "reminders", "push_subscriptions", "reminder_events", "nag_messages", "user_seen_messages", "line_embeddings"} {
 		if !slices.Contains(tables, want) {
 			t.Errorf("table %q missing; have %v", want, tables)
 		}

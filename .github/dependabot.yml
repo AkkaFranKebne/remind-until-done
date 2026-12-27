@@ -76,8 +76,9 @@ updates:
 
   # The local Postgres and Flyway images (docker-compose.yml), pinned by digest. Monthly.
   # A Postgres update must also change postgresImage in api/internal/dbtest/dbtest.go, so the
-  # tests run the same database; do it in the Dependabot PR before merging. No major Postgres
-  # versions: those follow what Neon runs, by hand.
+  # tests run the same database; do it in the Dependabot PR before merging. The database image is
+  # pgvector/pgvector (Postgres plus pgvector): its version is pgvector's, so a major (1.0.0) is a
+  # new pgvector, kept manual to match what Neon offers. Postgres majors follow Neon too, by hand.
   - package-ecosystem: docker-compose
     directory: /
     schedule:
@@ -85,7 +86,7 @@ updates:
     cooldown:
       default-days: 14
     ignore:
-      - dependency-name: postgres
+      - dependency-name: pgvector/pgvector
         update-types: ['version-update:semver-major']
     commit-message:
       prefix: chore

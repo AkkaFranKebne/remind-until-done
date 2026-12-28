@@ -38,7 +38,10 @@ import type { ErrorType } from '../../mutator'
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1]
 
 const getHeaders = (
-  ...sources: (RequestInit['headers'] | Record<string, string | undefined>)[]
+  ...sources: (
+    | RequestInit['headers']
+    | Record<string, string | number | boolean | bigint | readonly string[] | undefined>
+  )[]
 ) => {
   const seen = new Set<string>()
   const layers: [string, string | readonly string[]][][] = []
@@ -52,10 +55,13 @@ const getHeaders = (
               source as Iterable<Iterable<string>>,
               (entry) => Array.from(entry) as [string, string],
             )
-          : Object.entries<string | readonly string[] | undefined>(source)
+          : Object.entries<string | number | boolean | bigint | readonly string[] | undefined>(
+              source,
+            )
     const layer: [string, string | readonly string[]][] = []
     for (const [name, value] of entries) {
-      if (value !== undefined && !seen.has(name.toLowerCase())) layer.push([name, value])
+      if (value !== undefined && !seen.has(name.toLowerCase()))
+        layer.push([name, typeof value === 'object' ? value : String(value)])
     }
     for (const [name] of layer) seen.add(name.toLowerCase())
     layers.push(layer)
@@ -96,7 +102,14 @@ export const getMe = async (options?: Parameters<typeof apiFetch>[1]): Promise<U
 }
 
 export const getGetMeQueryKey = () => {
-  return [`/api/v1/me`] as const
+  const queryKey = [`/api/v1/me`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof getMe>>,
+    ErrorType<
+      UnauthorizedResponse | NotInvitedResponse | TooManyRequestsResponse | UnavailableResponse
+    >
+  >
 }
 
 export const getGetMeQueryOptions = <
@@ -119,7 +132,7 @@ export const getGetMeQueryOptions = <
     Awaited<ReturnType<typeof getMe>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getMe>>, TError> }
 }
 
 export type GetMeQueryResult = NonNullable<Awaited<ReturnType<typeof getMe>>>
@@ -147,7 +160,9 @@ export function useGetMe<
     request?: SecondParameter<typeof apiFetch>
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getMe>>, TError>
+}
 /** @summary Current user and settings */
 export function useGetMe<
   TData = Awaited<ReturnType<typeof getMe>>,
@@ -168,7 +183,9 @@ export function useGetMe<
     request?: SecondParameter<typeof apiFetch>
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getMe>>, TError>
+}
 /** @summary Current user and settings */
 export function useGetMe<
   TData = Awaited<ReturnType<typeof getMe>>,
@@ -181,7 +198,9 @@ export function useGetMe<
     request?: SecondParameter<typeof apiFetch>
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getMe>>, TError>
+}
 /** @summary Current user and settings */
 export function useGetMe<
   TData = Awaited<ReturnType<typeof getMe>>,
@@ -194,11 +213,13 @@ export function useGetMe<
     request?: SecondParameter<typeof apiFetch>
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getMe>>, TError>
+} {
   const queryOptions = getGetMeQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getMe>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)

@@ -12,6 +12,7 @@ import * as zod from 'zod/mini'
  */
 export const listRemindersQueryStatusDefault = `upcoming`
 export const listRemindersQueryLimitDefault = 50
+export const listRemindersQueryLimitMin = 1
 export const listRemindersQueryLimitMax = 100
 
 export const ListRemindersQueryParams = /*#__PURE__*/ zod.object({
@@ -28,12 +29,13 @@ export const ListRemindersQueryParams = /*#__PURE__*/ zod.object({
   limit: /*#__PURE__*/ zod._default(
     /*#__PURE__*/ zod
       .int()
-      .check(/*#__PURE__*/ zod.gte(1))
+      .check(/*#__PURE__*/ zod.gte(listRemindersQueryLimitMin))
       .check(/*#__PURE__*/ zod.lte(listRemindersQueryLimitMax)),
     listRemindersQueryLimitDefault,
   ),
 })
 
+export const listRemindersResponseItemsItemTitleMin = 1
 export const listRemindersResponseItemsItemTitleMax = 200
 
 export const listRemindersResponseItemsItemNoteMax = 200
@@ -49,7 +51,7 @@ export const ListRemindersResponse = /*#__PURE__*/ zod.object({
       id: /*#__PURE__*/ zod.uuid(),
       title: /*#__PURE__*/ zod
         .string()
-        .check(/*#__PURE__*/ zod.minLength(1))
+        .check(/*#__PURE__*/ zod.minLength(listRemindersResponseItemsItemTitleMin))
         .check(/*#__PURE__*/ zod.maxLength(listRemindersResponseItemsItemTitleMax)),
       note: /*#__PURE__*/ zod.nullish(
         /*#__PURE__*/ zod
@@ -105,6 +107,7 @@ export const ListRemindersResponse = /*#__PURE__*/ zod.object({
 /**
  * @summary Create a reminder and schedule its task
  */
+export const createReminderBodyTitleMin = 1
 export const createReminderBodyTitleMax = 200
 
 export const createReminderBodyNoteMax = 200
@@ -115,7 +118,7 @@ export const createReminderBodyNagIntervalMinMax = 1440
 export const CreateReminderBody = /*#__PURE__*/ zod.object({
   title: /*#__PURE__*/ zod
     .string()
-    .check(/*#__PURE__*/ zod.minLength(1))
+    .check(/*#__PURE__*/ zod.minLength(createReminderBodyTitleMin))
     .check(/*#__PURE__*/ zod.maxLength(createReminderBodyTitleMax))
     .check(/*#__PURE__*/ zod.describe('Leading and trailing spaces are removed')),
   note: /*#__PURE__*/ zod
@@ -140,6 +143,7 @@ export const CreateReminderBody = /*#__PURE__*/ zod.object({
     .check(/*#__PURE__*/ zod.describe("Defaults to the user's defaultNagIntervalMin")),
 })
 
+export const createReminderResponseTitleMin = 1
 export const createReminderResponseTitleMax = 200
 
 export const createReminderResponseNoteMax = 200
@@ -153,7 +157,7 @@ export const CreateReminderResponse = /*#__PURE__*/ zod.object({
   id: /*#__PURE__*/ zod.uuid(),
   title: /*#__PURE__*/ zod
     .string()
-    .check(/*#__PURE__*/ zod.minLength(1))
+    .check(/*#__PURE__*/ zod.minLength(createReminderResponseTitleMin))
     .check(/*#__PURE__*/ zod.maxLength(createReminderResponseTitleMax)),
   note: /*#__PURE__*/ zod.nullish(
     /*#__PURE__*/ zod.string().check(/*#__PURE__*/ zod.maxLength(createReminderResponseNoteMax)),
@@ -206,6 +210,7 @@ export const GetReminderParams = /*#__PURE__*/ zod.object({
   id: /*#__PURE__*/ zod.uuid(),
 })
 
+export const getReminderResponseTitleMin = 1
 export const getReminderResponseTitleMax = 200
 
 export const getReminderResponseNoteMax = 200
@@ -219,7 +224,7 @@ export const GetReminderResponse = /*#__PURE__*/ zod.object({
   id: /*#__PURE__*/ zod.uuid(),
   title: /*#__PURE__*/ zod
     .string()
-    .check(/*#__PURE__*/ zod.minLength(1))
+    .check(/*#__PURE__*/ zod.minLength(getReminderResponseTitleMin))
     .check(/*#__PURE__*/ zod.maxLength(getReminderResponseTitleMax)),
   note: /*#__PURE__*/ zod.nullish(
     /*#__PURE__*/ zod.string().check(/*#__PURE__*/ zod.maxLength(getReminderResponseNoteMax)),
@@ -272,6 +277,7 @@ export const UpdateReminderParams = /*#__PURE__*/ zod.object({
   id: /*#__PURE__*/ zod.uuid(),
 })
 
+export const updateReminderBodyTitleMin = 1
 export const updateReminderBodyTitleMax = 200
 
 export const updateReminderBodyNoteMax = 200
@@ -283,7 +289,7 @@ export const UpdateReminderBody = /*#__PURE__*/ zod.object({
   title: /*#__PURE__*/ zod.optional(
     /*#__PURE__*/ zod
       .string()
-      .check(/*#__PURE__*/ zod.minLength(1))
+      .check(/*#__PURE__*/ zod.minLength(updateReminderBodyTitleMin))
       .check(/*#__PURE__*/ zod.maxLength(updateReminderBodyTitleMax)),
   ),
   note: /*#__PURE__*/ zod
@@ -310,6 +316,7 @@ export const UpdateReminderBody = /*#__PURE__*/ zod.object({
     ),
 })
 
+export const updateReminderResponseTitleMin = 1
 export const updateReminderResponseTitleMax = 200
 
 export const updateReminderResponseNoteMax = 200
@@ -323,7 +330,7 @@ export const UpdateReminderResponse = /*#__PURE__*/ zod.object({
   id: /*#__PURE__*/ zod.uuid(),
   title: /*#__PURE__*/ zod
     .string()
-    .check(/*#__PURE__*/ zod.minLength(1))
+    .check(/*#__PURE__*/ zod.minLength(updateReminderResponseTitleMin))
     .check(/*#__PURE__*/ zod.maxLength(updateReminderResponseTitleMax)),
   note: /*#__PURE__*/ zod.nullish(
     /*#__PURE__*/ zod.string().check(/*#__PURE__*/ zod.maxLength(updateReminderResponseNoteMax)),
@@ -385,6 +392,7 @@ export const MarkReminderDoneParams = /*#__PURE__*/ zod.object({
   id: /*#__PURE__*/ zod.uuid(),
 })
 
+export const markReminderDoneResponseTitleMin = 1
 export const markReminderDoneResponseTitleMax = 200
 
 export const markReminderDoneResponseNoteMax = 200
@@ -398,7 +406,7 @@ export const MarkReminderDoneResponse = /*#__PURE__*/ zod.object({
   id: /*#__PURE__*/ zod.uuid(),
   title: /*#__PURE__*/ zod
     .string()
-    .check(/*#__PURE__*/ zod.minLength(1))
+    .check(/*#__PURE__*/ zod.minLength(markReminderDoneResponseTitleMin))
     .check(/*#__PURE__*/ zod.maxLength(markReminderDoneResponseTitleMax)),
   note: /*#__PURE__*/ zod.nullish(
     /*#__PURE__*/ zod.string().check(/*#__PURE__*/ zod.maxLength(markReminderDoneResponseNoteMax)),

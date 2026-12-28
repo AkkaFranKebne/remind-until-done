@@ -127,3 +127,35 @@ func TestRequestNeverFiresBeforeTheCommit(t *testing.T) {
 		t.Errorf("schedule time = %v, want now + %v", got, minLead)
 	}
 }
+
+func TestRefillRequest(t *testing.T) {
+	now := time.Date(2026, 12, 29, 3, 0, 40, 0, time.UTC)
+	req := testCloudTasks(now).refillRequest(now)
+
+	task := req.Task
+	if task.Name != req.Parent+"/tasks/refill-2026-12-29" {
+		t.Errorf("name = %q, want refill-{UTC day} in the queue", task.Name)
+	}
+	if task.ScheduleTime != nil {
+		t.Errorf("schedule time = %v, want none: run now", task.ScheduleTime.AsTime())
+	}
+	if task.DispatchDeadline.AsDuration() != 10*time.Minute {
+		t.Errorf("deadline = %v, want 10 minutes (2.0 doc 6.2)", task.DispatchDeadline.AsDuration())
+	}
+	h := task.GetHttpRequest()
+	if h.Url != "https://rud-api-1.europe-west3.run.app/internal/lines/refill" || h.HttpMethod.String() != "POST" || len(h.Body) != 0 {
+		t.Errorf("%s %s with %d bytes, want POST {SERVICE_URL}/internal/lines/refill, no body", h.HttpMethod, h.Url, len(h.Body))
+	}
+	oidc := h.GetOidcToken()
+	if oidc.Audience != "https://rud-api-1.europe-west3.run.app" || oidc.ServiceAccountEmail != "rud-invoker-dev@rud-dev-4f7k2.iam.gserviceaccount.com" {
+		t.Errorf("token for %q as %q, want SERVICE_URL and INVOKER_SA_EMAIL", oidc.Audience, oidc.ServiceAccountEmail)
+	}
+}
+
+func TestRefillNameIsTheUTCDay(t *testing.T) {
+	warsaw := time.FixedZone("CET", 3600)
+	// 00:30 in Warsaw on the 30th is still the 29th in UTC.
+	if got := RefillName(time.Date(2026, 12, 30, 0, 30, 0, 0, warsaw)); got != "refill-2026-12-29" {
+		t.Errorf("RefillName = %q, want refill-2026-12-29", got)
+	}
+}

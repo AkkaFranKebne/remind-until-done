@@ -18,9 +18,11 @@ import (
 	"github.com/AkkaFranKebne/remind-until-done/api/internal/devices"
 	"github.com/AkkaFranKebne/remind-until-done/api/internal/dispatch"
 	"github.com/AkkaFranKebne/remind-until-done/api/internal/httpapi"
+	"github.com/AkkaFranKebne/remind-until-done/api/internal/llm"
 	"github.com/AkkaFranKebne/remind-until-done/api/internal/logging"
 	"github.com/AkkaFranKebne/remind-until-done/api/internal/push"
 	"github.com/AkkaFranKebne/remind-until-done/api/internal/ratelimit"
+	"github.com/AkkaFranKebne/remind-until-done/api/internal/refill"
 	"github.com/AkkaFranKebne/remind-until-done/api/internal/reminders"
 	"github.com/AkkaFranKebne/remind-until-done/api/internal/scheduling"
 	"github.com/AkkaFranKebne/remind-until-done/api/internal/tracking"
@@ -115,10 +117,26 @@ func main() {
 	if cfg.Tracking {
 		log.Info("TRACKING=on: lines and Dones are noted for Nags that learn")
 	}
+	disp := dispatch.New(pool, sender, sched, actions, track, log)
+
+	// rud. 2.0 M10: EMBED_LINES=on makes each sweep book a refill that embeds new or rewritten
+	// lines with Gemini. A Vertex client that can't start leaves it off: the 2.0 settings never
+	// stop the server (2.0 doc 11.2).
+	var refiller httpapi.Refiller // nil: off, the route answers 204 and does nothing
+	if cfg.EmbedLines {
+		if vertex, err := llm.NewVertex(context.Background(), cfg.GCPProject); err != nil {
+			log.Error("EMBED_LINES=on, but Vertex AI can't start: the refill stays off", "err", err)
+		} else {
+			refiller = refill.New(pool, vertex, log)
+			disp.BookRefills()
+			log.Info("EMBED_LINES=on: each sweep books a refill that embeds new lines")
+		}
+	}
+
 	api := httpapi.New(log, httpapi.Deps{
 		DB: pool, Tokens: tokens, Users: users.NewRepo(pool), Accounts: accounts, Reminders: reminders.NewService(pool, sched, track, log),
 		Devices: devices.NewService(pool), Invited: invited, Invoker: invoker,
-		Dispatcher: dispatch.New(pool, sender, sched, actions, track, log), Actions: actions,
+		Dispatcher: disp, Refiller: refiller, Actions: actions,
 		Limit: ratelimit.New(cfg.RateLimitPerMinute),
 	})
 

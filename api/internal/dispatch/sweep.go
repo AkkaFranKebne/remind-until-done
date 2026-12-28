@@ -28,6 +28,7 @@ type SweepStats struct {
 	Ignored    int  // rud. 2.0 tracking: lines open 48 hours, now ignored (sweep_tracking.go)
 	RolledUp   int  // rud. 2.0 tracking: lines 90 days old, added to line_totals and deleted (learning off: in Deleted)
 	Finished   bool // false: the time budget ran out first (or the caller hung up)
+	Refill     bool // rud. 2.0: the night's refill task is booked (only with BookRefills; a failure is in Failed)
 }
 
 // Sweep is the daily safety net Cloud Scheduler calls (design doc 3.4): it repairs what the main
@@ -52,6 +53,7 @@ func (d *Dispatcher) Sweep(ctx context.Context) (SweepStats, error) {
 		return stats, err
 	}
 	// Out of time isn't an error: the next sweep goes on.
+	d.bookRefill(ctx, &stats)
 
 	level := d.log.InfoContext
 	if stats.Failed > 0 || stats.GaveUp > 0 || !stats.Finished {
@@ -60,8 +62,25 @@ func (d *Dispatcher) Sweep(ctx context.Context) (SweepStats, error) {
 	level(context.WithoutCancel(ctx), "sweep_repaired", "released", stats.Released, "booked", stats.Booked,
 		"rebooked", stats.Rebooked, "gave_up", stats.GaveUp, "failed", stats.Failed,
 		"superseded", stats.Superseded, "deleted", stats.Deleted, "ignored", stats.Ignored,
-		"rolled_up", stats.RolledUp, "finished", stats.Finished)
+		"rolled_up", stats.RolledUp, "finished", stats.Finished, "refill", stats.Refill)
 	return stats, nil
+}
+
+// bookRefill books the night's refill, last, so it always runs after the sweep's cleanup and
+// never at the same time (2.0 doc 6.2). It runs even when the sweep ran out of time: the refill
+// doesn't need the repairs, and it has a time limit of its own. A failure only counts: the
+// next night books again, and the repairs never wait for it.
+func (d *Dispatcher) bookRefill(ctx context.Context, stats *SweepStats) {
+	if !d.refill {
+		return
+	}
+	ctx = context.WithoutCancel(ctx) // the sweep's budget may be spent; Enqueue has its own timeout
+	if err := d.sched.EnqueueRefill(ctx, d.now()); err != nil {
+		stats.Failed++
+		d.log.ErrorContext(ctx, "refill not booked", "err", err)
+		return
+	}
+	stats.Refill = true
 }
 
 func (d *Dispatcher) sweepSteps(ctx context.Context, stats *SweepStats) error {

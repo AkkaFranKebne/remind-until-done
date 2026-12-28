@@ -48,7 +48,12 @@ type Dispatcher struct {
 	track  *tracking.Tracker
 	log    *slog.Logger
 	now    func() time.Time
+	refill bool // book the night's refill after each sweep (BookRefills)
 }
+
+// BookRefills makes every sweep end by booking that night's refill task (rud. 2.0 doc 6.2).
+// main calls it when EMBED_LINES=on; off, the sweep books none and nothing calls the route.
+func (d *Dispatcher) BookRefills() { d.refill = true }
 
 // track may be nil: no tracking.
 func New(pool *pgxpool.Pool, sender push.Sender, sched scheduling.Scheduler, tokens actiontoken.Signer, track *tracking.Tracker, log *slog.Logger) *Dispatcher {

@@ -70,7 +70,7 @@ func TestAFailedRefillIsTriedAgainWithoutTellingWhy(t *testing.T) {
 }
 
 func TestARefillWhileAnotherRunsAnswers204(t *testing.T) {
-	// The other run does the work; if it fails, its own retry still comes (owner's choice, M10 PR 5).
+	// The other run does the work; if it fails, its own retry still comes.
 	rec, logs := callRefill(t, &fakeRefiller{err: refill.ErrRunning})
 	if rec.Code != http.StatusNoContent {
 		t.Errorf("status = %d, want 204: no retry", rec.Code)

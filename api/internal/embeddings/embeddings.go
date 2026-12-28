@@ -104,9 +104,10 @@ func Fill(ctx context.Context, store *Store, embedder llm.Embedder) (Filled, err
 	return Filled{Lines: len(lines), Usage: usage}, nil
 }
 
-// MD5 is the fingerprint stored as text_md5: the same as Postgres's md5(text).
+// MD5 is the fingerprint stored as text_md5: the same as Postgres's md5(text). It only notices
+// that one of rud.'s own lines was rewritten; nothing relies on it being hard to fake.
 func MD5(text string) string {
-	sum := md5.Sum([]byte(text))
+	sum := md5.Sum([]byte(text)) // nosemgrep: go.lang.security.audit.crypto.use_of_weak_crypto.use-of-md5 -- change detection on our own nag lines, must equal Postgres md5(); not a security use
 	return hex.EncodeToString(sum[:])
 }
 

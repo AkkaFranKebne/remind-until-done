@@ -61,8 +61,12 @@ func (v *Vertex) Embed(ctx context.Context, texts []string) ([][]float32, Usage,
 	return all, usage, nil
 }
 
-// CheckVectors returns an error unless there are want vectors of EmbedDims numbers each. A short
-// answer would pair texts with the wrong vectors, and a wrong length can't be compared.
+// CheckVectors checks Gemini's answer before it is used. There must be exactly one vector per
+// text sent (want), and each must have EmbedDims (768) numbers; otherwise it returns an error.
+//   - Too few or too many vectors: vectors are matched to texts by position, so a line could
+//     get another line's numbers.
+//   - Another length: vectors can only be compared if they have the same length, and the
+//     database column takes exactly 768.
 func CheckVectors(want int, vectors [][]float32) error {
 	if len(vectors) != want {
 		return fmt.Errorf("asked for %d embeddings, got %d", want, len(vectors))

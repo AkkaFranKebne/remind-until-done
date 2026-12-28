@@ -92,7 +92,7 @@
       "@grpc/grpc-js": "^1.14.6"
     },
     "@axe-core/playwright": {
-      "playwright-core": "1.65.1"
+      "playwright-core": "1.66.0"
     }
   }
 }

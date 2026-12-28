@@ -37,13 +37,14 @@ export const ListDevicesResponse = /*#__PURE__*/ zod.object({
 /**
  * @summary Register this device. Replaces any previously registered device of the user (one device per user)
  */
+export const registerDeviceBodyFcmTokenMin = 1
 export const registerDeviceBodyFcmTokenMax = 2048
 
 export const RegisterDeviceBody = /*#__PURE__*/ zod
   .object({
     fcmToken: /*#__PURE__*/ zod
       .string()
-      .check(/*#__PURE__*/ zod.minLength(1))
+      .check(/*#__PURE__*/ zod.minLength(registerDeviceBodyFcmTokenMin))
       .check(/*#__PURE__*/ zod.maxLength(registerDeviceBodyFcmTokenMax))
       .check(
         /*#__PURE__*/ zod.describe("This browser's FCM push token. Never sent back or logged"),

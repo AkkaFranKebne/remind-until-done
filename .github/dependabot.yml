@@ -33,6 +33,10 @@ updates:
     cooldown:
       default-days: 14
     groups:
+      # Storybook's packages only work on the same version, so all their updates come as one PR.
+      # Listed first: a package goes in the first group it matches.
+      storybook:
+        patterns: ['storybook', '@storybook/*']
       web-minor-and-patch:
         update-types: [minor, patch]
     ignore:
@@ -45,6 +49,12 @@ updates:
       # TypeScript 7 (the new compiler) waits until our tools accept it: ts-jest refused it on
       # 2026-12-02. Its own PR, by hand.
       - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+      # Storybook 11 waits: its addon-mcp has no way to turn off the tools that can write
+      # (AGENTS.md, deferred work). By hand, when it has one again.
+      - dependency-name: storybook
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@storybook/*'
         update-types: ['version-update:semver-major']
     commit-message:
       prefix: chore

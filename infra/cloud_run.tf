@@ -59,6 +59,10 @@ resource "google_cloud_run_v2_service" "api" {
         value = var.tracking
       }
       env {
+        name  = "EMBED_LINES"
+        value = var.embed_lines
+      }
+      env {
         name = "DATABASE_URL"
         value_source {
           secret_key_ref {

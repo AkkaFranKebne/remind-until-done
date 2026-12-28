@@ -52,6 +52,16 @@ variable "tracking" {
   }
 }
 
+variable "embed_lines" {
+  type        = string
+  description = "on: each nightly sweep books a refill that embeds new or rewritten nag lines with Gemini (rud. 2.0 doc 5.6, M10; decision 39). Needs the rudApiVertexPredict role in that project."
+  default     = "off"
+  validation {
+    condition     = contains(["on", "off"], var.embed_lines)
+    error_message = "embed_lines must be on or off."
+  }
+}
+
 variable "max_instances" {
   type    = number
   default = 2

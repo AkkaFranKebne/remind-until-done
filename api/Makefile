@@ -1,4 +1,4 @@
-.PHONY: run test vet fmt build docker fire sweep messages evals tag-lines
+.PHONY: run test vet fmt build docker fire sweep refill messages evals tag-lines embed-lines
 
 # Your personal local settings, not in git (.gitignore has .env.*). For example:
 #   ALLOWED_EMAILS=you@gmail.com
@@ -22,6 +22,10 @@ export PUSH ?= log
 # Turn it off with: make run TRACKING=off
 export TRACKING ?= on
 
+# rud. 2.0 M10: each sweep books a refill that embeds new lines with Gemini (dev project, needs
+# gcloud auth application-default login). Off unless you ask: make run EMBED_LINES=on
+export EMBED_LINES ?= off
+
 # Start the API on http://localhost:8080 (local database: make db-up migrate in the repo root)
 run:
 	go run ./cmd/api
@@ -38,6 +42,11 @@ fire:
 sweep:
 	curl -sS -i -X POST http://localhost:$${PORT:-8080}/internal/sweep -H "Authorization: Bearer local"
 
+# Do what the sweep's refill task does: run the nightly refill now (needs make run EMBED_LINES=on;
+# off, it answers 204 and does nothing).
+refill:
+	curl -sS -i -X POST http://localhost:$${PORT:-8080}/internal/lines/refill -H "Authorization: Bearer local"
+
 # After editing db/seed/messages.csv: check the rules and regenerate the Flyway file.
 messages:
 	go run ./cmd/genmessages
@@ -51,6 +60,11 @@ evals:
 tag-lines:
 	go run ./cmd/tagger tag
 	go run ./cmd/genmessages
+
+# Embed every active line in the LOCAL database that has no embedding yet, then print each
+# sample line's nearest lines and the 10 closest pairs (the same login; about $0.001 the first time).
+embed-lines:
+	go run ./cmd/embedder
 
 test:
 	go test ./...

@@ -11,6 +11,7 @@ import (
 	"cloud.google.com/go/cloudtasks/apiv2/cloudtaskspb"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+	"google.golang.org/protobuf/types/known/durationpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 )
 
@@ -20,6 +21,9 @@ const (
 	minLead = 5 * time.Second
 	// A request waits at most this long for Cloud Tasks, then answers 503.
 	enqueueTimeout = 5 * time.Second
+	// refillDeadline is how long Cloud Tasks waits for the refill to answer (rud. 2.0 doc 6.2:
+	// its own limit, so the sweep's stays untouched). Cloud Run's request timeout still applies.
+	refillDeadline = 10 * time.Minute
 )
 
 // CloudTasks books tasks in the reminders queue. Each task calls
@@ -54,9 +58,16 @@ func NewCloudTasks(ctx context.Context, project, location, queue, serviceURL, in
 func (c *CloudTasks) Close() error { return c.client.Close() }
 
 func (c *CloudTasks) Enqueue(ctx context.Context, t Task) error {
+	return c.create(ctx, c.request(t))
+}
+
+func (c *CloudTasks) EnqueueRefill(ctx context.Context, day time.Time) error {
+	return c.create(ctx, c.refillRequest(day))
+}
+
+func (c *CloudTasks) create(ctx context.Context, req *cloudtaskspb.CreateTaskRequest) error {
 	ctx, cancel := context.WithTimeout(ctx, enqueueTimeout)
 	defer cancel()
-	req := c.request(t)
 	return createWithRetry(ctx, func(ctx context.Context) error {
 		_, err := c.client.CreateTask(ctx, req)
 		return err
@@ -90,6 +101,32 @@ func createWithRetry(ctx context.Context, create func(context.Context) error, wa
 	}
 }
 
+// refillRequest calls POST {serviceURL}/internal/lines/refill with no body, as soon as it can,
+// with the same login as a push.
+func (c *CloudTasks) refillRequest(day time.Time) *cloudtaskspb.CreateTaskRequest {
+	return &cloudtaskspb.CreateTaskRequest{
+		Parent: c.queuePath,
+		Task: &cloudtaskspb.Task{
+			Name:             c.queuePath + "/tasks/" + RefillName(day),
+			DispatchDeadline: durationpb.New(refillDeadline),
+			MessageType: &cloudtaskspb.Task_HttpRequest{HttpRequest: &cloudtaskspb.HttpRequest{
+				HttpMethod:          cloudtaskspb.HttpMethod_POST,
+				Url:                 c.serviceURL + "/internal/lines/refill",
+				AuthorizationHeader: c.oidc(),
+			}},
+		},
+	}
+}
+
+// oidc is the Google ID token every task carries: made for SERVICE_URL, as the invoker. Exactly
+// what the /internal check (auth.Invoker) accepts.
+func (c *CloudTasks) oidc() *cloudtaskspb.HttpRequest_OidcToken {
+	return &cloudtaskspb.HttpRequest_OidcToken{OidcToken: &cloudtaskspb.OidcToken{
+		ServiceAccountEmail: c.invokerEmail,
+		Audience:            c.serviceURL,
+	}}
+}
+
 func (c *CloudTasks) request(t Task) *cloudtaskspb.CreateTaskRequest {
 	at := t.At
 	if earliest := c.now().Add(minLead); at.Before(earliest) {
@@ -102,14 +139,11 @@ func (c *CloudTasks) request(t Task) *cloudtaskspb.CreateTaskRequest {
 			Name:         c.queuePath + "/tasks/" + t.Name(),
 			ScheduleTime: timestamppb.New(at),
 			MessageType: &cloudtaskspb.Task_HttpRequest{HttpRequest: &cloudtaskspb.HttpRequest{
-				HttpMethod: cloudtaskspb.HttpMethod_POST,
-				Url:        c.serviceURL + "/internal/tasks/fire",
-				Headers:    map[string]string{"Content-Type": "application/json"},
-				Body:       body,
-				AuthorizationHeader: &cloudtaskspb.HttpRequest_OidcToken{OidcToken: &cloudtaskspb.OidcToken{
-					ServiceAccountEmail: c.invokerEmail,
-					Audience:            c.serviceURL,
-				}},
+				HttpMethod:          cloudtaskspb.HttpMethod_POST,
+				Url:                 c.serviceURL + "/internal/tasks/fire",
+				Headers:             map[string]string{"Content-Type": "application/json"},
+				Body:                body,
+				AuthorizationHeader: c.oidc(),
 			}},
 		},
 	}

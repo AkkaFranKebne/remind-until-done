@@ -52,6 +52,9 @@ type Config struct {
 	// TRACKING=on: note which nag line each push sent and whether a Done followed (rud. 2.0 doc 3).
 	// Anything else, or not set, is off: a missing setting must never turn a feature on.
 	Tracking bool
+	// EMBED_LINES=on: the sweep books a nightly refill that embeds new or rewritten curated lines
+	// with Gemini (rud. 2.0 doc 5.6, M10). Only "on" turns it on. AI_LINES takes over in M11.
+	EmbedLines bool
 }
 
 func Load() (Config, error) {
@@ -73,6 +76,7 @@ func Load() (Config, error) {
 		SchedulerLog:  os.Getenv("SCHEDULER") == "log",
 		PushLog:       os.Getenv("PUSH") == "log",
 		Tracking:      os.Getenv("TRACKING") == "on",
+		EmbedLines:    os.Getenv("EMBED_LINES") == "on",
 	}
 	cfg.RateLimitPerMinute = DefaultRateLimitPerMinute
 	if v := os.Getenv("RATE_LIMIT_PER_MINUTE"); v != "" {

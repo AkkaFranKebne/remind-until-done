@@ -12,6 +12,7 @@ import (
 	"github.com/AkkaFranKebne/remind-until-done/api/internal/auth"
 	"github.com/AkkaFranKebne/remind-until-done/api/internal/devices"
 	"github.com/AkkaFranKebne/remind-until-done/api/internal/dispatch"
+	"github.com/AkkaFranKebne/remind-until-done/api/internal/embeddings"
 	"github.com/AkkaFranKebne/remind-until-done/api/internal/reminders"
 	"github.com/AkkaFranKebne/remind-until-done/api/internal/scheduling"
 	"github.com/AkkaFranKebne/remind-until-done/api/internal/users"
@@ -79,6 +80,12 @@ type Dispatcher interface {
 	Sweep(ctx context.Context) (dispatch.SweepStats, error)
 }
 
+// Refiller runs the nightly refill Cloud Tasks asks for (rud. 2.0 doc 6.2). *refill.Job is the
+// real one; nil means EMBED_LINES is off.
+type Refiller interface {
+	Run(ctx context.Context) (embeddings.Filled, error)
+}
+
 // RateLimiter caps requests per key (design doc 7.2). *ratelimit.Limiter is the real one; nil
 // means no limit (most tests).
 type RateLimiter interface {
@@ -96,6 +103,7 @@ type Deps struct {
 	Invited    auth.Allowlist
 	Invoker    InvokerVerifier
 	Dispatcher Dispatcher
+	Refiller   Refiller // nil: EMBED_LINES off
 	Actions    ActionVerifier
 	Limit      RateLimiter
 }
@@ -111,6 +119,7 @@ type API struct {
 	invited    auth.Allowlist
 	invoker    InvokerVerifier
 	dispatcher Dispatcher
+	refiller   Refiller
 	actions    ActionVerifier
 	limit      RateLimiter
 	deleting   *inFlight // DELETE /me calls running now, by uid
@@ -120,7 +129,7 @@ func New(log *slog.Logger, d Deps) *API {
 	return &API{
 		log: log, health: newDBHealth(d.DB, log), tokens: d.Tokens, users: d.Users, accounts: d.Accounts,
 		reminders: d.Reminders, devices: d.Devices, invited: d.Invited, invoker: d.Invoker,
-		dispatcher: d.Dispatcher, actions: d.Actions, limit: d.Limit, deleting: newInFlight(),
+		dispatcher: d.Dispatcher, refiller: d.Refiller, actions: d.Actions, limit: d.Limit, deleting: newInFlight(),
 	}
 }
 
@@ -165,6 +174,7 @@ func (a *API) internalRoutes() []route {
 	return []route{
 		{"POST", "/tasks/fire", a.fireTask},
 		{"POST", "/sweep", a.sweep},
+		{"POST", "/lines/refill", a.refillLines},
 	}
 }
 

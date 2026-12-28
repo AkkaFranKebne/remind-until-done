@@ -229,3 +229,67 @@ func TestSweepStopsCleanlyWhenTimeRunsOut(t *testing.T) {
 		t.Errorf("next sweep: %+v, %v; want the other %d booked", next, err, 20-stats.Booked)
 	}
 }
+
+func TestSweepBooksNoRefillUnlessAskedTo(t *testing.T) {
+	w := setup(t)
+	stats, err := w.fire.Sweep(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if stats.Refill || len(w.nags.Refills()) != 0 {
+		t.Errorf("refill booked = %v, %v; want none with EMBED_LINES off", stats.Refill, w.nags.Refills())
+	}
+}
+
+func TestSweepBooksTheNightsRefillLast(t *testing.T) {
+	w := setup(t)
+	w.unbooked(t, time.Now().Add(time.Hour))
+	var order []string
+	sched := &hookScheduler{before: func(scheduling.Task) error { order = append(order, "push"); return nil }}
+	sweep := w.sweeper(&refillHook{hookScheduler: sched, order: &order})
+	sweep.BookRefills()
+
+	stats, err := sweep.Sweep(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !stats.Refill || stats.Failed != 0 {
+		t.Errorf("stats = %+v, want the refill booked", stats)
+	}
+	if want := scheduling.RefillName(time.Now()); len(sched.Refills()) != 1 || sched.Refills()[0] != want {
+		t.Errorf("refills = %v, want [%s]", sched.Refills(), want)
+	}
+	if strings.Join(order, ",") != "push,refill" {
+		t.Errorf("order = %v, want the repairs first, then the refill", order)
+	}
+}
+
+func TestARefillThatCannotBeBookedOnlyCounts(t *testing.T) {
+	w := setup(t)
+	sched := &scheduling.Fake{}
+	sched.Fail(errors.New("cloud tasks is down"))
+	sweep := w.sweeper(sched)
+	sweep.BookRefills()
+
+	stats, err := sweep.Sweep(ctx)
+	if err != nil {
+		t.Fatalf("sweep = %v, want no error: the repairs are done, the next night books again", err)
+	}
+	if stats.Refill || stats.Failed != 1 || !stats.Finished {
+		t.Errorf("stats = %+v, want 1 failed, refill not booked, sweep finished", stats)
+	}
+	if !strings.Contains(w.logs.String(), "refill not booked") {
+		t.Errorf("log = %s, want a refill not booked line", w.logs.String())
+	}
+}
+
+// refillHook notes the refill in the same order list as hookScheduler's pushes.
+type refillHook struct {
+	*hookScheduler
+	order *[]string
+}
+
+func (r *refillHook) EnqueueRefill(ctx context.Context, day time.Time) error {
+	*r.order = append(*r.order, "refill")
+	return r.hookScheduler.EnqueueRefill(ctx, day)
+}

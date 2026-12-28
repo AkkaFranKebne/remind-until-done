@@ -38,7 +38,11 @@ updates:
       storybook:
         patterns: ['storybook', '@storybook/*']
       web-minor-and-patch:
+        patterns: ['*']
         update-types: [minor, patch]
+        # Never Storybook's, whatever the order: on 2026-12-28 (#169) its packages landed here
+        # even though the storybook group is listed first.
+        exclude-patterns: ['storybook', '@storybook/*']
     ignore:
       # MSW 3 waits for the Jest → Vitest decision (AGENTS.md, deferred work).
       - dependency-name: msw

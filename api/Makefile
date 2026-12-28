@@ -1,4 +1,4 @@
-.PHONY: run test vet fmt build docker fire sweep refill messages evals tag-lines embed-lines
+.PHONY: run test vet fmt build docker fire sweep refill messages evals tag-lines neighbours
 
 # Your personal local settings, not in git (.gitignore has .env.*). For example:
 #   ALLOWED_EMAILS=you@gmail.com
@@ -42,8 +42,9 @@ fire:
 sweep:
 	curl -sS -i -X POST http://localhost:$${PORT:-8080}/internal/sweep -H "Authorization: Bearer local"
 
-# Do what the sweep's refill task does: run the nightly refill now (needs make run EMBED_LINES=on;
-# off, it answers 204 and does nothing).
+# Do what the sweep's refill task does: run the nightly refill now. The one way line_embeddings is
+# filled, here as on dev and prod. Needs make run EMBED_LINES=on (off, it answers 204 and does
+# nothing) and gcloud auth application-default login; Gemini on dev, about $0.001 the first time.
 refill:
 	curl -sS -i -X POST http://localhost:$${PORT:-8080}/internal/lines/refill -H "Authorization: Bearer local"
 
@@ -61,10 +62,10 @@ tag-lines:
 	go run ./cmd/tagger tag
 	go run ./cmd/genmessages
 
-# Embed every active line in the LOCAL database that has no embedding yet, then print each
-# sample line's nearest lines and the 10 closest pairs (the same login; about $0.001 the first time).
-embed-lines:
-	go run ./cmd/embedder
+# After make refill: print each sample line's nearest lines and the 10 closest pairs, from the
+# LOCAL database. Only reads: no Gemini call, no cost.
+neighbours:
+	go run ./cmd/neighbours
 
 test:
 	go test ./...

@@ -1,16 +1,17 @@
-// embedder fills line_embeddings in your LOCAL database and prints what is close to what, so a
-// person can see the embeddings make sense before dev gets them (rud. 2.0 M10). Run it from api/,
-// logged in with "gcloud auth application-default login":
+// neighbours prints what is close to what in your LOCAL line_embeddings, so a person can see the
+// embeddings make sense before dev gets them (rud. 2.0 M10). It only reads: it never calls Gemini
+// and never writes. Fill the table first the one way it is filled everywhere, the refill:
 //
-//	make embed-lines
+//	make run EMBED_LINES=on   (in one terminal)
+//	make refill               (in another; Gemini on dev, about $0.001 the first time)
+//	make neighbours
 //
-// It only ever opens the local docker database (config.LocalDatabaseURL), and calls Gemini on
-// the dev project at the EU endpoint: about a tenth of a cent for all lines, nothing when every
-// line already has its embedding.
+// It only ever opens the local docker database (config.LocalDatabaseURL).
 package main
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"time"
@@ -19,8 +20,6 @@ import (
 
 	"github.com/AkkaFranKebne/remind-until-done/api/internal/config"
 	"github.com/AkkaFranKebne/remind-until-done/api/internal/db"
-	"github.com/AkkaFranKebne/remind-until-done/api/internal/embeddings"
-	"github.com/AkkaFranKebne/remind-until-done/api/internal/llm"
 )
 
 // samples are the "new user" profile's lines (M10 plan: worked 998, 1065; ignored 1022, 1083,
@@ -28,7 +27,7 @@ import (
 var samples = []int{998, 1065, 1022, 1083, 1015}
 
 func main() {
-	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Minute)
+	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 	defer cancel()
 	if err := run(ctx); err != nil {
 		fmt.Fprintln(os.Stderr, err)
@@ -42,15 +41,22 @@ func run(ctx context.Context) error {
 		return fmt.Errorf("local database (make db-up migrate in the repo root): %w", err)
 	}
 	defer pool.Close()
-	vertex, err := llm.NewVertex(ctx, llm.DevProject)
+	var table *string
+	if err := pool.QueryRow(ctx, `SELECT to_regclass('line_embeddings')::text`).Scan(&table); err != nil {
+		return err
+	}
+	if table == nil {
+		return errors.New("no line_embeddings table: run make migrate in the repo root (V8)")
+	}
+	var embedded, active int
+	err = pool.QueryRow(ctx, `SELECT (SELECT count(*) FROM line_embeddings), (SELECT count(*) FROM nag_messages WHERE active)`).Scan(&embedded, &active)
 	if err != nil {
 		return err
 	}
-	filled, err := embeddings.Fill(ctx, embeddings.NewStore(pool), vertex)
-	if err != nil {
-		return err
+	if embedded == 0 {
+		return errors.New("no embeddings yet: run make run EMBED_LINES=on, then make refill")
 	}
-	fmt.Printf("%d lines embedded with %s, %d tokens: about $%.4f\n\n", filled.Lines, llm.EmbedModel, filled.Usage.Input, filled.Usage.EmbedCostUSD())
+	fmt.Printf("%d embeddings for %d active lines\n\n", embedded, active)
 
 	for _, id := range samples {
 		if err := printNeighbours(ctx, pool, id); err != nil {

@@ -101,6 +101,6 @@ variable "billing_account" {
 
 variable "budget_sek" {
   type        = number
-  description = "Monthly budget for this project, in SEK (the billing account's currency): about $5 (design doc 7.6). Mails at 50% and 100%; nothing is switched off."
+  description = "Monthly budget for this project, in SEK (the billing account's currency): about $5 (design doc 7.6). Mails at 10%, 50% and 100%; nothing is switched off."
   default     = 50
 }

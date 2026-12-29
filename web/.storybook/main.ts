@@ -15,6 +15,8 @@ const config: StorybookConfig = {
   // The component list with props that the docs tools read.
   features: { componentsManifest: true },
   framework: '@storybook/react-vite',
+  // No usage reports to Storybook's servers (they get only framework names, but nothing needs them).
+  core: { disableTelemetry: true },
   // Storybook builds with the app's vite.config.ts; the app's service worker (vite-plugin-pwa)
   // has no place in Storybook (and refuses its 3 MB files), so leave those plugins out.
   viteFinal(viteConfig) {

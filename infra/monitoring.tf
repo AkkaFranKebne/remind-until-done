@@ -238,7 +238,7 @@ resource "google_monitoring_alert_policy" "lost_tasks" {
 }
 
 # The bill. The billing account is in SEK, so the budget is too: about $5 a month (7.6).
-# Mails at 50% and 100% of what this project spends, to the alert address and, as Google does by
+# Mails at 10%, 50% and 100% of what this project spends, to the alert address and, as Google does by
 # default, to the billing account's admins. It only warns: nothing is switched off.
 resource "google_billing_budget" "monthly" {
   provider        = google.quota
@@ -259,6 +259,11 @@ resource "google_billing_budget" "monthly" {
     }
   }
 
+  # 10% (about $0.50) is an early warning: rud. spends cents a month, and nothing else stops
+  # someone calling Gemini with stolen rud-api credentials (AGENTS.md, Vertex AI quotas).
+  threshold_rules {
+    threshold_percent = 0.1
+  }
   threshold_rules {
     threshold_percent = 0.5
   }
